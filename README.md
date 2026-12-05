@@ -75,11 +75,44 @@ Define the problem, workflow, skill boundaries, and high-level flow. No dedicate
   - **Individual skill contracts:** What each skill guarantees about its own inputs, outputs, behavior and authority.
   - **Integration contracts:** What connected skills guarantee to one another, including handoffs, feedback and compatibility.
 
+**Checkpoint — Approve the design before implementation**
+
+Review Section 6 (Human Decision Ledger & Open Questions) and Section 7 (Stage 4 Implementation Handoff & Stage 5 Candidates) of the Skill Contract Design report.
+
+- **Approve:** Resolve the relevant design decisions and confirm the contracts and implementation scope.
+- **Revise:** Remain in Stage 3 and refine the proposed agreements.
+- **Defer or reject:** Do not implement the affected changes.
+
+Design approval does not itself authorize repository edits or test execution. Explicitly authorize the Stage 4 implementation before applying changes; the contract-design skill does not automatically implement them.
+
 #### Stage 4 — Implementation
 
 **Value:** Turn approved designs and contracts into working behavior through focused changes, reducing implementation guesswork and preserving unaffected functionality.
 
-Implement the approved changes using your chosen coding harness. No dedicated implementation skill in this category is assigned to this stage. After implementation, optionally reuse [skill-contract-design](skills/skill-contract-design/SKILL.md) with `implementation_alignment_review: on` to review source alignment before runtime validation.
+Implement the approved changes from Stage 3 using your chosen coding harness. No dedicated implementation skill is required.
+
+**Implementation workflow**
+
+1. Apply only the explicitly authorized changes from the Stage 3 implementation handoff. Preserve unaffected behavior and avoid introducing new contract or architecture decisions.
+2. Once the changes are applied, optionally invoke [skill-contract-design](skills/skill-contract-design/SKILL.md) again with implementation alignment review enabled. Provide the approved contracts and updated skill files or repository diff.
+
+   ```text
+   Use skill-contract-design to review the applied changes.
+   implementation_alignment_review: on
+   Compare the current implementation against the approved contracts.
+   ```
+
+3. Review the source-alignment results:
+   - **ALIGNED:** The implementation reflects the approved contract at the inspected source level.
+   - **PARTIALLY ALIGNED:** Some guarantees are missing or ambiguous.
+   - **MISMATCH:** The implementation contradicts an approved contract.
+   - **NOT VERIFIED:** Available evidence is insufficient to determine alignment.
+
+**Checkpoint — Ready for Stage 5?**
+
+Resolve material implementation discrepancies in Stage 4 and repeat the alignment review when appropriate. Return to Stage 3 if the contract itself needs revision and obtain new design approval before implementing revised terms. If the approved baseline is unavailable, the review may compare against a provisional design or assess current source, but must not claim approved-contract alignment.
+
+Proceed to Stage 5 when the implementation is ready for separately authorized behavioral evaluation. Alignment review is optional, read-only, and does not prove runtime correctness.
 
 #### Stage 5 — Validation and evaluation
 
