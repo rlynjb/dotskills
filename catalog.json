@@ -43,11 +43,11 @@
       "exposed": true
     },
     {
-      "name": "skill-integration-contracts",
+      "name": "skill-contract-design",
       "category": "methodology",
-      "purpose": "Read-only Stage 3 integration design: transform source-backed Stage 2 responsibility findings and actual skill behavior into minimal optional producer-consumer contracts, decision/approval gates, failure/feedback guarantees and Stage 4 handoffs; never edits or executes target skills.",
+      "purpose": "Read-only Stage 3 design of individual skill guarantees and meaningful cross-skill integrations, with scope-aware SC/IC contracts, authority and failure boundaries, human decisions and optional implementation alignment review.",
       "source": "dotskills",
-      "path": "skills/skill-integration-contracts",
+      "path": "skills/skill-contract-design",
       "reference_count": 0,
       "exposed": true
     },

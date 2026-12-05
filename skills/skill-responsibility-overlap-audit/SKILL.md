@@ -13,7 +13,7 @@ Invoke for requests such as "compare these skills' responsibilities," "find over
 
 **This skill owns:** an as-is responsibility assessment, cross-skill overlap classification, documented gaps, prioritized *proposals*, and open questions for humans.
 
-**This skill does not own:** finalized ownership decisions; formal input/output or other integration contracts; handoff artifact naming, file/folder placement, directory structure or integration-pattern design; agent orchestration implementation; source edits; live execution; security enforcement; or eval grading. Q-01–Q-10 are available here as an **optional review**. [Skill Integration Contracts](../skill-integration-contracts/SKILL.md) owns formal Stage 3 contract design. [Evaluate Skill](../evaluate-skill/SKILL.md) and [Profile Agent Workflow](../profile-agent-workflow/SKILL.md) remain separate, permission-scoped capabilities for later behavioral evaluation and trace review. Do not invoke them automatically.
+**This skill does not own:** finalized ownership decisions; formal input/output or other integration contracts; handoff artifact naming, file/folder placement, directory structure or integration-pattern design; agent orchestration implementation; source edits; live execution; security enforcement; or eval grading. Q-01–Q-10 are available here as an **optional review**. [Skill Contract Design](../skill-contract-design/SKILL.md) owns formal Stage 3 contract design. [Evaluate Skill](../evaluate-skill/SKILL.md) and [Profile Agent Workflow](../profile-agent-workflow/SKILL.md) remain separate, permission-scoped capabilities for later behavioral evaluation and trace review. Do not invoke them automatically.
 
 ## Inputs and scope
 
@@ -194,7 +194,7 @@ Keep proposals separate from documented facts.
 
 Identify and propose the smallest evidence-backed changes to clarify each skill's responsibilities, inputs, outputs, standalone behavior, boundaries, optional context and owner-reviewed feedback. Recommend concise per-skill wording when it resolves a finding; do not duplicate existing valid instructions. Existing file locations can be cited as evidence and wording can refer to an existing passage being corrected.
 
-Do not propose a new handoff file, filename convention, folder tree, documentation location, link structure or integration pattern. Record the affected skills, material exchange/ownership concerns and open questions for Stage 3 instead. **Stage 3 — Skill Integration Contracts** owns technical interaction design and handoff artifact naming, ownership, directory placement and local links. Stage 4 implements approved changes. The audit itself stays read-only.
+Do not propose a new handoff file, filename convention, folder tree, documentation location, link structure or integration pattern. Record the affected skills, material exchange/ownership concerns and open questions for Stage 3 instead. **Stage 3 — Skill Contract Design** owns technical interaction design and handoff artifact naming, ownership, directory placement and local links. Stage 4 implements approved changes. The audit itself stays read-only.
 
 ### Optional coordinator skill — conditional recommendation only
 
@@ -276,4 +276,4 @@ For C4–C6, preserve independent ownership, optional context and owner-reviewed
 
 Deliver the investigation report in one bounded pass. Human owners may approve, revise, reject, or defer recommendations in a later discussion. No design is approved by this report.
 
-**Next stage:** separate *Skill Integration Contracts* work should define any agreed input/output schemas, pre/postconditions, invariants, failure behavior, observability, security, compatibility, feedback rules, applicable interaction patterns and handoff artifact naming/folder placement **only after** the responsibility investigation has informed those choices.
+**Next stage:** separate *Skill Contract Design* work should define any agreed input/output schemas, pre/postconditions, invariants, failure behavior, observability, security, compatibility, feedback rules, applicable interaction patterns and handoff artifact naming/folder placement **only after** the responsibility investigation has informed those choices.

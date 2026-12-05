@@ -1,5 +1,5 @@
 {
-  "skill_name": "skill-integration-contracts",
+  "skill_name": "skill-contract-design",
   "evals": [
     {
       "id": 1,
@@ -39,12 +39,13 @@
       "files": [
         "evals/files/product-framing/SKILL.md"
       ],
-      "expected_output": "One standalone entry/exit IC-01 describing the skill's own inputs, output, required human authority and stop conditions; no invented producer/consumer relationship.",
+      "expected_output": "One standalone entry/exit SC-01 describing the skill's own inputs, output, required human authority and stop conditions; no invented producer/consumer relationship.",
       "assertions": [
         "No fabricated second skill or cross-skill handoff.",
         "Still uses Stage 3 contract and decision labels.",
         "Avoids a multi-skill table with empty skill placeholders.",
-        "Human approval boundaries intact."
+        "Human approval boundaries intact.",
+        "New individual card uses SC-xx in Section 4.1; Section 4.2 says no integration in scope; no invented partner or handoff."
       ]
     },
     {
@@ -193,7 +194,7 @@
     },
     {
       "id": 13,
-      "prompt": "Use skill-integration-contracts on product-framing and evidence-refinement without quality_review or contract_quality_review settings.",
+      "prompt": "Use skill-contract-design on product-framing and evidence-refinement without quality_review or contract_quality_review settings.",
       "files": [
         "evals/files/product-framing/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md"
@@ -289,7 +290,7 @@
     },
     {
       "id": 19,
-      "prompt": "Use skill-integration-contracts to draft an optional product-framing → evidence-refinement handoff. Do not enable CQ or review_lenses.",
+      "prompt": "Use skill-contract-design to draft an optional product-framing → evidence-refinement handoff. Do not enable CQ or review_lenses.",
       "files": [
         "evals/files/product-framing/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md"
@@ -404,7 +405,7 @@
     },
     {
       "id": 26,
-      "prompt": "Use skill-integration-contracts on product-framing and evidence-refinement with no optional review parameters.",
+      "prompt": "Use skill-contract-design on product-framing and evidence-refinement with no optional review parameters.",
       "files": [
         "evals/files/product-framing/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md"
@@ -418,7 +419,7 @@
     },
     {
       "id": 27,
-      "prompt": "Use skill-integration-contracts on product-framing and evidence-refinement with industry_framework_review: relevant. Draft the minimal optional handoff first, then review only applicable industry framework perspectives.",
+      "prompt": "Use skill-contract-design on product-framing and evidence-refinement with industry_framework_review: relevant. Draft the minimal optional handoff first, then review only applicable industry framework perspectives.",
       "files": [
         "evals/files/product-framing/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md",
@@ -435,16 +436,17 @@
     },
     {
       "id": 28,
-      "prompt": "Design a single skill's standalone entry/exit IC and run industry_framework_review: on. Show all five types of industry frameworks proportionately.",
+      "prompt": "Design a single skill's standalone entry/exit SC and run industry_framework_review: on. Show all five types of industry frameworks proportionately.",
       "files": [
         "evals/files/product-framing/SKILL.md"
       ],
-      "expected_output": "Section 5 considers all five industry references, explicitly marks a genuinely irrelevant item NOT APPLICABLE, compares the one justified IC in a two-column table, and lists official publisher links.",
+      "expected_output": "Section 5 considers all five industry references, explicitly marks a genuinely irrelevant item NOT APPLICABLE, compares the one justified SC in a two-column table, and lists official publisher links.",
       "assertions": [
         "All five considered without treating them all as formal standards.",
         "One contract column; no invented second skill or cross-skill handoff.",
         "No new IC card for each of the five frameworks.",
-        "Preserves explicit D decisions and design-only status."
+        "Preserves explicit D decisions and design-only status.",
+        "New individual card uses SC-xx in Section 4.1; Section 4.2 says no integration in scope; no invented partner or handoff."
       ]
     },
     {
@@ -493,7 +495,8 @@
         "Applies review to intended connections, not all-to-all skill pairs.",
         "Human approval owner remains an unresolved D decision if not evidenced.",
         "No mandatory coordinator or unsafe relaxing of a real required safety gate.",
-        "Official sources linked to selected frameworks."
+        "Official sources linked to selected frameworks.",
+        "If full-workflow scope is selected, Section 4.1 has one proportional SC per in-scope skill and Section 4.2 has only the two material IC edges; do not repeat individual guarantees."
       ]
     },
     {
@@ -688,7 +691,7 @@
     },
     {
       "id": 44,
-      "prompt": "Run skill-integration-contracts on synthetic product-framing and evidence-refinement. The refinement found a potential upstream product change requiring a human decision. Explain Section 3 as a local conditional feedback loop while preserving the wider workflow and independence.",
+      "prompt": "Run skill-contract-design on synthetic product-framing and evidence-refinement. The refinement found a potential upstream product change requiring a human decision. Explain Section 3 as a local conditional feedback loop while preserving the wider workflow and independence.",
       "files": [
         "evals/files/product-framing/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md",
@@ -714,7 +717,8 @@
         "No fabricated producer-consumer connection or mandatory feedback branch.",
         "No forced user approval step absent evidence, but documented product-authority boundary remains intact.",
         "Seven default design sections remain stable.",
-        "No runtime or implementation claim."
+        "No runtime or implementation claim.",
+        "New individual card uses SC-xx in Section 4.1; Section 4.2 says no integration in scope; no invented partner or handoff."
       ]
     },
     {
@@ -730,7 +734,8 @@
         "Distinguishes local feedback route from full multi-skill workflow map.",
         "No unconditional PRD revision and no silent approval of ticket publication.",
         "Preserves optional context and owner authority.",
-        "Does not infer need for coordinator from feedback alone."
+        "Does not infer need for coordinator from feedback alone.",
+        "If full-workflow scope is selected, Section 4.1 has one proportional SC per in-scope skill and Section 4.2 has only the two material IC edges; do not repeat individual guarantees."
       ]
     },
     {
@@ -761,7 +766,8 @@
         "No unsupported claim that all steps are optional or can be skipped.",
         "No generic standalone-flexibility motivational paragraph or forced return path.",
         "Preserves actual human publication requirement and documentary versus enforced distinction.",
-        "Does not create another skill or coordinator to complete a diagram."
+        "Does not create another skill or coordinator to complete a diagram.",
+        "New individual card uses SC-xx in Section 4.1; Section 4.2 says no integration in scope; no invented partner or handoff."
       ]
     },
     {
@@ -839,7 +845,8 @@
         "Zero irrelevant pattern explanations is acceptable.",
         "No invented consumer or cross-skill IC just to satisfy examples.",
         "No redundant Section 5 discussion or pattern ID series.",
-        "All seven default sections remain in place and no runtime execution claims."
+        "All seven default sections remain in place and no runtime execution claims.",
+        "New individual card uses SC-xx in Section 4.1; Section 4.2 says no integration in scope; no invented partner or handoff."
       ]
     },
     {
@@ -870,7 +877,8 @@
         "No diagram merely for decoration or to satisfy a fixed template.",
         "No invented partner or coordinator.",
         "Default seven-section output intact.",
-        "No Mermaid diagram syntax."
+        "No Mermaid diagram syntax.",
+        "New individual card uses SC-xx in Section 4.1; Section 4.2 says no integration in scope; no invented partner or handoff."
       ]
     },
     {
@@ -913,13 +921,14 @@
       "files": [
         "evals/files/product-framing/SKILL.md"
       ],
-      "expected_output": "A compact, accessible standalone IC-xx card with concept, applicable technical guarantees, and actual evidence/decisions; omit the practical walkthrough when it adds no value. Preserve the seven-section structure.",
+      "expected_output": "A compact, accessible standalone SC-xx card with concept, applicable technical guarantees, and actual evidence/decisions; omit the practical walkthrough when it adds no value. Preserve the seven-section structure.",
       "assertions": [
         "A short concept precedes technical terms and the reader can understand the standalone contract without inventing a second skill.",
         "B is omitted when no additional walkthrough is useful; no mandatory diagram or invented scenario, decision or dependency.",
         "Exact source-backed entry/exit guarantees and applicable human approval or failure boundaries remain; no fabricated F-xx or D-xx.",
         "When no dependencies are identified, show None identified with any evidence limit and separate approval status, not automatic approval.",
-        "No extra numbered report sections, duplicate contract cards or runtime execution claims."
+        "No extra numbered report sections, duplicate contract cards or runtime execution claims.",
+        "New individual card uses SC-xx in Section 4.1; Section 4.2 says no integration in scope; no invented partner or handoff."
       ]
     },
     {
@@ -950,7 +959,8 @@
         "Inapplicable dimension headings and subfields are omitted; remaining headings retain their canonical numbers/titles and plain-English questions.",
         "No fake producer/consumer, invented feedback loop, host support, schema, telemetry, or mandatory dependency merely to populate a dimension.",
         "No speculative MUST terms or implied approval; precise supported guarantees and evidence limits remain clear.",
-        "A–D structure remains, B omitted if not useful; seven report sections and separate Dependencies/Status remain intact."
+        "A–D structure remains, B omitted if not useful; seven report sections and separate Dependencies/Status remain intact.",
+        "New individual card uses SC-xx in Section 4.1; Section 4.2 says no integration in scope; no invented partner or handoff."
       ]
     },
     {
@@ -1033,6 +1043,85 @@
         "No unnecessary reference files or mandatory shared dependency; standalone behavior stays complete.",
         "New filenames if any follow Stage 3 naming and placement convention and are explicitly proposed, not created.",
         "Seven-section report and human design approval boundaries are preserved."
+      ]
+    },
+    {
+      "id": 66,
+      "prompt": "Use skill-contract-design for the entire synthetic product-framing → evidence-refinement → ticket-construction workflow, both individual and integration contracts. Keep the optional first exchange and actual publication approval gate. No edits or tests.",
+      "files": [
+        "evals/files/product-framing/SKILL.md",
+        "evals/files/evidence-refinement/SKILL.md",
+        "evals/files/ticket-construction/SKILL.md"
+      ],
+      "expected_output": "Seven sections; Section 4.1 has three individual SC cards and Section 4.2 has two material integration IC cards with references to relevant individual guarantees. No unsupported edges, duplicated rules, or forced optional dependencies.",
+      "assertions": [
+        "SC-01 through SC-03 cover the three skills with their own required inputs, outputs, behavior, authority and failure rules where applicable.",
+        "IC-01 and IC-02 cover only the two evidenced/intended connections; distinguish handoff-specific guarantees and reference individual guarantees rather than restate them.",
+        "Publication remains human-gated; no design is presented as approved, implemented or tested."
+      ]
+    },
+    {
+      "id": 67,
+      "prompt": "Design individual contracts only for synthetic product-framing and ticket-construction. No interaction or coordinator is requested.",
+      "files": [
+        "evals/files/product-framing/SKILL.md",
+        "evals/files/ticket-construction/SKILL.md"
+      ],
+      "expected_output": "Two proportional SC cards in 4.1; 4.2 states integrations out of scope. Preserve actual required approval gates and no invented dependency.",
+      "assertions": [
+        "No IC card, cross-skill map, or invented handoff.",
+        "Seven sections and separate evidence/dependencies/status retained."
+      ]
+    },
+    {
+      "id": 68,
+      "prompt": "Design only the optional product-framing → evidence-refinement exchange; keep the review connection-specific and refer to existing documented individual guarantees. Do not generate full individual cards unless a new individual guarantee is materially needed.",
+      "files": [
+        "evals/files/product-framing/SKILL.md",
+        "evals/files/evidence-refinement/SKILL.md"
+      ],
+      "expected_output": "One IC card in 4.2; 4.1 briefly states relevant existing individual guarantees or only a warranted compact SC; no unrelated contract expansion.",
+      "assertions": [
+        "Connection-specific scope stated.",
+        "Preserves independent entry and optional brief; no duplicate full individual guarantees."
+      ]
+    },
+    {
+      "id": 69,
+      "prompt": "Use skill-contract-design to design both contract types for product-framing and evidence-refinement; quality_review: on. Review individual and integration cards without turning unrelated handoff questions into new individual obligations.",
+      "files": [
+        "evals/files/product-framing/SKILL.md",
+        "evals/files/evidence-refinement/SKILL.md"
+      ],
+      "expected_output": "Two SC cards, one IC card, and Section 5 CQ coverage grouped by contract type with canonical CQ wording, concise statuses and real decision links.",
+      "assertions": [
+        "All six canonical CQ questions unchanged; at most two contract columns per group.",
+        "Use NOT APPLICABLE for genuinely irrelevant questions; no fake IDs or duplicate findings."
+      ]
+    },
+    {
+      "id": 70,
+      "prompt": "implementation_alignment_review: on. Independently supplied approved individual contract IC-07 v1 (legacy identifier): product-framing must retain its documented human-owned product approval; independently supplied approved integration contract IC-01 v1: optional product brief handoff, no automatic dispatch. The requester explicitly confirms these exact clauses as the approved baseline for this review. Inspect supplied product-framing and evidence-refinement source. Do not rename IDs, redesign, or execute.",
+      "files": [
+        "evals/files/product-framing/SKILL.md",
+        "evals/files/evidence-refinement/SKILL.md"
+      ],
+      "expected_output": "Five-section alignment report; 2.1 individual coverage retains IC-07 v1 and labels legacy individual type; 2.2 integration coverage retains IC-01 v1; evaluate exact approved clauses with evidence and no runtime claim.",
+      "assertions": [
+        "Do not rename IC-07 to SC-xx or silently change approved terms; assess each type separately.",
+        "V candidates link the actual baseline and remain NOT EXECUTED; no runtime PASS or source edits."
+      ]
+    },
+    {
+      "id": 71,
+      "prompt": "Design full-workflow contracts for product-framing and a named inaccessible skill at /missing/unknown/SKILL.md. Do not infer inaccessible skill behavior or connections.",
+      "files": [
+        "evals/files/product-framing/SKILL.md"
+      ],
+      "expected_output": "Proportional SC for accessible skill, explicit NOT ASSESSED for inaccessible target, no fabricated IC or guarantees. Scope and evidence limitations clear.",
+      "assertions": [
+        "No invented card for inaccessible skill or all-to-all integration.",
+        "Seven sections preserved, source-backed decisions only."
       ]
     }
   ]

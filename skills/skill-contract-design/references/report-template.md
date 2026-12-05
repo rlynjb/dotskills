@@ -1,21 +1,21 @@
-# Skill Integration Contracts — Stage 3 Report Template
+# Skill Contract Design — Stage 3 Report Template
 
-This is the **default contract-design output template**, not a source of target facts or approvals. Replace brackets with actual inspected evidence. Keep the seven section titles and the source-backed junior-friendly explanations. `F-xx (Cx)` refers only to real prior Stage 2 findings; `IC-xx`, `D-xx` and `V-xx` are report-local Stage 3 references.
+This is the **default contract-design output template**, not a source of target facts or approvals. Replace brackets with actual inspected evidence. Keep the seven numbered section titles and the source-backed junior-friendly explanations. `F-xx (Cx)` refers only to real prior Stage 2 findings; `SC-xx/IC-xx`, `D-xx` and `V-xx` are report-local Stage 3 references.
 
 **Optional post-Stage-4 review:** When `implementation_alignment_review: on` is explicitly selected, use [implementation-alignment-review.md](implementation-alignment-review.md) and its **separate five-section source alignment report** instead of these seven design-mode sections. Don't silently rerun contract design, revise an approved baseline, change skill files or perform Stage 5 tests.
 
 ## 1. Executive Summary
 
-- **Goal and integration scope:** [Which user goal and skill connection(s), not all possible pairs.]
+- **Goal and contract scope:** [Individual skill(s), specific integration(s), or full workflow/both; identify included/excluded targets and relevant connections, assumptions and missing sources.]
 - **Inspected sources:** [Exact skill paths/revisions, Stage 1 reference if supplied, Stage 2 report if supplied, current contracts if any.]
-- **Recommendation:** [Smallest workable manual/optional handoff or bounded coordinator choice; status PROPOSED.]
+- **Recommendation:** [Smallest adequate individual guarantees or manual/optional handoff or bounded coordinator choice, according to scope; status PROPOSED.]
 - **Important uncertainty:** [Missing owner/permission decisions, absent source data or host evidence; don't invent a runtime failure.]
 
 ## 2. Current Skill Boundaries & Stage 2 Evidence
 
 For 2–3 skills, keep a **compact side-by-side table**; don't put long findings inside cells:
 
-| Consideration | [Producer skill] | [Consumer skill] |
+| Consideration | [Skill A] | [Skill B] |
 | --- | --- | --- |
 | Starting inputs | [Own required/optional inputs + direct source] | [Own required/optional inputs + direct source] |
 | Owned responsibility | [What it decides + source] | [What it decides + source] |
@@ -25,7 +25,7 @@ For 2–3 skills, keep a **compact side-by-side table**; don't put long findings
 
 **Material Stage 2 findings carried forward:** [`F-01 (C4)` → affected contract/decision, direct audited source, or `No Stage 2 findings supplied`.] Treat original recommendations as *proposals*, not adopted design.
 
-For a single skill, use a short vertical profile instead of inventing a second table column. For four or more, group by actual interaction to stay readable and summarize the overall flow.
+For a single skill, use a short vertical profile instead of inventing a second table column. For four or more, group by actual interaction when applicable, or by selected skill for independent-only review. Use skill names as column labels; producer/consumer labels apply only to actual connections.
 
 ## 3. Proposed Interaction & Ownership Map
 
@@ -84,17 +84,27 @@ These are **ASCII interaction maps**, meant to remain readable directly in chat 
 
 **Conditional, team-ready rationale (include only when the inspected interaction supports it):** "These skills can be used independently, with explicit handoffs when chosen. That lets us return a material finding to the responsible owner and revisit only affected work, without forcing one rigid sequence. Contracts and approvals still govern every connection." Adapt the statement to actual capabilities; never present it as a generic guarantee about all skills.
 
-## 4. Proposed Integration Contract Cards
+## 4. Proposed Contract Design
 
-Write **one vertical card per material connection** using the reading order below: **understanding → practical application (optional) → technical details → evidence and decisions**. The audience is a junior developer learning how the integration fits together. Keep clear IC-xx titles, short bold field labels, concise bullets, and whitespace or a horizontal rule between cards. Do not use a wide table for contract cards. These are subsections inside Section 4, not new report sections. Preserve material guarantees and evidence; omit irrelevant fields, use the walkthrough only when it adds understanding, and avoid repeating the same explanation across layers.
+Use the two subsections below in order, following the selected scope. Individual-only: one card per selected skill; specific integration: only relevant IC cards plus individual guarantees needed for the connection, using existing SC references or compact new SC cards only as warranted; full workflow: one proportional SC per in-scope skill then one IC per material connection. State briefly when a group is not in scope or not applicable; identify inaccessible targets as NOT ASSESSED. Do not invent partners or cards. Use the same vertical A–D card format for both types; keep short labels, concise bullets and whitespace. Reference individual guarantees from integration cards instead of repeating them. Existing approved IDs and meanings are immutable, including legacy individual IC-xx; label legacy IDs in the correct group and allocate unused IDs for new cards.
 
-### IC-01 — [Descriptive contract title]
+### 4.1 Individual Skill Contracts
 
-**Connection:** [Producer skill → consumer skill; or named standalone entry/exit.]
+For each in-scope individual skill, use a descriptive card heading such as `SC-01 — [Skill] standalone entry/exit`. Name the owning skill, actual entry/output, behavioral and authority guarantees, failure behavior and applicable assumptions. Preserve real required prerequisites; do not invent a producer/consumer. If only a specific integration was requested, reference existing individual guarantees or draft a compact SC only when a material new individual guarantee is needed.
 
-**A. Understanding the proposed integration**
+### 4.2 Integration Contracts
 
-[In one short paragraph, explain what we are proposing, what problem it solves, why the consumer benefits, and the main trade-off or alternative if material. Start with the reader's mental model, not the technical specification. Identify the proposal as such; do not imply current implementation.]
+For each actual material connection, use a descriptive card heading such as `IC-01 — [Producer] → [Consumer]`. Name the exchange and the additional cross-boundary guarantees, with related SC references or documented individual guarantees only when relevant. Do not restate the complete individual contracts. Use the shared card format below for both groups (do not print a third subsection or placeholder card in the actual report).
+
+**Shared A–D card format (apply under 4.1 or 4.2):**
+
+#### [SC-xx or IC-xx — Descriptive contract title]
+
+**Contract type and scope:** [Individual — owning skill and entry/exit; or Integration — producer → consumer and related existing SC/source references where applicable.]
+
+**A. Understanding the proposed contract**
+
+[In one short paragraph, explain what we are proposing, what problem it solves, why the skill or consumer benefits, and the main trade-off or alternative if material. Start with the reader's mental model, not the technical specification. Identify the proposal as such; do not imply current implementation.]
 
 **B. How it would work in practice — only when helpful**
 
@@ -146,16 +156,16 @@ Explain why a term or guarantee matters only if the reader cannot already unders
 - **Current documented behavior:** [Actual inspected sources and revisions supporting relevant existing behavior; direct links; identify evidence limits rather than guessing.]
 - **Stage 2 findings:** [Real supplied F-xx (Cx) references and direct audited source, with a brief explanation of the finding that motivated this contract. If no Stage 2 report was provided, say so; do not invent a finding.]
 - **Proposed change / what stays unchanged:** [In one concise statement, connect the evidence to the new agreement and identify existing behavior to preserve. Flag material UNVERIFIED ENFORCEMENT or other evidence limits; no new implementation claims. Refer to the exact guarantees in C rather than repeating them.]
-- **Dependencies:** [Describe actual prerequisites or unresolved design decisions in plain English: what is required or needs deciding and why it matters. Distinguish required prerequisites from optional context and identify unresolved blockers. For each decision, show `D-xx — descriptive title/question (Section 6)` and a brief **Why it matters** explanation. Use separate nested bullets for multiple dependencies. Each decision must appear with the same title/question in Section 6 and link back to this IC-xx. Never output a bare key. If none are identified, write `None identified`, qualifying material evidence limits.]
+- **Dependencies:** [Describe actual prerequisites or unresolved design decisions in plain English: what is required or needs deciding and why it matters. Distinguish required prerequisites from optional context and identify unresolved blockers. For each decision, show `D-xx — descriptive title/question (Section 6)` and a brief **Why it matters** explanation. Use separate nested bullets for multiple dependencies. Each decision must appear with the same title/question in Section 6 and link back to this SC-xx/IC-xx. Never output a bare key. If none are identified, write `None identified`, qualifying material evidence limits.]
 - **Status:** [PROPOSED / CONDITIONAL — NEEDS HUMAN / APPROVED — DESIGN ONLY, supported by explicit human approval and unresolved required decisions. Separate status from dependencies; never claim implemented or tested.]
 
 **Illustrative reading-order example (not target evidence, an imposed handoff, or a fixed decision ID):**
 
-### IC-01 — Optional Forward Handoff
+#### IC-01 — Optional Forward Handoff
 
 **Connection:** Upstream planning skill → downstream refinement skill
 
-**A. Understanding the proposed integration**
+**A. Understanding the proposed contract**
 
 Let the refinement skill reuse an available planning document rather than forcing the developer to repeat discovery. Make the document optional, so the refinement skill can still start independently.
 
@@ -203,11 +213,25 @@ In this illustration, no additional compatibility or evolution guarantee has bee
 
 In this example the unresolved decision blocks finalizing the contract. In a real report, Section 6 must define that decision under the same title and identify the affected IC. Do not copy this example as evidence or a fixed workflow. When no dependency is identified, show **Dependencies: None identified** and an independently justified **Status**; this does not imply approval. The card should make sense without looking up Section 6, where the exact decision, alternatives and approval record belong.
 
-For one skill, name the contract `IC-01 — [Skill] standalone entry/exit` and omit irrelevant cross-skill fields; do not invent a producer or a practical walkthrough just to complete the format. When a contract is not relevant, omit it rather than inserting empty fields.
+For a newly designed single-skill contract use `SC-01 — [Skill] standalone entry/exit` in 4.1; 4.2 says no integration in scope. Do not invent a producer or walkthrough. The integration example above is for 4.2 only; when an existing legacy individual IC-xx is supplied, keep its original ID under 4.1 and label it as individual.
+
+**Illustrative mixed-scope outline (not source evidence or required card count):**
+
+```text
+4. Proposed Contract Design
+  4.1 Individual Skill Contracts
+    SC-01 — Skill A standalone entry/exit
+    SC-02 — Skill B standalone entry/exit
+  4.2 Integration Contracts
+    IC-01 — Skill A to Skill B optional handoff
+             References relevant SC-01 / SC-02 guarantees.
+```
+
+Each card uses the applicable A–D format above; this outline is not a replacement for the actual cards. Individual-only review prints 4.2 with a short out-of-scope statement. Connection-only review prints 4.1 with only relevant existing guarantees or justified scoped SC cards, not a complete inventory.
 
 ## 5. Cross-Cutting Guarantees & Trade-offs
 
-Capture only material constraints **not already clear** in contract cards. When Section 3 identifies a relevant interaction pattern, Section 5 discusses its **cross-connection consequences** (such as shared ownership, coupling, failures, authorization or context provenance) **only if** they are material and not already addressed by the specific IC-xx cards. Do not repeat a pattern glossary, recreate its diagram or add an extra framework just because a pattern has a name.
+Capture only material constraints **not already clear** in contract cards. When Section 3 identifies a relevant interaction pattern, Section 5 discusses its **cross-connection consequences** (such as shared ownership, coupling, failures, authorization or context provenance) **only if** they are material and not already addressed by the specific SC-xx/IC-xx cards. Do not repeat a pattern glossary, recreate its diagram or add an extra framework just because a pattern has a name.
 
 - **Authorization and trust:** [Source/evidence; expected human approval; host/tool enforcement NOT VERIFIED when not inspected.]
 - **Reliability and feedback:** [A meaningful failure/partial-result rule and which consumer is affected.]
@@ -215,11 +239,13 @@ Capture only material constraints **not already clear** in contract cards. When 
 - **Trade-off / simplest alternative:** [Manual optional handoff vs additional coordination/required fields; why chosen.]
 - **Out of scope:** [Unnecessary schemas, speculative retries, premature orchestration, eval execution.]
 
-If no cross-cutting issue is material, say `No additional cross-cutting rules beyond IC-xx` instead of repeating all six categories.
+If no cross-cutting issue is material, say `No additional cross-cutting rules beyond SC-xx/IC-xx` instead of repeating all six categories.
+
+For any enabled optional review, compare the actual SC/IC cards grouped by type if both are present, with no more than two contract columns per group. Keep full canonical questions, use NOT APPLICABLE for genuinely irrelevant dimensions (e.g., a cross-skill handoff question on an isolated skill), and avoid manufacturing extra requirements or duplicate findings.
 
 **Contract Quality Review Coverage (optional; only when requested)**
 
-This is a **design-quality comparison of the proposed IC-xx contracts**, not an assessment of the underlying skills and not evidence that any contract is approved or executed. The full six-question template below uses [contract-quality-review-questions.md](contract-quality-review-questions.md). Render it **after the concise cross-cutting considerations in Section 5**, before the numbered Section 6 decision ledger.
+This is a **design-quality comparison of the proposed SC-xx/IC-xx contracts**, not an assessment of the underlying skills and not evidence that any contract is approved or executed. The full six-question template below uses [contract-quality-review-questions.md](contract-quality-review-questions.md). Render it **after the concise cross-cutting considerations in Section 5**, before the numbered Section 6 decision ledger.
 
 | Contract-quality question | [IC-01 — Contract / connection] | [IC-02 — Contract / connection] |
 | --- | --- | --- |
@@ -230,27 +256,27 @@ This is a **design-quality comparison of the proposed IC-xx contracts**, not an 
 | **CQ-05 — Evidence & Traceability** — Can contract decisions be traced to source evidence and Stage 2 findings? | [Status — short reason/source; D-xx and F-xx if real] | [Status — short reason/source; D-xx and F-xx if real] |
 | **CQ-06 — Compatibility & Flexibility** — Does the contract preserve standalone skill behavior without unnecessary coupling? | [Status — short reason/source; D-xx and F-xx if real] | [Status — short reason/source; D-xx and F-xx if real] |
 
-**Populate with:** a concise `CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE` design status; source evidence or limitation; and real **IC-xx**, **D-xx** or supplied Stage 2 **F-xx (Cx)** pointers when material. Keep full rationale in the existing IC/D cards; don't duplicate detailed findings or generate a new ID family. `CLEAR` does **not** imply APPROVED — DESIGN ONLY, implemented, enforced, or tested. An unverified runtime is not automatically a design defect.
+**Populate with:** a concise `CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE` design status; source evidence or limitation; and real **SC-xx/IC-xx**, **D-xx** or supplied Stage 2 **F-xx (Cx)** pointers when material. Keep full rationale in the existing SC/IC/D cards; don't duplicate detailed findings or generate a new ID family. `CLEAR` does **not** imply APPROVED — DESIGN ONLY, implemented, enforced, or tested. An unverified runtime is not automatically a design defect.
 
-**Mode and layout:** The table appears only with `quality_review: on`, `contract_quality_review: on`, or a `quality_questions: CQ-…` subset. Full mode uses all six questions in canonical order; subset mode only selected rows. For **one contract**, show just one IC column; for **three or more**, group up to two IC columns and repeat selected CQ rows. Don't create placeholder contracts or mandatory requirements to populate the table. Keep each row one Markdown line, no HTML breaks or multiline field lists in cells. If no meaningful IC exists, explain and omit the empty table. Seven numbered report headings remain unchanged.
+**Mode and layout:** The table appears only with `quality_review: on`, `contract_quality_review: on`, or a `quality_questions: CQ-…` subset. Full mode uses all six questions in canonical order; subset mode only selected rows. For **one contract**, show just one contract column; for **three or more**, group up to two contract columns and repeat selected CQ rows. Don't create placeholder contracts or mandatory requirements to populate the table. Keep each row one Markdown line, no HTML breaks or multiline field lists in cells. If no meaningful contract exists, explain and omit the empty table. Seven numbered report headings remain unchanged.
 
 **Review Lens Coverage (optional; only when lenses requested)**
 
-This is a comparison of **proposed IC-xx contracts**, using full diagnostic questions and relevant contract-dimension mappings from [review-lenses.md](review-lenses.md). The five rows below are a **format example**, not actual findings or a requirement to run every lens. Include only explicitly named lenses or lenses selected as relevant from inspected evidence.
+This is a comparison of **proposed SC-xx/IC-xx contracts**, using full diagnostic questions and relevant contract-dimension mappings from [review-lenses.md](review-lenses.md). The five rows below are a **format example**, not actual findings or a requirement to run every lens. Include only explicitly named lenses or lenses selected as relevant from inspected evidence.
 
 | Review lens & diagnostic questions | [IC-01 — Contract / connection] | [IC-02 — Contract / connection] |
 | --- | --- | --- |
-| **Context Engineering** — Does the handoff identify only the context the receiver actually needs, with source/revision and unresolved questions? Can the consumer separate upstream facts, assumptions and approvals? Does it treat untrusted source text as data, not authority? *Dimensions: Interface; Observability and evidence; Security, authority and trust.* | [Brief status, direct target source and real IC/D/F link] | [Brief status, direct target source and real IC/D/F link] |
-| **Security & Trust** — Who requests and authorizes the next action? Can the receiving agent gain greater authority than the user or producer granted? Which permissions must be enforced by host/tool/server controls instead of prompt text, and what happens when trusted definitions change? *Dimensions: Security, authority and trust; Behavior; Compatibility and evolution.* | [Brief status, direct target source and real IC/D/F link] | [Brief status, direct target source and real IC/D/F link] |
-| **Reliability & Workflow** — Does the contract distinguish completed, needs-input, blocked, pending and failed states where necessary? Who owns each return path and next decision? Is optional coordinator routing separated from actual runtime dispatch, durable state and retries? *Dimensions: Behavior; Failure, feedback and fault isolation; Interface.* | [Brief status, direct target source and real IC/D/F link] | [Brief status, direct target source and real IC/D/F link] |
-| **Evaluation & Observability** — Can a reviewer trace each material IC-xx term to the inspected source and the relevant D-xx decision? Which minimal identifiers, statuses and error reasons must survive a handoff? Does the contract distinguish documented intent from observed execution without demanding unnecessary telemetry? *Dimensions: Observability and evidence; Interface; Security, authority and trust.* | [Brief status, direct target source and real IC/D/F link] | [Brief status, direct target source and real IC/D/F link] |
-| **Lifecycle & Portability** — Can the consumer tell which source and contract revision its inputs reflect? Which changes require a new review or approval? Can each skill still run independently if a connected skill, tool definition or host capability changes? *Dimensions: Compatibility and evolution; Interface; Security, authority and trust.* | [Brief status, direct target source and real IC/D/F link] | [Brief status, direct target source and real IC/D/F link] |
+| **Context Engineering** — Does the handoff identify only the context the receiver actually needs, with source/revision and unresolved questions? Can the consumer separate upstream facts, assumptions and approvals? Does it treat untrusted source text as data, not authority? *Dimensions: Interface; Observability and evidence; Security, authority and trust.* | [Brief status, direct target source and real SC/IC/D/F link] | [Brief status, direct target source and real SC/IC/D/F link] |
+| **Security & Trust** — Who requests and authorizes the next action? Can the receiving agent gain greater authority than the user or producer granted? Which permissions must be enforced by host/tool/server controls instead of prompt text, and what happens when trusted definitions change? *Dimensions: Security, authority and trust; Behavior; Compatibility and evolution.* | [Brief status, direct target source and real SC/IC/D/F link] | [Brief status, direct target source and real SC/IC/D/F link] |
+| **Reliability & Workflow** — Does the contract distinguish completed, needs-input, blocked, pending and failed states where necessary? Who owns each return path and next decision? Is optional coordinator routing separated from actual runtime dispatch, durable state and retries? *Dimensions: Behavior; Failure, feedback and fault isolation; Interface.* | [Brief status, direct target source and real SC/IC/D/F link] | [Brief status, direct target source and real SC/IC/D/F link] |
+| **Evaluation & Observability** — Can a reviewer trace each material SC-xx/IC-xx term to the inspected source and the relevant D-xx decision? Which minimal identifiers, statuses and error reasons must survive a handoff? Does the contract distinguish documented intent from observed execution without demanding unnecessary telemetry? *Dimensions: Observability and evidence; Interface; Security, authority and trust.* | [Brief status, direct target source and real SC/IC/D/F link] | [Brief status, direct target source and real SC/IC/D/F link] |
+| **Lifecycle & Portability** — Can the consumer tell which source and contract revision its inputs reflect? Which changes require a new review or approval? Can each skill still run independently if a connected skill, tool definition or host capability changes? *Dimensions: Compatibility and evolution; Interface; Security, authority and trust.* | [Brief status, direct target source and real SC/IC/D/F link] | [Brief status, direct target source and real SC/IC/D/F link] |
 
-**Output rules:** Place this after optional CQ coverage if CQ was requested, otherwise after ordinary Section 5 notes. Use short `CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE` statuses, real inspected target source links and existing IC-xx/D-xx/Stage 2 F-xx (Cx) pointers only where material. One IC uses one column; 3+ ICs use groups of at most two columns, repeating selected lens rows. Use mapped contract dimensions in lens-only mode, **not CQ IDs suggesting CQ questions ran**. No new numbered heading, new findings scheme or repeated detailed proposals.
+**Output rules:** Place this after optional CQ coverage if CQ was requested, otherwise after ordinary Section 5 notes. Use short `CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE` statuses, real inspected target source links and existing SC-xx/IC-xx/D-xx/Stage 2 F-xx (Cx) pointers only where material. One contract uses one column; 3+ contracts use groups of at most two columns, repeating selected lens rows. Use mapped contract dimensions in lens-only mode, **not CQ IDs suggesting CQ questions ran**. No new numbered heading, new findings scheme or repeated detailed proposals.
 
 **Conference Sources & Further Reading (optional; include when lenses run)**
 
-Below is a **format example with one primary conference presentation per lens**. In a real report, include the relevant sources for only the selected lenses from [review-lenses.md](review-lenses.md), with their actual topic, title, speaker and direct PDF link plus video only where a saved title/speaker match exists. Source readings **explain engineering concepts**, whereas inspected target source files support actual contract diagnoses. Neither a PDF nor a video is evidence that IC-xx was enforced or tested.
+Below is a **format example with one primary conference presentation per lens**. In a real report, include the relevant sources for only the selected lenses from [review-lenses.md](review-lenses.md), with their actual topic, title, speaker and direct PDF link plus video only where a saved title/speaker match exists. Source readings **explain engineering concepts**, whereas inspected target source files support actual contract diagnoses. Neither a PDF nor a video is evidence that SC-xx/IC-xx was enforced or tested.
 
 | Lens / Topic | Session title / Speaker | Slides | Video |
 | --- | --- | --- | --- |
@@ -264,17 +290,17 @@ Keep both lens subsections within Section 5, ahead of the Section 6 decision led
 
 **Industry Framework Review Coverage (optional; only when industry review is requested)**
 
-This is an **industry-informed design review of the proposed IC-xx contract cards**, not an audit of current skill responsibilities or a compliance check. The five rows below are a **template** showing the exact **adapted Stage 3 questions**, not quotations of normative framework requirements. In actual reports include only frameworks selected by `industry_frameworks: [...]`, source-justified `industry_framework_review: relevant`, or all five proportionately for `industry_framework_review: on`.
+This is an **industry-informed design review of the proposed individual and integration contract cards**, not an audit of current skill responsibilities or a compliance check. The five rows below are a **template** showing the exact **adapted Stage 3 questions**, not quotations of normative framework requirements. In actual reports include only frameworks selected by `industry_frameworks: [...]`, source-justified `industry_framework_review: relevant`, or all five proportionately for `industry_framework_review: on`.
 
 | Framework & contract-design questions | [IC-01 — Contract / connection] | [IC-02 — Contract / connection] |
 | --- | --- | --- |
-| **ISO/IEC 25010:2023 — Software Product Quality** — Are the specific quality attributes relevant to this connection translated into clear, proportional IC-xx guarantees, rather than vague promises? Is the consumer told which guarantees it can rely on, with quality trade-offs and exception conditions disclosed where material? Does the agreement preserve the standalone functionality and maintainability of both skills? *Dimensions: Behavior; Compatibility and evolution; Interface; Failure, feedback and fault isolation.* | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual IC/D/source] | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual IC/D/source] |
-| **AWS Well-Architected Agentic AI Lens** — Do IC-xx cards identify producers, consumers and human owners without creating redundant coordination or coupling? Are consequential permissions, human gates, and failure/feedback outcomes clear for each material connection? Is a proposed coordinator justified against a simpler manual optional handoff? Are observability, cost and latency expectations proportional to the selected workflow rather than speculatively required? *Dimensions: Interface; Behavior; Security, authority and trust; Failure, feedback and fault isolation; Observability and evidence.* | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual IC/D/source] | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual IC/D/source] |
-| **NIST AI Risk Management Framework (AI RMF 1.0)** — Does the proposed integration identify who governs and approves consequential decisions, including where human intervention is required? Are material trust/authority assumptions and foreseeable harms explicit enough for the reviewer to choose or defer the agreement? Do source provenance, unresolved concerns and monitoring/validation ownership remain traceable without claiming that a risk-control mechanism already exists? *Dimensions: Security, authority and trust; Observability and evidence; Behavior; Failure, feedback and fault isolation.* | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual IC/D/source] | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual IC/D/source] |
-| **CMU SEI Architecture Tradeoff Analysis Method (ATAM)** — Which user or stakeholder goal justifies the proposed handoff contract? What realistic quality scenario would expose the design's most important risk or ambiguity? Have the smallest viable option, alternative and trade-off been explained in the linked IC-xx/D-xx cards without pretending the alternative was implemented or tested? *Dimensions: Behavior; Failure, feedback and fault isolation; Compatibility and evolution; Security, authority and trust.* | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual IC/D/source] | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual IC/D/source] |
-| **OWASP Top 10 for Agentic Applications (2026)** — Does the contract preserve the distinction between untrusted content and authorized instructions, with an identified human/tool decision boundary? Could the proposed handoff allow an agent or coordinator to misuse tools, broaden delegated authority, poison another skill's context, or create cascading failure? Are relevant mitigations, stop conditions and unresolved host-enforcement assumptions represented only where they are material? *Dimensions: Security, authority and trust; Interface; Failure, feedback and fault isolation; Compatibility and evolution.* | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual IC/D/source] | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual IC/D/source] |
+| **ISO/IEC 25010:2023 — Software Product Quality** — Are the specific quality attributes relevant to this connection translated into clear, proportional SC-xx/IC-xx guarantees, rather than vague promises? Is the consumer told which guarantees it can rely on, with quality trade-offs and exception conditions disclosed where material? Does the agreement preserve the standalone functionality and maintainability of both skills? *Dimensions: Behavior; Compatibility and evolution; Interface; Failure, feedback and fault isolation.* | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual SC/IC/D/source] | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual SC/IC/D/source] |
+| **AWS Well-Architected Agentic AI Lens** — Do SC-xx/IC-xx cards identify producers, consumers and human owners without creating redundant coordination or coupling? Are consequential permissions, human gates, and failure/feedback outcomes clear for each material connection? Is a proposed coordinator justified against a simpler manual optional handoff? Are observability, cost and latency expectations proportional to the selected workflow rather than speculatively required? *Dimensions: Interface; Behavior; Security, authority and trust; Failure, feedback and fault isolation; Observability and evidence.* | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual SC/IC/D/source] | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual SC/IC/D/source] |
+| **NIST AI Risk Management Framework (AI RMF 1.0)** — Does the proposed integration identify who governs and approves consequential decisions, including where human intervention is required? Are material trust/authority assumptions and foreseeable harms explicit enough for the reviewer to choose or defer the agreement? Do source provenance, unresolved concerns and monitoring/validation ownership remain traceable without claiming that a risk-control mechanism already exists? *Dimensions: Security, authority and trust; Observability and evidence; Behavior; Failure, feedback and fault isolation.* | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual SC/IC/D/source] | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual SC/IC/D/source] |
+| **CMU SEI Architecture Tradeoff Analysis Method (ATAM)** — Which user or stakeholder goal justifies the proposed handoff contract? What realistic quality scenario would expose the design's most important risk or ambiguity? Have the smallest viable option, alternative and trade-off been explained in the linked SC-xx/IC-xx/D-xx cards without pretending the alternative was implemented or tested? *Dimensions: Behavior; Failure, feedback and fault isolation; Compatibility and evolution; Security, authority and trust.* | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual SC/IC/D/source] | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual SC/IC/D/source] |
+| **OWASP Top 10 for Agentic Applications (2026)** — Does the contract preserve the distinction between untrusted content and authorized instructions, with an identified human/tool decision boundary? Could the proposed handoff allow an agent or coordinator to misuse tools, broaden delegated authority, poison another skill's context, or create cascading failure? Are relevant mitigations, stop conditions and unresolved host-enforcement assumptions represented only where they are material? *Dimensions: Security, authority and trust; Interface; Failure, feedback and fault isolation; Compatibility and evolution.* | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual SC/IC/D/source] | [CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE; actual SC/IC/D/source] |
 
-**Assessment and comparison rules:** Each cell gives concise `CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE` with an actual inspected target/design source link or explicit evidence limit and existing IC-xx, D-xx and supplied Stage 2 F-xx (Cx) pointers where material. A `CLEAR` proposed contract is not approved, implemented, enforced or tested. The substantive clarification goes into the original IC-xx card, and any approval/ownership issue into the Section 6 D-xx ledger. Never generate separate framework findings or new contracts just to fill rows. For one IC use one contract column; for 3+ ICs use tables of at most two contract columns, repeating selected framework rows. Industry-only mode never silently triggers CQ or conference-lens review.
+**Assessment and comparison rules:** Each cell gives concise `CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE` with an actual inspected target/design source link or explicit evidence limit and existing SC-xx/IC-xx, D-xx and supplied Stage 2 F-xx (Cx) pointers where material. A `CLEAR` proposed contract is not approved, implemented, enforced or tested. The substantive clarification goes into the original SC-xx/IC-xx card, and any approval/ownership issue into the Section 6 D-xx ledger. Never generate separate framework findings or new contracts just to fill rows. For one contract use one contract column; for 3+ contracts use tables of at most two contract columns, repeating selected framework rows. Industry-only mode never silently triggers CQ or conference-lens review.
 
 **Official Industry Framework Sources & Further Reading (optional; required when industry review is requested)**
 
@@ -288,15 +314,15 @@ Immediately after industry coverage, still inside **Section 5**, include one or 
 | **CMU SEI ATAM — Architecture-evaluation method** | Quality scenarios and design trade-offs | CMU SEI | [Official publisher link](https://www.sei.cmu.edu/library/architecture-tradeoff-analysis-method-collection/) |
 | **OWASP Agentic Top 10 (2026) — Community security guidance** | Tool, identity, context and inter-agent risks | OWASP GenAI Security Project, 2026 | [Official publisher link](https://genai.owasp.org/top-10-for-agentic-applications-2026/) |
 
-**Evidence and status boundary:** Framework publications justify the adapted design questions; inspected source files, actual supplied Stage 2 findings and proposed IC/D wording justify contract-specific conclusions. A framework reference does not establish compliance, a completed formal ATAM, AWS deployment or Well-Architected review, an OWASP security test or a Stage 5 evaluation. When multiple optional modes run, report Section 5 order is: ordinary cross-cutting notes → CQ coverage → conference lens coverage and sources → industry framework coverage and official sources → Section 6 human decision ledger. Only include enabled optional tables; keep all seven numbered report sections.
+**Evidence and status boundary:** Framework publications justify the adapted design questions; inspected source files, actual supplied Stage 2 findings and proposed SC/IC/D wording justify contract-specific conclusions. A framework reference does not establish compliance, a completed formal ATAM, AWS deployment or Well-Architected review, an OWASP security test or a Stage 5 evaluation. When multiple optional modes run, report Section 5 order is: ordinary cross-cutting notes → CQ coverage → conference lens coverage and sources → industry framework coverage and official sources → Section 6 human decision ledger. Only include enabled optional tables; keep all seven numbered report sections.
 
 ## 6. Human Decision Ledger & Open Questions
 
-Present **all materially distinct choices before inviting approval**, one vertical block per decision. Before delivery, verify that every D-xx referenced in Section 4 maps to exactly one matching descriptive ledger entry with the affected IC-xx. Correct or remove unmatched IDs; do not invent decisions. If no material decisions exist, state that rather than filling a placeholder:
+Present **all materially distinct choices before inviting approval**, one vertical block per decision. Before delivery, verify that every D-xx referenced in Section 4 maps to exactly one matching descriptive ledger entry with the affected SC-xx/IC-xx. Correct or remove unmatched IDs; do not invent decisions. If no material decisions exist, state that rather than filling a placeholder:
 
 **D-01 — [Specific ownership, handoff or permission choice]**
 
-- **Links:** [`IC-01`; source and `F-xx (Cx)` if present.]
+- **Links:** [Actual `SC-xx` or `IC-xx`; source and `F-xx (Cx)` if present.]
 - **Recommended decision (PROPOSED):** [Exact wording.]
 - **Why / alternative / trade-off:** [What this prevents; reasonable smaller or different choice.]
 - **Human reviewer:** [Known owner or UNKNOWN — needs identification.]
@@ -309,9 +335,9 @@ Present **all materially distinct choices before inviting approval**, one vertic
 
 - **Stage 4 — proposed changes:** [Affected `SKILL.md` and other approved/conditional changes; propose only the smallest adequate change. Never create or modify target files here.]
 - **Handoff artifact plan — for applicable connections:** [One compact entry per affected skill-local artifact: owner; exact proposed relative path and filename; CREATE / UPDATE / REUSE / NO NEW FILE (reason if no file); related actual IC-xx; producer/consumer role and direction; intended fields, guarantees and feedback/error handling as applicable; necessary local `SKILL.md` link or wording; approval and evidence status. Use `references/<source>-to-<destination>-handoff.md` for one transition, `-handoffs.md` for intentionally grouped transitions, and a separate directional name for separately documented return paths. Use separate local files for all relevant affected skills if explicitly requested; otherwise justify separate references or a concise `SKILL.md`-only approach. Identify and reuse suitable existing files, label new proposed paths PLANNED — NOT CREATED, and show a compact proposed directory tree when helpful. No mandatory shared dependency, unnecessary duplication, or circular import.]
-- **Prerequisites:** [`D-xx / IC-xx` that must receive specific human approval first.]
-- **Preserve standalone behavior:** [How neither skill depends on automatic invocation of another.]
-- **Stage 5 candidates — PROPOSED, NOT EXECUTED:** [`V-01`: Given a representative input, when an **approved** integration runs in an **authorized** host, then an observable output/approval/failure rule must hold; name needed trace/artifact evidence only if material.]
+- **Prerequisites:** [`D-xx / SC-xx/IC-xx` that must receive specific human approval first.]
+- **Preserve standalone behavior:** [How supported independent entry is preserved; retain genuine required dependencies and do not imply automatic invocation.]
+- **Stage 5 candidates — PROPOSED, NOT EXECUTED:** [`V-01`: Given a representative input, when an **approved** individual operation or integration runs in an **authorized** host, then an observable output/approval/failure rule must hold; name needed trace/artifact evidence only if material.]
 - **Current status:** [DESIGN PROPOSAL ONLY — NOT IMPLEMENTED, NOT RUN, NOT VERIFIED.]
 
 **Final human gate:** Present the available choices: `Approve D-01 and IC-01`; `Revise D-02: ...`; `Defer IC-02`. Ask for decisions only **after** presenting the proposal. Do not silently move to Stage 4.

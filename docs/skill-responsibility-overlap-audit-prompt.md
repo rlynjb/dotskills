@@ -216,4 +216,4 @@ Remain read-only. **Do not**:
 - Specify dispatch algorithms, retry policies, or orchestration design.
 - Implement recommendations or claim unapproved decisions are final.
 
-**Final deliverable:** An evidence-based **Skill Responsibility & Overlap Audit** that provides the foundation for a separate **Skill Integration Contracts** assessment.
+**Final deliverable:** An evidence-based **Skill Responsibility & Overlap Audit** that provides the foundation for a separate **Skill Contract Design** assessment.

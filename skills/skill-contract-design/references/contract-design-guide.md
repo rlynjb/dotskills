@@ -1,26 +1,26 @@
 # Integration Contract Design Guide — Stage 3
 
-This reference supports `skill-integration-contracts`. It is **not** a separate skill, standards certification, runtime enforcement, or another workflow stage. Select only relevant questions; the aim is a **minimum dependable agreement between independently useful skills**, not a fully prescriptive prompt or distributed-system specification.
+This reference supports `skill-contract-design`. It is **not** a separate skill, standards certification, runtime enforcement, or another workflow stage. Select only relevant questions; the aim is a **minimum dependable agreement for a skill or between independently useful skills**, not a fully prescriptive prompt or distributed-system specification.
 
 ## Optional source alignment check after Stage 4
 
-The skill can be rerun with `implementation_alignment_review: on` for an **adaptive, read-only source review** after Stage 4. Verified approved IC/D terms support Approved Design Alignment; an independent proposal without verified approval supports Provisional Design Alignment; source without independent design supports Source-Based Integration Assessment. Missing approval limits verdicts and validation basis, not the five-section report or justified Stage 5 candidates. See [implementation-alignment-review.md](implementation-alignment-review.md) for mode-specific verdicts and routing. Missing runtime traces alone do not establish a source defect. Stage 5 is separately authorized executed verification; testing documented behavior is not proof of approved-contract compliance.
+The skill can be rerun with `implementation_alignment_review: on` for an **adaptive, read-only source review** after Stage 4. Verified approved SC/IC/D terms support Approved Design Alignment; an independent proposal without verified approval supports Provisional Design Alignment; source without independent design supports Source-Based Integration Assessment. Missing approval limits verdicts and validation basis, not the five-section report or justified Stage 5 candidates. See [implementation-alignment-review.md](implementation-alignment-review.md) for mode-specific verdicts and routing. Missing runtime traces alone do not establish a source defect. Stage 5 is separately authorized executed verification; testing documented behavior is not proof of approved-contract compliance.
 
 ## The distinction between Stage 2 and Stage 3
 
 - **Stage 2 asks:** What inputs, responsibilities, outputs, handoffs, boundaries and feedback paths are **currently** documented? Which are shared, missing or ambiguous? Evidence link: `F-xx (Cx)`.
-- **Stage 3 asks:** For a **selected intended connection**, what precise exchange and behavior can its producer, consumer and human reviewer **agree to rely on**? Design link: `IC-xx` and `D-xx`.
+- **Stage 3 asks:** What individual skill behavior or selected cross-skill exchange can users, participating skills and human reviewers agree to rely on? Design link: `SC-xx` for individual, `IC-xx` for integration, and `D-xx` for human decisions. Choose scope explicitly; one SC per selected skill for individual/full-workflow scope, one IC per real connection, bounded integration-specific coverage. Keep existing IDs and reference shared guarantees instead of duplicating them.
 - **Stage 4 implements** approved wording, contract files, routing or controls; **Stage 5 verifies** actual behavior. Stage 3 may note what evidence future validation would need but cannot say a test passed.
 - **Standalone first:** A skill that can independently start from an idea/ticket must remain able to do so; consuming a PRD when voluntarily supplied is not a required dependency. Do not remove a real required safety or data gate just to make a flow optional.
 
 ## Handoff artifact structure and naming — Stage 3
 
-File naming and folder placement are technical design choices, not Stage 2 findings. Design the smallest documentation structure that represents the agreed IC-xx contract without making optional integrations a required dependency.
+File naming and folder placement are technical design choices, not Stage 2 findings. Design the smallest documentation structure that represents the agreed SC-xx/IC-xx contract without making optional integrations a required dependency.
 
 1. Inspect each participating skill's existing documentation and local references. Keep standalone entry, core workflow, outputs, authority limits and concise handoff rules in its own `SKILL.md`. Reuse a suitable existing reference where possible; consider broken links before proposing a rename.
 2. Plan separate local handoff documentation when detailed mappings, examples, conditionals or conflict handling justify it, or when requested for each affected skill. Otherwise explain why concise `SKILL.md` instructions suffice.
 3. Put detailed handoff artifacts under the owning skill's `references/`. A single direction uses `<source>-to-<destination>-handoff.md`; use `<descriptive-name>-handoffs.md` only for a file intentionally covering multiple transitions. Reverse feedback uses its own directional name when separate. Producer and consumer can each own role-specific guidance with the same directional filename in their respective packages when needed; keep both aligned to the same contract. Do not introduce mandatory shared dependencies, circular imports or unnecessary duplication.
-4. In Section 7, record each owning skill, relative path, CREATE / UPDATE / REUSE / NO NEW FILE, real IC-xx, role/direction, intended contents and local instruction/link changes, status and approval dependency. Clearly distinguish existing verified files from proposed paths (PLANNED — NOT CREATED). Use a small directory tree only where it aids understanding.
+4. In Section 7, record each owning skill, relative path, CREATE / UPDATE / REUSE / NO NEW FILE, real SC-xx/IC-xx, role/direction, intended contents and local instruction/link changes, status and approval dependency. Clearly distinguish existing verified files from proposed paths (PLANNED — NOT CREATED). Use a small directory tree only where it aids understanding.
 5. Treat the plan as a proposed design until the specific version is approved. Stage 4 creates/updates files and folders with separate authorization; Stage 5 tests actual behavior.
 
 ## Six contract dimensions — consider, don't force
@@ -79,25 +79,25 @@ For background, see [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and [RFC 
 
 ## Optional Contract Quality Review (CQ-01–CQ-06)
 
-The six contract dimensions above guide **drafting**. The optional [Contract Quality Review Questions](contract-quality-review-questions.md) inspect the **quality of proposed IC-xx terms**. They are distinct from Stage 2's Q-01–Q-10 skill-review questions and from Stage 5 behavioral tests.
+The six contract dimensions above guide **drafting**. The optional [Contract Quality Review Questions](contract-quality-review-questions.md) inspect the **quality of proposed SC-xx/IC-xx terms**. They are distinct from Stage 2's Q-01–Q-10 skill-review questions and from Stage 5 behavioral tests.
 
 Set `quality_review: on` (or `contract_quality_review: on`) to review all six, or `quality_questions: CQ-03,CQ-06` for selected questions. The default report has no CQ table.
 
-Apply questions only **after a meaningful IC-xx exists**. In Section 5, place Contract Quality Review Coverage after normal material cross-cutting notes and before the D-xx human decision ledger. Link any `NEEDS CLARIFICATION` to a specific proposed IC revision; link `NEEDS HUMAN` to a real D decision. If Stage 2 F-xx findings were not provided, cite inspected sources directly rather than inventing IDs.
+Apply questions only **after a meaningful individual or integration contract exists**. In Section 5, place Contract Quality Review Coverage after normal material cross-cutting notes and before the D-xx human decision ledger. Link any `NEEDS CLARIFICATION` to a specific proposed contract revision; link `NEEDS HUMAN` to a real D decision. If Stage 2 F-xx findings were not provided, cite inspected sources directly rather than inventing IDs.
 
 A `CLEAR` proposed contract is not an approved or enforced contract. Avoid unnecessary schema/permission/telemetry requirements introduced only to fill a checklist cell. The reviewer still approves, revises, rejects or defers the exact terms.
 
 ## Optional conference lenses and source-linked learning
 
-Read [review-lenses.md](review-lenses.md) only when the user selects named lenses or `review_lenses: relevant`. Their five names mirror the Stage 2 topics but the diagnostic questions assess **Stage 3 IC-xx handoff design**. Under Section 5, put normal cross-cutting analysis first, optional **CQ coverage** second, **Review Lens Coverage** third, and **Conference Sources & Further Reading** fourth. The lens/source subsections are omitted when lenses are off. Lenses do **not** activate CQ unless CQ was requested.
+Read [review-lenses.md](review-lenses.md) only when the user selects named lenses or `review_lenses: relevant`. Their five names mirror the Stage 2 topics but the diagnostic questions assess **Stage 3 SC-xx/IC-xx handoff design**. Under Section 5, put normal cross-cutting analysis first, optional **CQ coverage** second, **Review Lens Coverage** third, and **Conference Sources & Further Reading** fourth. The lens/source subsections are omitted when lenses are off. Lenses do **not** activate CQ unless CQ was requested.
 
 Keep two evidence types separate: inspected target skills/approved decisions support factual contract findings; conference sources support the review **perspective and further learning**. Show the original session topic, talk title, speaker and actual PDF/YouTube link directly in the report. Do not invent video URLs or claim conference takeaways are official standards. Read only applicable lenses, preserve independent skill operation, and avoid a second issue numbering scheme.
 
 ## Optional industry framework review
 
-The [industry-framework-review-lenses.md](industry-framework-review-lenses.md) questions are designed for **Stage 3 IC-xx proposals**; Stage 2's corresponding file examines **existing skills and responsibility boundaries**. The same industry frameworks can inform both stages without creating the same review.
+The [industry-framework-review-lenses.md](industry-framework-review-lenses.md) questions are designed for **Stage 3 SC-xx/IC-xx proposals**; Stage 2's corresponding file examines **existing skills and responsibility boundaries**. The same industry frameworks can inform both stages without creating the same review.
 
-Load only when `industry_framework_review: relevant`, `industry_framework_review: on` or a named `industry_frameworks` subset is explicitly supplied. The framework questions inspect the existing six contract dimensions, not another set of mandatory contract fields. In Section 5, place optional industry coverage and official publisher readings **after** CQ and conference coverage if those are enabled. A publisher source justifies the question, not target-skill correctness, actual runtime enforcement or certification. Preserve the IC/D human decision structure and avoid unnecessary orchestration.
+Load only when `industry_framework_review: relevant`, `industry_framework_review: on` or a named `industry_frameworks` subset is explicitly supplied. The framework questions inspect the existing six contract dimensions, not another set of mandatory contract fields. In Section 5, place optional industry coverage and official publisher readings **after** CQ and conference coverage if those are enabled. A publisher source justifies the question, not target-skill correctness, actual runtime enforcement or certification. Preserve the SC/IC/D human decision structure and avoid unnecessary orchestration.
 
 ## Evidence, uncertainty and status
 
@@ -107,7 +107,7 @@ Maintain three *separate axes*:
 - **Design type:** CURRENT DOCUMENTED, NEW PROPOSAL, CONDITIONAL, APPROVED — DESIGN ONLY, or DEFERRED. Proposed wording is not proof of current behavior.
 - **Human decision:** PROPOSED, APPROVED, REVISE REQUESTED, REJECTED or DEFERRED. Explicit approval must identify the exact proposal/version; don't treat `looks good` as blanket approval of unresolved items.
 
-**Approval dependency:** If a required ownership, handoff or permission decision is unresolved, the related `IC-xx` stays `CONDITIONAL — NEEDS HUMAN`. In Section 4, describe the actual prerequisite or decision and why it affects the contract in plain English under **Dependencies**, separate from **Status**. A decision ID must appear alongside its descriptive title/question and resolve to a matching Section 6 entry identifying the affected IC-xx. Never use a bare ID or invent a decision. If no dependencies are identified, state **None identified**, qualifying material evidence limits; this does not imply approval. An optional context handoff is not a mandatory runtime prerequisite. When a dependency changes, re-present the affected contract for human confirmation. Never equate a chat design approval with organizational authorization, implementation or a passing evaluation.
+**Approval dependency:** If a required ownership, handoff or permission decision is unresolved, the related `SC-xx/IC-xx` stays `CONDITIONAL — NEEDS HUMAN`. In Section 4, describe the actual prerequisite or decision and why it affects the contract in plain English under **Dependencies**, separate from **Status**. A decision ID must appear alongside its descriptive title/question and resolve to a matching Section 6 entry identifying the affected SC-xx/IC-xx. Never use a bare ID or invent a decision. If no dependencies are identified, state **None identified**, qualifying material evidence limits; this does not imply approval. An optional context handoff is not a mandatory runtime prerequisite. When a dependency changes, re-present the affected contract for human confirmation. Never equate a chat design approval with organizational authorization, implementation or a passing evaluation.
 
 **Do not conflate statuses:** A handoff may be DOCUMENTED yet execution UNVERIFIED, without being a material defect. A proposed contract may be clear but NOT APPROVED. An approved design may still be NOT IMPLEMENTED.
 
@@ -136,13 +136,13 @@ Section 3 can describe a **material pattern in an actual or intended interaction
 - **Conditional feedback/re-entry:** A material issue returns to the responsible owner for a decision, possibly followed by a targeted revision. No issue or no authorized change means no forced loop.
 - **Optional coordinator:** A distinct actor may choose routes, preserve identifiers or present next steps when justified. Compare against simpler manual handoffs; an instruction file alone cannot prove host dispatch.
 
-For a **relevant** pattern, Section 3 gives a **brief plain-English explanation**: *what initiates the interaction → who acts/decides → why it is useful → a real trade-off/constraint*. Explain the evidence level and link actual source, Stage 2 F-xx, IC-xx or D-xx when those IDs exist. **Omit pattern talk entirely** for unrelated, unverified or trivial cases; a standalone-only review may simply state its entry and result. Do not create extra pattern IDs, a fixed checklist or one contract per pattern.
+For a **relevant** pattern, Section 3 gives a **brief plain-English explanation**: *what initiates the interaction → who acts/decides → why it is useful → a real trade-off/constraint*. Explain the evidence level and link actual source, Stage 2 F-xx, SC-xx/IC-xx or D-xx when those IDs exist. **Omit pattern talk entirely** for unrelated, unverified or trivial cases; a standalone-only review may simply state its entry and result. Do not create extra pattern IDs, a fixed checklist or one contract per pattern.
 
-**Division of report responsibilities:** Section 3 explains the route and reason. **Section 4** specifies the applicable interface/behavior/approval/failure guarantees in **existing connection-based IC-xx cards**. **Section 5** analyzes **material cross-cutting** consequences or alternatives **only when not already covered in Section 4**. Avoid explaining the same pattern in three places. Stage 4 implements approved design, and Stage 5 verifies runtime behavior.
+**Division of report responsibilities:** Section 3 explains the route and reason. **Section 4** specifies the applicable interface/behavior/approval/failure guarantees in **existing connection-based SC-xx/IC-xx cards**. **Section 5** analyzes **material cross-cutting** consequences or alternatives **only when not already covered in Section 4**. Avoid explaining the same pattern in three places. Stage 4 implements approved design, and Stage 5 verifies runtime behavior.
 
 ## Teaching the contract before specifying it
 
-Section 4 is a guided design explanation for a junior developer, not a flat inventory of technical properties. Use the four layers in [report-template.md](report-template.md#4-proposed-integration-contract-cards):
+Section 4 is a guided design explanation for a junior developer, not a flat inventory of technical properties. Use the four layers in [report-template.md](report-template.md#4-proposed-contract-design):
 
 - **A — Understanding:** Say what the connection changes, why it helps, and what problem or trade-off the developer should understand first.
 - **B — Practical walkthrough (only if useful):** Use one hypothetical representative input and show who chooses the handoff, what the receiver does, and the outcome or relevant alternate branch. Do not invent automatic dispatch or treat the example as observed behavior. Use ASCII only for a material chat-friendly diagram that adds clarity beyond Section 3.
@@ -153,7 +153,7 @@ The goal is to reduce the reader's need to assemble the design mentally, **not t
 
 ## Deciding how much detail to write
 
-- **Small, human-mediated handoff:** A short `IC-xx` card covering trigger, input/output, owner, invariants, approval and failure rule is usually enough.
+- **Small, human-mediated handoff:** A short `SC-xx/IC-xx` card covering trigger, input/output, owner, invariants, approval and failure rule is usually enough.
 - **Several conditional routes:** Add a compact branch map and source-backed conditional contract fields; don't invent a full scheduler.
 - **Known security/reliability risk:** Give extra precision to authorization, validation, error statuses and monitoring evidence—but label what is not enforced/verified.
 - **No real cross-skill connection:** Define the target's own entry/exit contract only. Don't manufacture neighboring skills, fake producer/consumer pairs or unnecessary artifacts.
@@ -162,7 +162,7 @@ The goal is **predictable connections without controlling each skill's internal 
 
 ## Reviewer questions
 
-For each material `IC-xx`, ask only questions that change the design:
+For each material `SC-xx/IC-xx`, ask only questions that change the design:
 
 - What must the receiver be able to rely on to proceed?
 - Which fields are genuinely required? Which can be missing without blocking independent use?

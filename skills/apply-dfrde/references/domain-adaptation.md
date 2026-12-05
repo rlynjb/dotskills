@@ -23,6 +23,6 @@ This methodology is **domain-agnostic**, not domain-blind. Use only the row(s) r
 
 ## Optional specialist routing
 
-For **agent-skill targets only**, suggest `skill-responsibility-overlap-audit` for source-based skill review, `skill-integration-contracts` for separate integration design when relevant, and `evaluate-skill` for governed skill behavioral evaluation. Do not invoke them just because this file mentions them. For non-skill domains use verified available tests, organization-approved systems or a reviewed manual evaluation plan. Framework-specific action support, safety and authority differ; cross-platform portability requires evidence rather than naming multiple runtimes.
+For **agent-skill targets only**, suggest `skill-responsibility-overlap-audit` for source-based skill review, `skill-contract-design` for separate individual or integration contract design when relevant, and `evaluate-skill` for governed skill behavioral evaluation. Do not invoke them just because this file mentions them. For non-skill domains use verified available tests, organization-approved systems or a reviewed manual evaluation plan. Framework-specific action support, safety and authority differ; cross-platform portability requires evidence rather than naming multiple runtimes.
 
 The methodology is a *synthesis of engineering practices*, not a universal industry certification, specification or formal AAIF workflow standard.

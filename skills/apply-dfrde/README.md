@@ -53,7 +53,7 @@ checks and ask me before writing changes.
 
 ## Audit-assisted Stages 1–3 — Discover, Design, Contract
 
-For **existing agent skills**, use `skill-responsibility-overlap-audit` for source-backed responsibility findings and evidence gaps. Enable its optional Q-01–Q-10 and review lenses when warranted. Use `skill-integration-contracts` separately for conditional integration agreements, if relevant. When a DFRDE Stages 1–3 review is explicitly requested, use the existing engineering review template questions; the specialist findings are inputs, not approvals or automatic stage transitions.
+For **existing agent skills**, use `skill-responsibility-overlap-audit` for source-backed responsibility findings and evidence gaps. Enable its optional Q-01–Q-10 and review lenses when warranted. Use `skill-contract-design` separately for conditional individual or integration agreements, if relevant. When a DFRDE Stages 1–3 review is explicitly requested, use the existing engineering review template questions; the specialist findings are inputs, not approvals or automatic stage transitions.
 
 Distinguish **ANSWERED BY EVIDENCE** (with source), **NEEDS CONFIRMATION** (human intent), **OPEN DECISION** (design choices) and **NOT VERIFIED** (missing evidence or runtime tests). The Stage 1 problem statement remains **PROPOSED** until confirmed; Stage 2 options remain **PROPOSED** until design review; Stage 3 contracts remain **CONDITIONAL / NOT APPROVED** until architecture and owners are settled. A completed audit does not advance any gate, run a skill, or save a review file.
 
@@ -61,7 +61,7 @@ For a tool, application, agent harness or infrastructure change, use relevant do
 
 ## Composition and authority
 
-This skill **coordinates engineering decisions**, not the implementation details of every domain. When auditing an actual agent skill, it may recommend [Skill Responsibility & Overlap Audit](../skill-responsibility-overlap-audit/SKILL.md) and, for separate integration design, [Skill Integration Contracts](../skill-integration-contracts/SKILL.md). For separately authorized skill behavior tests, it may recommend [Evaluate Skill](../evaluate-skill/SKILL.md). Mentioning a skill or an agent is **not an execution or tool permission**. For non-skill domains it should select appropriate tools/tests rather than assuming a skill-specific evaluator works everywhere.
+This skill **coordinates engineering decisions**, not the implementation details of every domain. When auditing an actual agent skill, it may recommend [Skill Responsibility & Overlap Audit](../skill-responsibility-overlap-audit/SKILL.md) and, for separate individual or integration contract design, [Skill Contract Design](../skill-contract-design/SKILL.md). For separately authorized skill behavior tests, it may recommend [Evaluate Skill](../evaluate-skill/SKILL.md). Mentioning a skill or an agent is **not an execution or tool permission**. For non-skill domains it should select appropriate tools/tests rather than assuming a skill-specific evaluator works everywhere.
 
 Default behavior is planning and authorized read-only inspection. Before writes, risky tests, external actions or releases, a **fresh explicit approval** for the scope is required. Host/tool enforcement, not these instructions, determines what actions are technically allowed.
 

@@ -1,13 +1,13 @@
 # Implementation Alignment Review — Stage 3 (Optional)
 
-**Purpose:** After Stage 4, assess modified skill source against the strongest available design evidence. Use specific human-approved IC/D terms when verified, compare against an independent proposal when approval is unavailable, or assess documented integration behavior directly when neither exists. This optional **read-only** mode stays inside `skill-integration-contracts`. It is not implementation, general code review, a runtime test or a substitute for Stage 5.
+**Purpose:** After Stage 4, assess modified skill source against the strongest available design evidence. Use specific human-approved SC/IC/D terms when verified, compare against an independent proposal when approval is unavailable, or assess documented individual and integration behavior directly when neither exists. This optional **read-only** mode stays inside `skill-contract-design`. It is not implementation, general code review, a runtime test or a substitute for Stage 5.
 
 **Invocation:** `implementation_alignment_review: on`. **Default: off**; otherwise use the existing four-step Stage 3 design process and seven-section design report. Alignment review always uses the five-section report below; it never changes target files. No new flag, retained chat session or approval record is required to start a useful review.
 
 ## Inputs and adaptive review basis
 
 - **Target source:** Actual current `SKILL.md`, referenced handoff files, relevant config/executable code, accessible branch/revision and working-tree or base/head diff if available. Read only authorized sources. A snapshot supports current documentary findings, not claims about when a change was introduced.
-- **Optional independent design:** Exact approved IC/D wording, version and explicit human approval; or a separately identifiable proposal (file, supplied text or accessible prior design) with sufficiently specific terms to compare. Use existing IDs only when grounded. A Stage 2 recommendation supports provisional comparison only if it specifies an independent design expectation. A source-derived summary is not independent design evidence.
+- **Optional independent design:** Exact approved SC/IC/D wording, version and explicit human approval; or a separately identifiable proposal (file, supplied text or accessible prior design) with sufficiently specific terms to compare. Use existing IDs only when grounded. A Stage 2 recommendation supports provisional comparison only if it specifies an independent design expectation. A source-derived summary is not independent design evidence.
 - **Approval limits:** Implementation, commit history, diff, prior CLEAR result, or a claim that a design was implemented cannot establish exact human approval. Approval of D-01 does not approve D-02. If approval or exact approved wording cannot be established, report `APPROVED BASELINE NOT VERIFIED` and state what is missing.
 - **Evidence distinctions:** APPROVED DESIGN, INDEPENDENT PROPOSAL, CURRENT DOCUMENTED SOURCE, INSPECTED CODE/CONFIG, SUPPLIED OBSERVED RESULT, INFERRED, NOT VERIFIED. Documentary permissions and dispatch instructions are not proof of runtime enforcement.
 
@@ -19,7 +19,7 @@
 | **2 — PROVISIONAL DESIGN ALIGNMENT** | Independent sufficiently specific proposed terms, approval missing/unverified | CONSISTENT WITH PROPOSAL / PARTIALLY CONSISTENT / MISMATCH (against proposal) / NOT VERIFIED |
 | **3 — SOURCE-BASED INTEGRATION ASSESSMENT** | Current source and relevant changes without an independent sufficiently specific design baseline | DOCUMENTED / INCONSISTENT / GAP IDENTIFIED / NOT VERIFIED |
 
-Select the strongest supported mode for each assessed scope. For mixed scopes, group rows by basis and label the corresponding verdicts and validation candidates. Never extend approval to another term. Without an independent design, do not fabricate IC/D wording or call a source's agreement with itself alignment. **Missing approval limits claims, not the five-section output.** Complete Sections 1–5 using the strongest available evidence. If target source is unavailable, disclose that limit rather than inventing observations/tests.
+Select the strongest supported mode for each assessed scope. For mixed scopes, group rows by contract type and basis and label the corresponding verdicts and validation candidates. Never extend approval to another term. Without an independent design, do not fabricate SC/IC/D wording or call a source's agreement with itself alignment. **Missing approval limits claims, not the five-section output.** Complete Sections 1–5 using the strongest available evidence. If target source is unavailable, disclose that limit rather than inventing observations/tests.
 
 ## Read-only review procedure
 
@@ -54,7 +54,7 @@ Read affected current skill instructions, directional handoff references and rel
 - **GAP IDENTIFIED:** A concretely justified integration expectation is absent or ambiguous (e.g., required handoff field has no receiving-side behavior, or consequential revision has no stated owner). Ground the expectation and consequence in evidence, not a generic checklist.
 - **NOT VERIFIED:** Source/evidence or runtime capability is missing, inaccessible or inconclusive. Missing runtime traces alone are not a source defect.
 
-In every mode cite actual evidence, distinguish documentary instructions from inspected enforcement or supplied observed results, and avoid invented IC/D/F IDs. No source verdict demonstrates runtime PASS, change history, merge/deploy approval or actual tool authority.
+In every mode cite actual evidence, distinguish documentary instructions from inspected enforcement or supplied observed results, and avoid invented SC/IC/D/F IDs. No source verdict demonstrates runtime PASS, change history, merge/deploy approval or actual tool authority.
 
 ### Step 4 — Route gaps and future validation
 
@@ -71,12 +71,14 @@ In every mode cite actual evidence, distinguish documentary instructions from in
 ### 1. Review Scope & Approved Baseline
 
 - **Mode:** IMPLEMENTATION ALIGNMENT REVIEW — READ ONLY; [selected mode(s) and scope].
-- **Scope:** [Actual skill connections/standalone boundary; real IC/D/F references only if supplied/found.]
+- **Scope:** [Individual skills, specific connections, or full workflow/both; real SC/IC/D/F references only if supplied/found.]
 - **Review basis / approval status:** [Exact approved terms/version and approval in Mode 1; independent proposal and APPROVED BASELINE NOT VERIFIED in Mode 2; current source/diff only and APPROVED BASELINE NOT VERIFIED in Mode 3. State missing evidence.]
 - **Implementation reviewed:** [Actual paths, revisions/working-tree changes and limits.]
 - **What this review establishes:** [Approved alignment vs provisional consistency vs source observations; actual behavior remains unverified unless supplied evidence establishes it.]
 
 ### 2. Contract Alignment Coverage
+
+Group actual clauses by contract type first: **2.1 Individual Skill Contract Alignment** and **2.2 Integration Contract Alignment**. Within each group apply the appropriate approved, provisional or source-based schema below; split by evidence basis when mixed. State briefly if a type is out of scope or not assessable. In a full-workflow review, cover material individual guarantees of each scoped skill and material cross-skill agreements; a connection-only review stays bounded. Preserve actual earlier contract IDs, even legacy IC-xx individual contracts; label type independently and do not fabricate IDs for source-only evidence. Preserve exact approved text; never silently revise or approve it. Link material gaps, decisions and V-xx candidates to the actual SC/IC or source basis, avoiding duplicates. No extra top-level sections.
 
 Always assess available material behavior in a compact source-backed Markdown table. Use the appropriate schema, grouping mixed scopes by basis. Avoid fake IDs, empty tables and placeholder clauses.
 
@@ -96,9 +98,9 @@ Always assess available material behavior in a compact source-backed Markdown ta
 
 | Contract dimension / documented behavior | Source evidence and consistency assessment | Status |
 | --- | --- | --- |
-| [Material behavior, e.g. optional handoff or ownership; no fabricated IC] | [Specific producer/consumer links; actual agreement, conflict, justified gap or evidence limit] | [DOCUMENTED / INCONSISTENT / GAP IDENTIFIED / NOT VERIFIED — reason] |
+| [Material behavior, e.g. optional handoff or ownership; no fabricated IC] | [Specific individual skill or producer/consumer links; actual agreement, conflict, justified gap or evidence limit] | [DOCUMENTED / INCONSISTENT / GAP IDENTIFIED / NOT VERIFIED — reason] |
 
-In Mode 3 assess both sides of a connection when accessible; explain the boundary and implications instead of only restating implementation text. Keep documented expectations separate from inferred candidate requirements. Use applicable dimensions and cite evidence. No purported approved-clause rows without verified approval. If no source is inspectable, explain the access limitation and needed evidence here.
+In Mode 3 assess the individual skill's material entry/exit guarantees or both sides of a connection when accessible; explain the boundary and implications instead of only restating implementation text. Keep documented expectations separate from inferred candidate requirements. Use applicable dimensions and cite evidence. No purported approved-clause rows without verified approval. If no source is inspectable, explain the access limitation and needed evidence here.
 
 ### 3. Material Gaps & Evidence Limits
 
@@ -133,7 +135,7 @@ Zero material gaps is valid. In Mode 2/3, if supported, report no material propo
 
 Render all four numbered steps below as user-facing instructions, concisely adapted to the actual review basis, scope and Section 4 routing:
 
-1. **Confirm the validation scope and prerequisites.** Identify the inspected revision and actual basis: approved IC/D version, independent proposal or documented behavior. Resolve relevant safety, permissions and blocking inconsistencies; scope unaffected cases separately. Missing approval blocks validation as approved-contract compliance, not candidate preparation or separately authorized controlled tests of documented/proposed expectations. No review grants execution or production-write permission.
+1. **Confirm the validation scope and prerequisites.** Identify the inspected revision and actual basis: approved SC/IC/D version, independent proposal or documented behavior. Resolve relevant safety, permissions and blocking inconsistencies; scope unaffected cases separately. Missing approval blocks validation as approved-contract compliance, not candidate preparation or separately authorized controlled tests of documented/proposed expectations. No review grants execution or production-write permission.
 2. **Check coverage and choose the smallest useful level.** Map material expectations under the actual basis to verified evidence and candidate scenarios. Start with standalone behavior where applicable, then the scoped integration, then representative end-to-end paths only when broader scope is separately authorized and relevant. Include meaningful success, missing/conflicting input, optional handoff, ownership/approval, and feedback or recovery cases where the contract calls for them. Do not require every category or a full workflow run to validate one connection. Identify material coverage gaps instead of asserting completeness.
 3. **Turn candidates into executable evaluations.** In a separate Stage 5 task, use the actual review basis, target revision and these cards to select representative controlled/synthetic fixtures, authorized execution environments, explicit assertions and evidence collection. Use Evaluate Skill where its runner and fixtures support the scoped evaluation; otherwise define an appropriate controlled manual or integration test. Use Profile Agent Workflow separately when available traces, latency, context usage or cost help diagnose execution. Profiling alone is not a correctness evaluation. This alignment skill does not invoke either tool or generate claims of completed tests.
 4. **Execute, assess, and iterate (future Stage 5 work only).** Compare collected artifacts and available traces with each assertion; record PASS, FAIL, INCONCLUSIVE/NOT VERIFIED, or NOT EXECUTED as warranted. If an approved guarantee is violated, route the smallest Stage 4 correction and re-evaluate. For provisional or documented expectations, assess whether behavior, instructions or intended design need clarification; obtain human decisions when design/authority must change. If an approved guarantee needs revision, return to Stage 3 for new explicit approval before implementation. Missing or insufficient evidence calls for additional authorized verification rather than an invented pass or automatic redesign.
@@ -144,7 +146,7 @@ Use concise **vertical Markdown cards**, separated by whitespace; no table (incl
 
 **V-01 — [Descriptive scenario title]**
 
-- **Purpose / contract guarantee:** [Behavior to validate and why it matters. Explicitly label **Basis: APPROVED DESIGN**, **Basis: INDEPENDENT PROPOSAL — APPROVAL NOT VERIFIED**, or **Basis: CURRENT DOCUMENTED SOURCE — APPROVAL NOT VERIFIED**. Link actual approved IC/D version, independent proposal, or inspected source file/revision respectively; use real F-xx (Cx) only if supplied. In source-based mode distinguish documented behavior and any inferred candidate expectation; never invent IC/D IDs.]
+- **Purpose / contract guarantee:** [Behavior to validate and why it matters. Explicitly label **Basis: APPROVED DESIGN**, **Basis: INDEPENDENT PROPOSAL — APPROVAL NOT VERIFIED**, or **Basis: CURRENT DOCUMENTED SOURCE — APPROVAL NOT VERIFIED**. Link actual approved SC/IC/D version, independent proposal, or inspected source file/revision respectively; use real F-xx (Cx) only if supplied. In source-based mode distinguish documented behavior and any inferred candidate expectation; never invent SC/IC/D IDs.]
 - **Validation level:** [Standalone / Integration / End-to-end; choose the smallest justified level. Do not imply an entire workflow is in scope.]
 - **Given — Test setup:** [Initial state, representative fixture/input, available or deliberately unavailable dependencies, relevant permissions/approval state and controlled environment. Identify setup or authorization still needed; no invented fixtures or actual execution.]
 - **When — Execution:** [Specific future action: invoke the identified skill with that input, perform the scoped handoff, or exercise an applicable feedback path under the test conditions. Keep it proportional and distinguish human choice from automatic dispatch.]
@@ -152,15 +154,15 @@ Use concise **vertical Markdown cards**, separated by whitespace; no table (incl
 - **Expected evidence:** [Concrete output artifact, source/requirement identifiers, decision/status record, controlled harness result, tool/action receipt or available trace needed to evaluate each assertion. State evidence limitations and missing instrumentation; do not assume a trace exists or treat lack of a trace as proof that an action did not happen.]
 - **Status:** NOT EXECUTED. [State any prerequisite correction, approval or evidence access needed before the case can run.]
 
-Reuse actual earlier V-xx candidates and their identifiers when their scope and meaning are unchanged. Refine descriptions/assertions without silently changing their basis or any approved IC/D baseline. If a prior candidate's approval record is unavailable, retain its behavior/ID only when justified by accessible evidence and explicitly re-label its basis. If splitting a candidate into meaningful subcases or adding a justified candidate, make the relationship explicit and use distinct identifiers; do not manufacture a fixed V-01–V-04 catalog or renumber unchanged candidates. Check that every reference resolves to the actual report/baseline or supplied earlier evidence. When no prior candidates exist, create only the necessary report-local IDs. If no additional Stage 5 candidate is justified, say `No additional Stage 5 candidate justified` with the reason. If the approved baseline is missing, disclose that limitation and still draft materially justified candidates from independent proposals or documented behavior, including evidence-based gaps where an expectation can be defined without inventing authority. Never present these as validation of approved terms. Missing approval alone is not a reason to omit candidate cards. Candidate design is not an executed test, PASS result, or permission to run.
+Reuse actual earlier V-xx candidates and their identifiers when their scope and meaning are unchanged. Refine descriptions/assertions without silently changing their basis or any approved SC/IC/D baseline. If a prior candidate's approval record is unavailable, retain its behavior/ID only when justified by accessible evidence and explicitly re-label its basis. If splitting a candidate into meaningful subcases or adding a justified candidate, make the relationship explicit and use distinct identifiers; do not manufacture a fixed V-01–V-04 catalog or renumber unchanged candidates. Check that every reference resolves to the actual report/baseline or supplied earlier evidence. When no prior candidates exist, create only the necessary report-local IDs. If no additional Stage 5 candidate is justified, say `No additional Stage 5 candidate justified` with the reason. If the approved baseline is missing, disclose that limitation and still draft materially justified candidates from independent proposals or documented behavior, including evidence-based gaps where an expectation can be defined without inventing authority. Never present these as validation of approved terms. Missing approval alone is not a reason to omit candidate cards. Candidate design is not an executed test, PASS result, or permission to run.
 
-**Final output check (before delivering the report):** Verify that the actual rendered Section 5 includes the explanatory blocks and four next steps, every justified V-xx has its descriptive title and all seven named fields, and every candidate is NOT EXECUTED. If the answer still contains a candidate table or missing labels, rewrite Section 5 before returning it. Keep verified approved design unchanged and check each card's explicit basis and unverified approval where applicable. Confirm Sections 1–5 are all present even without an independent baseline.
+**Final output check (before delivering the report):** Verify that the actual rendered Section 5 includes the explanatory blocks and four next steps, every justified V-xx has its descriptive title and all seven named fields, and every candidate is NOT EXECUTED. If the answer still contains a candidate table or missing labels, rewrite Section 5 before returning it. Keep verified approved design unchanged and check each card's explicit basis and unverified approval where applicable. Confirm Sections 1–5 are all present even without an independent baseline. Check both Section 2 contract-type groups, scope-appropriate coverage, preservation of legacy IDs and exact approved terms.
 
 **Illustrative candidate (synthetic, not a fixed V-01 definition or an actual result):**
 
 **V-01 — Standalone execution without the partner skill**
 
-- **Purpose / contract guarantee:** Verify that the receiving skill's standalone entry remains usable without mandatory upstream context, as specified by the example approved optional-handoff agreement. In an actual report, link the exact approved IC/D terms.
+- **Purpose / contract guarantee:** Verify that the receiving skill's standalone entry remains usable without mandatory upstream context, as specified by the example approved optional-handoff agreement. In an actual report, link the exact approved SC/IC/D terms.
 - **Validation level:** Standalone.
 - **Given — Test setup:** In an authorized controlled environment, only the receiving skill is available; the partner skill is not installed or accessible. Supply sufficient normal starting information, without a PRD.
 - **When — Execution:** Invoke the receiving skill directly with that input.
@@ -175,7 +177,7 @@ If the actual review basis supports both skills' standalone paths, repeat with r
 
 ## Interaction with existing optional design reviews
 
-`quality_review`, `quality_questions`, `review_lenses`, `industry_framework_review` and `industry_frameworks` are **design-mode** options. If combined with `implementation_alignment_review: on`, perform the alignment-mode report **only**; state that other design review flags were not run and that a separate contract-design invocation can reassess/revise the approved design. Do not silently regenerate or overwrite approved IC/D wording.
+`quality_review`, `quality_questions`, `review_lenses`, `industry_framework_review` and `industry_frameworks` are **design-mode** options. If combined with `implementation_alignment_review: on`, perform the alignment-mode report **only**; state that other design review flags were not run and that a separate contract-design invocation can reassess/revise the approved design. Do not silently regenerate or overwrite approved SC/IC/D wording.
 
 ## Example (synthetic only)
 

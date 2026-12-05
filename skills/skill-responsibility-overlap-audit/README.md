@@ -98,7 +98,7 @@ If inspection shows a skill actually requires a partner's output, the report mus
 
 The audit identifies missing, overlapping or ambiguous responsibilities, inputs, outputs, boundaries, and feedback. It may propose concise wording for an affected skill when a finding justifies it. If the connection is future work, label it **PLANNED / PROPOSED — NOT IMPLEMENTED**. Keep standalone behavior and human ownership intact.
 
-**Defer integration design to Stage 3.** Do not decide handoff filenames, folder structure, file placement, links, new reference artifacts or interaction patterns in the audit. Existing paths may be cited as evidence, not as a proposed layout. [Skill Integration Contracts](../skill-integration-contracts/SKILL.md) designs those details; Stage 4 implements the approved plan. No target files are edited by the audit itself.
+**Defer integration design to Stage 3.** Do not decide handoff filenames, folder structure, file placement, links, new reference artifacts or interaction patterns in the audit. Existing paths may be cited as evidence, not as a proposed layout. [Skill Contract Design](../skill-contract-design/SKILL.md) designs those details; Stage 4 implements the approved plan. No target files are edited by the audit itself.
 
 ### When to recommend an optional coordinator skill
 
@@ -113,7 +113,7 @@ When warranted, the audit may identify a separate optional coordination responsi
 ## How this differs from other DotSkills skills
 
 - **This skill:** investigates current responsibilities and gaps, with optional broader Q/lens review and proposed next-stage questions; stops before integration design.
-- **[Skill Integration Contracts](../skill-integration-contracts/SKILL.md):** separate Stage 3 integration design and human-reviewed contract proposals. Q-01–Q-10 remain available in this Stage 2 skill as an optional review.
+- **[Skill Contract Design](../skill-contract-design/SKILL.md):** separate Stage 3 individual and integration contract design and human-reviewed proposals. Q-01–Q-10 remain available in this Stage 2 skill as an optional review.
 - **[Evaluate Skill](../evaluate-skill/SKILL.md):** guided evaluations and evidence-based skill improvements, where an authorized runner exists.
 - **[Profile Agent Workflow](../profile-agent-workflow/SKILL.md):** read-only analysis of dispatch and resource traces against approved routing rules.
 

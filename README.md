@@ -60,15 +60,18 @@ Define the problem, workflow, skill boundaries, and high-level flow. No dedicate
 - **Conference-based review lenses** (`review_lenses: relevant`) — Applies relevant AgentCon/MCPCon insights to identify deeper issues in context engineering, reliability, security, observability, and lifecycle practices.
 - **Industry-framework review** (`industry_framework_review: relevant`) — Uses relevant industry frameworks to assess architecture, software quality, AI risk, and security gaps through established engineering review questions.
 
-#### Stage 3 — Integration design and contracts
+#### Stage 3 — Contract design
 
-- **Skill:** [skill-integration-contracts](skills/skill-integration-contracts/SKILL.md)  
-  **Purpose:** Stage 3 read-only integration design: turn Stage 2 findings and current skill evidence into minimal producer-consumer contracts, clear ownership/approval boundaries, optional handoffs, and a human decision ledger before implementation.  
-  **What you'll learn:** Interface and behavioral contracts, pre/postconditions and invariants, reliability and trust boundaries, design trade-offs, and traceable integration decisions.
+- **Skill:** [skill-contract-design](skills/skill-contract-design/SKILL.md)  
+  **Purpose:** Define evidence-backed guarantees for individual skills (SC-xx) and meaningful integrations (IC-xx), with scope-aware coverage and human decisions before implementation.  
+  **What you'll learn:** Behavioral contracts, pre/postconditions and invariants, interface guarantees, authority and failure boundaries, and traceable design decisions.  
+
+  - **Individual skill contracts:** What each skill guarantees about its own inputs, outputs, behavior and authority.
+  - **Integration contracts:** What connected skills guarantee to one another, including handoffs, feedback and compatibility.
 
 #### Stage 4 — Implementation
 
-Implement the approved changes using your chosen coding harness. No dedicated implementation skill in this category is assigned to this stage. After implementation, optionally reuse [skill-integration-contracts](skills/skill-integration-contracts/SKILL.md) with `implementation_alignment_review: on` to review source alignment before runtime validation.
+Implement the approved changes using your chosen coding harness. No dedicated implementation skill in this category is assigned to this stage. After implementation, optionally reuse [skill-contract-design](skills/skill-contract-design/SKILL.md) with `implementation_alignment_review: on` to review source alignment before runtime validation.
 
 #### Stage 5 — Validation and evaluation
 
