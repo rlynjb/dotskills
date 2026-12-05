@@ -42,6 +42,36 @@ Skills are grouped by use.
 
 ### Skill development and assessment
 
+Skills are ordered by the five-stage engineering workflow. Use the skills independently when appropriate; the sequence is guidance, not automatic orchestration or a mandatory dependency chain.
+
+#### Stage 1 — Architecture
+
+Define the problem, workflow, skill boundaries, and high-level flow. No dedicated skill in this category is assigned to this stage.
+
+#### Stage 2 — Investigation and skill cleanup
+
+- **Skill:** [skill-responsibility-overlap-audit](skills/skill-responsibility-overlap-audit/SKILL.md)  
+  **Purpose:** Focused read-only investigation of skill inputs, ownership, outputs, handoffs, boundaries, and feedback. Shows two or more skills side by side; identifies overlap and gaps **before** contract design.  
+  **What you'll learn:** Comparing evidence across skills, separating shared context from duplicated decisions, identifying unowned responsibilities, and forming proposals for human review.
+
+**Optional broader review (Stages 2–3):** Use the following combined audit when a guided responsibility and preliminary contract review is useful, rather than treating it as a required additional step.
+
+- **Skill:** [audit-skill](skills/audit-skill/SKILL.md)  
+  **Purpose:** Junior-developer-friendly, overview-first skill review: explains Q-01–Q-10 findings, proposes responsibility boundaries and handoff contracts with reasons, then guides human decisions and separate validation preparation. Read-only.  
+  **What you'll learn:** Engineering reasoning through senior-to-junior explanations: who owns what, why overlaps and contracts matter, trade-offs, human decisions, trust/security boundaries, and evaluation readiness.
+
+#### Stage 3 — Integration design and contracts
+
+- **Skill:** [skill-integration-contracts](skills/skill-integration-contracts/SKILL.md)  
+  **Purpose:** Stage 3 read-only integration design: turn Stage 2 findings and current skill evidence into minimal producer-consumer contracts, clear ownership/approval boundaries, optional handoffs, and a human decision ledger before implementation.  
+  **What you'll learn:** Interface and behavioral contracts, pre/postconditions and invariants, reliability and trust boundaries, design trade-offs, and traceable integration decisions.
+
+#### Stage 4 — Implementation
+
+Implement the approved changes using your chosen coding harness. No dedicated implementation skill in this category is assigned to this stage. After implementation, optionally reuse [skill-integration-contracts](skills/skill-integration-contracts/SKILL.md) with `implementation_alignment_review: on` to review source alignment before runtime validation.
+
+#### Stage 5 — Validation and evaluation
+
 - **Skill:** [evaluate-skill](skills/evaluate-skill/SKILL.md)  
   **Purpose:** Evaluate and improve agent skills through guided tests, evidence-based diagnosis, and approved changes.  
   **What you'll learn:** LLM evals, test cases, assertions, grading, and regression analysis.
@@ -50,17 +80,7 @@ Skills are grouped by use.
   **Purpose:** Read-only analysis of approved dispatch rules and normalized agent traces: detect routing violations, measure token/cost/tool usage, flag repeat candidates, and propose bounded efficiency tests without running agents.  
   **What you'll learn:** Dispatch correctness, resource budgeting, trace coverage, evidence-based optimization, and separating profiler findings from eval results.
 
-- **Skill:** [audit-skill](skills/audit-skill/SKILL.md)  
-  **Purpose:** Junior-developer-friendly, overview-first skill review: explains Q-01–Q-10 findings, proposes responsibility boundaries and handoff contracts with reasons, then guides human decisions and separate validation preparation. Read-only.  
-  **What you'll learn:** Engineering reasoning through senior-to-junior explanations: who owns what, why overlaps and contracts matter, trade-offs, human decisions, trust/security boundaries, and evaluation readiness.
-
-- **Skill:** [skill-responsibility-overlap-audit](skills/skill-responsibility-overlap-audit/SKILL.md)  
-  **Purpose:** Focused read-only investigation of skill inputs, ownership, outputs, handoffs, boundaries, and feedback. Shows two or more skills side by side; identifies overlap and gaps **before** contract design.  
-  **What you'll learn:** Comparing evidence across skills, separating shared context from duplicated decisions, identifying unowned responsibilities, and forming proposals for human review.
-
-- **Skill:** [skill-integration-contracts](skills/skill-integration-contracts/SKILL.md)  
-  **Purpose:** Stage 3 read-only integration design: turn Stage 2 findings and current skill evidence into minimal producer-consumer contracts, clear ownership/approval boundaries, optional handoffs, and a human decision ledger before implementation.  
-  **What you'll learn:** Interface and behavioral contracts, pre/postconditions and invariants, reliability and trust boundaries, design trade-offs, and traceable integration decisions.
+Use evaluation to test behavior and profile supplied traces to assess dispatch and resource efficiency. Profiling is complementary, not a required subsequent step or proof of an eval pass.
 
 ---
 
