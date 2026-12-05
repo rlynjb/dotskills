@@ -2,7 +2,7 @@
 
 Optional reference for `skill-responsibility-overlap-audit`. The default responsibility investigation does **not** load or print these questions. This is a reference, not another skill or mandatory report section.
 
-**Source:** Original wording copied verbatim from `skills/audit-skill/SKILL.md`, “Canonical engineering questions,” inspected November 23, 2026. Consideration mappings and evidence prompts below are new organizational suggestions, not part of the original questions.
+**Source:** Original wording copied verbatim from [the retired Audit Skill at its last active revision](https://github.com/rlynjb/dotskills/blob/1d837d138144d0ce8ef56822e30410b7d8b3e1af/skills/audit-skill/SKILL.md), “Canonical engineering questions,” inspected November 23, 2026. Consideration mappings and evidence prompts below are new organizational suggestions, not part of the original questions.
 
 ## Original ten questions — exact wording
 

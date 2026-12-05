@@ -22,7 +22,7 @@ python3 adapters/claude/install_claude.py --target ../my-project
 ```
 
 This copies the exposed methodology skills, including `evaluate-skill` and
-`audit-skill`, into
+`skill-responsibility-overlap-audit`, into
 `../my-project/.claude/skills/<name>/`, with runtime supporting files.
 Evaluator-only `evals/` folders are deliberately excluded.
 Start `claude` from that project and invoke `/evaluate-skill`. Confirm that the

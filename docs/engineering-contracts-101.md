@@ -495,6 +495,7 @@ Before using any proposed contract in production, confirm it with the responsibl
 
 - [Sprint Assessment × REAZN — Engineering Design Meeting Agenda](sprint-assessment-reazn-engineering-design-meeting-agenda.md)
 - [REAZN README](../skills/reazn/README.md)
-- [Audit Skill README](../skills/audit-skill/README.md)
+- [Skill Responsibility & Overlap Audit README](../skills/skill-responsibility-overlap-audit/README.md)
+- [Skill Integration Contracts README](../skills/skill-integration-contracts/README.md)
 - [Evaluate Skill README](../skills/evaluate-skill/README.md)
 - [DotSkills architecture](architecture.md)

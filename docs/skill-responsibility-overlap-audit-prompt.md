@@ -48,7 +48,7 @@ Work with the actual number and type of skills supplied; do not assume any parti
 
 Inspect each available SKILL.md and relevant references, scripts, configuration, agents, examples, and evaluation files.
 
-Use the six considerations and four investigation steps below directly. The legacy Audit Skill is not a dependency. Inspect skills independently, then compare relevant pairs and synthesize the actual collection.
+Use the six considerations and four investigation steps below directly. Inspect skills independently, then compare relevant pairs and synthesize the actual collection.
 
 ### Step 1 — Individual Skill Review
 

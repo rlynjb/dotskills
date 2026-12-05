@@ -21,12 +21,12 @@ REAZN is **input-agnostic**: it uses the same four SDI steps regardless of the i
 
 - **Code and systems:** a repository, feature, service, module, implementation, or code diff.
 - **Requests and specifications:** a Jira/other tracker ticket, user story, acceptance criteria, feature brief, requirements, or design document.
-- **Agent skills:** a `SKILL.md`, linked references, or an existing Audit Skill report.
+- **Agent skills:** a `SKILL.md`, linked references, or an existing Skill Responsibility & Overlap Audit report.
 - **Business and operational workflows:** process descriptions, roles, handoffs, policies, and proposed improvements.
 - **Other accessible sources:** pasted text, structured data, PDFs, screenshots/images, or supported links.
 - **New ideas:** a proposed system or workflow with no existing implementation.
 
-**Give it a specific goal and a bounded target.** REAZN can work from partial evidence but will mark inaccessible, absent, or unverified sources explicitly. An Audit Skill report is **secondary evidence**, not proof of execution or approval.
+**Give it a specific goal and a bounded target.** REAZN can work from partial evidence but will mark inaccessible, absent, or unverified sources explicitly. A skill-audit report is **secondary evidence**, not proof of execution or approval.
 
 ## Invocation settings
 
@@ -70,7 +70,7 @@ compare: main...feature-branch
 **Assess an agent skill using an audit**
 
 ```text
-Use reazn on this SKILL.md and the attached Audit Skill report.
+Use reazn on this SKILL.md and the attached Skill Responsibility & Overlap Audit report.
 Goal: Understand documented behavior, evidence gaps, and risks.
 intent: understand-existing
 learn: on

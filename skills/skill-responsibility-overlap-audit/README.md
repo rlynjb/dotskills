@@ -113,7 +113,7 @@ When warranted, the audit may identify a separate optional coordination responsi
 ## How this differs from other DotSkills skills
 
 - **This skill:** investigates current responsibilities and gaps, with optional broader Q/lens review and proposed next-stage questions; stops before integration design.
-- **Original Audit Skill (legacy):** Q-01–Q-10 have been brought here as an optional review. The legacy files are retained for historical reference, not required or automatically invoked. Decommissioning them can be handled separately.
+- **[Skill Integration Contracts](../skill-integration-contracts/SKILL.md):** separate Stage 3 integration design and human-reviewed contract proposals. Q-01–Q-10 remain available in this Stage 2 skill as an optional review.
 - **[Evaluate Skill](../evaluate-skill/SKILL.md):** guided evaluations and evidence-based skill improvements, where an authorized runner exists.
 - **[Profile Agent Workflow](../profile-agent-workflow/SKILL.md):** read-only analysis of dispatch and resource traces against approved routing rules.
 

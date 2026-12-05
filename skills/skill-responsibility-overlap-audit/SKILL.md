@@ -13,7 +13,7 @@ Invoke for requests such as "compare these skills' responsibilities," "find over
 
 **This skill owns:** an as-is responsibility assessment, cross-skill overlap classification, documented gaps, prioritized *proposals*, and open questions for humans.
 
-**This skill does not own:** finalized ownership decisions; formal input/output or other integration contracts; handoff artifact naming, file/folder placement, directory structure or integration-pattern design; agent orchestration implementation; source edits; live execution; security enforcement; or eval grading. The original Q-01–Q-10 are now available here as an **optional review**, not a dependency on the legacy Audit Skill. [Evaluate Skill](../evaluate-skill/SKILL.md) and [Profile Agent Workflow](../profile-agent-workflow/SKILL.md) remain separate, permission-scoped capabilities for later behavioral evaluation and trace review. Do not invoke them automatically.
+**This skill does not own:** finalized ownership decisions; formal input/output or other integration contracts; handoff artifact naming, file/folder placement, directory structure or integration-pattern design; agent orchestration implementation; source edits; live execution; security enforcement; or eval grading. Q-01–Q-10 are available here as an **optional review**. [Skill Integration Contracts](../skill-integration-contracts/SKILL.md) owns formal Stage 3 contract design. [Evaluate Skill](../evaluate-skill/SKILL.md) and [Profile Agent Workflow](../profile-agent-workflow/SKILL.md) remain separate, permission-scoped capabilities for later behavioral evaluation and trace review. Do not invoke them automatically.
 
 ## Inputs and scope
 

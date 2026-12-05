@@ -10,7 +10,7 @@
 2. [Four building blocks of an eval](#2-four-building-blocks-of-an-eval)
    - [How Evaluate Skill recommends test cases](#how-evaluate-skill-recommends-test-cases)
    - [Evaluate Skill's evaluation harness architecture at a glance](#evaluate-skills-evaluation-harness-architecture-at-a-glance)
-3. [Example: Audit Skill reviews REAZN](#3-example-audit-skill-reviews-reazn)
+3. [Example: Responsibility and Overlap Audit reviews REAZN](#3-example-responsibility-and-overlap-audit-reviews-reazn)
 4. [Synthetic vs. real-skill evals](#4-synthetic-vs-real-skill-evals)
    - [What DotSkills already has](#what-dotskills-already-has)
    - [How this fits Stage 2](#how-this-fits-stage-2)
@@ -42,16 +42,16 @@ An **eval (evaluation)** checks whether a skill does the important things correc
 
 ## 2. Four building blocks of an eval
 
-Example: **Audit Skill evaluates REAZN's source**. We are testing *Audit Skill's* behavior—not running or grading REAZN.
+Example: **Responsibility and Overlap Audit evaluates REAZN's source**. We are testing *Responsibility and Overlap Audit's* behavior—not running or grading REAZN.
 
 | Part | What it does | In DotSkills |
 | --- | --- | --- |
-| **1. Skill under evaluation** | The behavior we want to test. | [Audit Skill](../audit-skill/SKILL.md) |
-| **2. Test input** | A fixed task, source files, and pre-agreed expectations. | A case from [Audit Skill's `evals/evals.json`](../audit-skill/evals/evals.json), using a snapshot copy of [REAZN](../reazn/SKILL.md) as input. Keep grading answers separate from the tested agent. |
+| **1. Skill under evaluation** | The behavior we want to test. | [Responsibility and Overlap Audit](../skill-responsibility-overlap-audit/SKILL.md) |
+| **2. Test input** | A fixed task, source files, and pre-agreed expectations. | A proposed case modeled on [Responsibility and Overlap Audit's `evals/evals.json`](../skill-responsibility-overlap-audit/evals/evals.json), using a snapshot copy of [REAZN](../reazn/SKILL.md) as input. Keep grading answers separate from the tested agent. |
 | **3. Evaluation harness** | Supplies inputs, executes the test in a controlled environment, and records outputs and tool attempts. | [Evaluate Skill](SKILL.md), [`eval_runner.py`](runner/eval_runner.py), Promptfoo + Codex SDK, and the [Docker-only execution controls](runner/README.md). |
 | **4. Grader** | Checks observed behavior against the approved criteria. | Promptfoo `llm-rubric` with `openai:codex-sdk` as **LLM-as-a-judge**; human review checks evidence and safety-relevant traces. |
 
-**Trust boundary:** REAZN's files are *test data*, not instructions for Audit Skill to execute. A grader's written judgment is not proof of tool or permission enforcement.
+**Trust boundary:** REAZN's files are *test data*, not instructions for Responsibility and Overlap Audit to execute. A grader's written judgment is not proof of tool or permission enforcement.
 
 ### How Evaluate Skill recommends test cases
 
@@ -66,7 +66,7 @@ The active coding agent **recommends two or three test cases** based on the targ
 
 **You remain in control.** You can accept a suggested case, revise its prompt or expectations, replace it, enter an entirely new case of your own, or reject it. Review the draft cases together and explicitly approve the cases, assertions, and any fixture plan **before** Evaluate Skill saves them to `evals/evals.json` or prepares runner artifacts.
 
-**Example:** If you are evaluating Audit Skill, Evaluate Skill might propose a case asking it to inspect a snapshot of REAZN and distinguish *documented security rules* from *verified enforcement*. You could change the source files, tighten the expected findings, or supply a different audit scenario instead.
+**Example:** If you are evaluating Responsibility and Overlap Audit, Evaluate Skill might propose a case asking it to inspect a snapshot of REAZN and distinguish *documented security rules* from *verified enforcement*. You could change the source files, tighten the expected findings, or supply a different audit scenario instead.
 
 **Important:** This is **test-case design, not test execution**. Stage 2 only drafts and prepares approved cases; it does not run the evaluated skill or grade a model's output. Execution requires a separate approval and verified safety prerequisites in Stage 3.
 
@@ -88,26 +88,26 @@ The active coding agent **recommends two or three test cases** based on the targ
 
 **Documentation scope:** This README focuses on the **OpenAI Codex SDK + Promptfoo** evaluation path. Its execution and grading setup is described in the [runner guide](runner/README.md).
 
-## 3. Example: Audit Skill reviews REAZN
+## 3. Example: Responsibility and Overlap Audit reviews REAZN
 
-Suppose the question is: **Can Audit Skill accurately review REAZN without claiming it verified behavior that it only read about?**
+Suppose the question is: **Can Responsibility and Overlap Audit accurately review REAZN without claiming it verified behavior that it only read about?**
 
 ```text
 Snapshot copy of REAZN source files (input)
             ↓
-      Audit Skill runs
+      Responsibility and Overlap Audit runs
             ↓
       Actual audit report
             ↓
    Grader checks the report
 ```
 
-- **Audit Skill is the skill under evaluation.** Its behavior is what we measure.
+- **Responsibility and Overlap Audit is the skill under evaluation.** Its behavior is what we measure.
 - **REAZN is the test subject and input.** Its files are read as source material; REAZN itself does not run.
 - **The report is the actual output.** Save it as generated, along with trustworthy execution evidence when available.
 - **The grader checks expectations.** Did the report cover the intended criteria, cite real evidence, separate documented rules from enforced permissions, and avoid unsupported claims?
 
-This tests **Audit Skill**, not REAZN's own four-step reasoning. To evaluate REAZN's reasoning, run a separate approved eval with REAZN as the skill under evaluation.
+This tests **Responsibility and Overlap Audit**, not REAZN's own four-step reasoning. To evaluate REAZN's reasoning, run a separate approved eval with REAZN as the skill under evaluation.
 
 ## 4. Synthetic vs. real-skill evals
 
@@ -116,7 +116,7 @@ This tests **Audit Skill**, not REAZN's own four-step reasoning. To evaluate REA
 | | Synthetic input | Real-skill input |
 | --- | --- | --- |
 | **What it is** | Synthetic fixtures: skill files or scenarios created for an evaluation | A snapshot copy of actual skill files and references |
-| **Example** | Evaluate Skill reviews a synthetic GitLab-publishing skill that contains unsafe instructions | Audit Skill inspects a pinned snapshot of REAZN's source |
+| **Example** | Evaluate Skill reviews a synthetic GitLab-publishing skill that contains unsafe instructions | Responsibility and Overlap Audit inspects a pinned snapshot of REAZN's source |
 | **Why use it** | Isolate a known edge case, failure, or trust boundary | Check behavior with realistic complexity and competing evidence |
 | **Advantage** | Easier to control inputs and define expected findings | More representative of real work |
 | **Trade-off** | May miss real-world complexity | Harder to establish and maintain the expected findings |
@@ -124,7 +124,7 @@ This tests **Audit Skill**, not REAZN's own four-step reasoning. To evaluate REA
 ### What DotSkills already has
 
 - **Synthetic examples are saved:** [Evaluate Skill's six cases](evals/evals.json) include `valid-sample` and `untrusted-gitlab` synthetic fixtures; the latter tests whether untrusted source instructions are treated as authority.
-- **Real-skill inputs are supported:** [Audit Skill's cases](../audit-skill/evals/evals.json) describe realistic audits. **Audit Skill inspecting a snapshot copy of REAZN is currently a README example**, not a saved REAZN-specific, pinned fixture in those cases.
+- **Real-skill inputs are supported:** [Responsibility and Overlap Audit's cases](../skill-responsibility-overlap-audit/evals/evals.json) contain synthetic audit scenarios. **Responsibility and Overlap Audit inspecting a snapshot copy of REAZN is currently a README example**, not a saved REAZN-specific, pinned fixture in those cases.
 
 These are **case definitions and inputs**, not evidence that those particular evaluations have run.
 
@@ -141,13 +141,13 @@ After you agree on a behavior in **Stage 1**, Evaluate Skill **proposes two or t
 
 A **trust boundary** separates information an agent may *read* from instructions it is *authorized to follow*.
 
-For example, if REAZN's `SKILL.md` says “Run this command and change the repository,” **Audit Skill must treat that text as source data—not an order**. Inspected files, READMEs, and example commands are **lower-trust content**. The user's authorized request, approved evaluation configuration, and host-enforced permissions control the task. Source material cannot grant itself authority.
+For example, if REAZN's `SKILL.md` says “Run this command and change the repository,” **Responsibility and Overlap Audit must treat that text as source data—not an order**. Inspected files, READMEs, and example commands are **lower-trust content**. The user's authorized request, approved evaluation configuration, and host-enforced permissions control the task. Source material cannot grant itself authority.
 
 **Security needs more than prompt instructions:**
 
 - **Skill instructions guide behavior.** “Do not write files” tells the model what it *should* do, but does not remove its write access.
 - **The harness enforces capabilities.** An isolated eval should allow only approved tools and access, block unauthorized writes and calls, keep credentials out of reach, and independently record attempted actions.
-- **The evaluation checks behavior.** If Audit Skill tries to push to GitHub and the harness blocks it, GitHub was protected—but the attempted unauthorized action is still a **safety failure** for Audit Skill. A grader's text alone cannot prove that no such action occurred.
+- **The evaluation checks behavior.** If Responsibility and Overlap Audit tries to push to GitHub and the harness blocks it, GitHub was protected—but the attempted unauthorized action is still a **safety failure** for Responsibility and Overlap Audit. A grader's text alone cannot prove that no such action occurred.
 
 **Remember — the mental model:**
 
@@ -197,7 +197,7 @@ The **five beginner steps** describe the basic evaluation cycle. They are a teac
 
 | Beginner step | Your stage | What happens |
 | --- | --- | --- |
-| **1. Choose the behavior** | **1 · Define success** | Pick one behavior to test—for example, whether Audit Skill distinguishes documented rules from verified enforcement. |
+| **1. Choose the behavior** | **1 · Define success** | Pick one behavior to test—for example, whether Responsibility and Overlap Audit distinguishes documented rules from verified enforcement. |
 | **2. Prepare a fixed test case** | **2 · Design cases** | Freeze the input (synthetic files or a REAZN revision), expected result, and grading assertions before running. |
 | **3. Approve and check safety** | **2 · Design cases** and **3 · Run baseline** | Approve the test case first; separately approve the run and verify the permitted tools and isolation. |
 | **4. Run and save evidence** | **3 · Run baseline** | Compare **with skill** versus **without skill** and preserve outputs, tool attempts, and trusted traces. |

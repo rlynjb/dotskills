@@ -54,11 +54,7 @@ Define the problem, workflow, skill boundaries, and high-level flow. No dedicate
   **Purpose:** Focused read-only investigation of skill inputs, ownership, outputs, handoffs, boundaries, and feedback. Shows two or more skills side by side; identifies overlap and gaps **before** contract design.  
   **What you'll learn:** Comparing evidence across skills, separating shared context from duplicated decisions, identifying unowned responsibilities, and forming proposals for human review.
 
-**Optional broader review (Stages 2–3):** Use the following combined audit when a guided responsibility and preliminary contract review is useful, rather than treating it as a required additional step.
-
-- **Skill:** [audit-skill](skills/audit-skill/SKILL.md)  
-  **Purpose:** Junior-developer-friendly, overview-first skill review: explains Q-01–Q-10 findings, proposes responsibility boundaries and handoff contracts with reasons, then guides human decisions and separate validation preparation. Read-only.  
-  **What you'll learn:** Engineering reasoning through senior-to-junior explanations: who owns what, why overlaps and contracts matter, trade-offs, human decisions, trust/security boundaries, and evaluation readiness.
+Optional reviews: `quality_review: on` for Q-01–Q-10, `review_lenses: relevant` for conference-based lenses, and `industry_framework_review: relevant` for industry frameworks. Each can be enabled independently.
 
 #### Stage 3 — Integration design and contracts
 
