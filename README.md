@@ -54,7 +54,11 @@ Define the problem, workflow, skill boundaries, and high-level flow. No dedicate
   **Purpose:** Focused read-only investigation of skill inputs, ownership, outputs, handoffs, boundaries, and feedback. Shows two or more skills side by side; identifies overlap and gaps **before** contract design.  
   **What you'll learn:** Comparing evidence across skills, separating shared context from duplicated decisions, identifying unowned responsibilities, and forming proposals for human review.
 
-Optional reviews: `quality_review: on` for Q-01–Q-10, `review_lenses: relevant` for conference-based lenses, and `industry_framework_review: relevant` for industry frameworks. Each can be enabled independently.
+**Optional reviews** (each can be enabled independently; off by default):
+
+- **Quality review** (`quality_review: on`) — Checks Q-01–Q-10 to assess skill quality, including purpose, activation, structure, workflow, contracts, security, evaluation readiness, and portability.
+- **Conference-based review lenses** (`review_lenses: relevant`) — Applies relevant AgentCon/MCPCon insights to identify deeper issues in context engineering, reliability, security, observability, and lifecycle practices.
+- **Industry-framework review** (`industry_framework_review: relevant`) — Uses relevant industry frameworks to assess architecture, software quality, AI risk, and security gaps through established engineering review questions.
 
 #### Stage 3 — Integration design and contracts
 
