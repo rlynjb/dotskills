@@ -44,9 +44,13 @@ Skills are grouped by use.
 
 Skills are ordered by the five-stage engineering workflow. Use the skills independently when appropriate; the sequence is guidance, not automatic orchestration or a mandatory dependency chain.
 
+**Evaluation at every stage:** Review each stage's output against its purpose before moving forward. Define success criteria early, refine them into observable contract guarantees and test cases, and use [evaluate-skill](skills/evaluate-skill/SKILL.md) for separately authorized behavioral evaluation. An early design or source review is not proof of runtime behavior. Return to the relevant stage when evidence exposes a gap; do not automatically invoke another skill or run an eval.
+
 #### Stage 1 — Architecture
 
 Define the problem, workflow, skill boundaries, and high-level flow. No dedicated skill in this category is assigned to this stage.
+
+**Evaluation checkpoint:** Is the problem clear, does the proposed workflow address it, are skill boundaries and human decision points justified, and is success defined? Review the architecture and record unresolved assumptions before proceeding.
 
 #### Stage 2 — Investigation and skill cleanup
 
@@ -60,6 +64,8 @@ Define the problem, workflow, skill boundaries, and high-level flow. No dedicate
 - **Conference-based review lenses** (`review_lenses: relevant`) — Applies relevant AgentCon/MCPCon insights to identify deeper issues in context engineering, reliability, security, observability, and lifecycle practices.
 - **Industry-framework review** (`industry_framework_review: relevant`) — Uses relevant industry frameworks to assess architecture, software quality, AI risk, and security gaps through established engineering review questions.
 
+**Evaluation checkpoint:** Are the six considerations supported by source evidence? Check that responsibility overlaps, gaps, conflicting ownership and missing guarantees are identified, and distinguish existing behavior from proposals. Record cleanup and contract-design questions for human review; do not draft formal contracts or claim runtime validation here.
+
 #### Stage 3 — Contract design
 
 - **Skill:** [skill-contract-design](skills/skill-contract-design/SKILL.md)  
@@ -69,9 +75,15 @@ Define the problem, workflow, skill boundaries, and high-level flow. No dedicate
   - **Individual skill contracts:** What each skill guarantees about its own inputs, outputs, behavior and authority.
   - **Integration contracts:** What connected skills guarantee to one another, including handoffs, feedback and compatibility.
 
+**Build on Stage 2, do not repeat it:** Preserve adequate existing guarantees, clarify implicit or ambiguous expectations, formalize missing guarantees, and extend contracts only where meaningful interactions require additional agreements. Reference existing `SKILL.md` documentation rather than duplicating it. Stage 2 investigates what exists; Stage 3 defines what must be true, not merely different terminology.
+
+**Evaluation checkpoint:** Are the proposed individual and integration contracts clear, necessary, consistent, traceable and observable? Check preconditions, postconditions, invariants, authority, failure and feedback behavior where applicable; identify success and failure scenarios for Stage 5. Use the optional contract-quality review (`quality_review: on`) for CQ-01–CQ-06 when warranted. Obtain explicit human design approval before implementation.
+
 #### Stage 4 — Implementation
 
 Implement the approved changes using your chosen coding harness. No dedicated implementation skill in this category is assigned to this stage. After implementation, optionally reuse [skill-contract-design](skills/skill-contract-design/SKILL.md) with `implementation_alignment_review: on` to review source alignment before runtime validation.
+
+**Evaluation checkpoint:** Compare the actual changes against the approved design, preserve unaffected behavior, and run appropriate authorized static checks and tests. Capture a comparable pre-change behavioral baseline when feasible and authorized; prepare or update evaluation cases and evidence for Stage 5. Source alignment and static checks alone do not establish behavioral correctness.
 
 #### Stage 5 — Validation and evaluation
 
@@ -84,6 +96,8 @@ Implement the approved changes using your chosen coding harness. No dedicated im
   **What you'll learn:** Dispatch correctness, resource budgeting, trace coverage, evidence-based optimization, and separating profiler findings from eval results.
 
 Use evaluation to test behavior and profile supplied traces to assess dispatch and resource efficiency. Profiling is complementary, not a required subsequent step or proof of an eval pass.
+
+**Evaluation checkpoint:** Run separately authorized, controlled behavioral evaluations against approved criteria: individual skills, integrations, and end-to-end workflow paths as appropriate. Review actual results, safety evidence and regressions; use profiling for relevant trace-based efficiency questions. Record PASS, FAIL, INCONCLUSIVE or NOT EXECUTED based on evidence, obtain human acceptance, and route failures back to the stage that owns the underlying issue.
 
 ---
 
