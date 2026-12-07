@@ -2,13 +2,13 @@
 
 Optional **industry-framework-aligned contract-design review** for `skill-contract-design`. This is a third independent optional perspective alongside (1) `contract-quality-review-questions.md` CQ-01–CQ-06 and (2) `review-lenses.md` AGNTCon/MCPCon conference perspectives. It evaluates **proposed individual SC-xx and integration IC-xx agreements** and preserves the normal four-step design procedure and seven report sections.
 
-**Naming and scope:** These are five *different types* of authoritative industry resources, not five formal standards and not a new validation harness. One is an international standard; the other four are vendor architecture guidance, a voluntary public-sector AI risk framework, an architecture-evaluation method, and community security guidance. All questions below are **Stage 3 adaptations for learning and design review**, not quoted normative requirements, certifications, compliance gates, or evidence that an integrated agent ran.
+**Naming and scope:** The original five frameworks are retained and supplemented by open specifications, protocols, design methods, versioning conventions and vendor guidance; these are not universally mandatory standards or a new validation harness. One is an international standard; the other four are vendor architecture guidance, a voluntary public-sector AI risk framework, an architecture-evaluation method, and community security guidance. All questions below are **Stage 3 adaptations for learning and design review**, not quoted normative requirements, certifications, compliance gates, or evidence that an integrated agent ran.
 
 ## Optional invocation and output rules
 
 - **Default off:** Do not read or render this reference in an ordinary Stage 3 design, a CQ-only review, or a conference-lens-only review.
 - `industry_framework_review: relevant` — after drafting actual SC-xx/IC-xx cards, select only source-relevant industry frameworks and explain briefly why they matter. If no framework is material, explain that and omit empty coverage/source tables.
-- `industry_framework_review: on` — consider all five entries proportionally, marking an entire irrelevant framework NOT APPLICABLE. This is more comprehensive design review, **not** a reason to create five separate contracts or warnings.
+- `industry_framework_review: on` — consider all catalog entries (the original five frameworks and supplemental lenses) proportionally, marking an entire irrelevant framework NOT APPLICABLE. This is more comprehensive design review, **not** a reason to create separate contracts or warnings for every entry.
 - `industry_frameworks: [aws-agentic-ai-lens, cmu-sei-atam]` — consider **only** named IDs, in the canonical order below. This subset takes precedence when combined with `on` or `relevant`. Do not silently expand the selection.
 - **Review target:** Every applicable actual **SC-xx/IC-xx card** (an IC for a material producer-to-consumer connection or an SC for a skill's justified entry/exit contract), **not** the underlying skills as a Stage 2 audit. Keep original current skill evidence, approved decisions, proposed terms, assumptions, and runtime-unknown status distinct.
 - **Placement:** Within **Section 5 — Cross-Cutting Guarantees & Trade-offs**, after normal material notes, after optional Contract Quality Review Coverage, and after optional conference Review Lens Coverage and Conference Sources & Further Reading, insert **Industry Framework Review Coverage (optional)**. First column: selected framework title, full adapted Stage 3 questions and mapping to relevant contract dimensions. Remaining columns: 1–2 real SC-xx/IC-xx cards; with 3+ contracts, repeat selected rows in groups of at most two contract columns.
@@ -101,3 +101,108 @@ Suppose a user wants to optionally provide PRD context to Refine Requirements. T
 Recheck official editions and publisher URLs when this reference is revised. Preserve the framework distinctions, treat Stage 3 review questions as our adaptations, and avoid duplicating the five conference lenses or CQ checklist. Add a new framework only if it addresses a justified gap in selected SC/IC/D decisions, not to expand the checklist by default.
 
 **Mixed contract coverage:** When both individual and integration cards are in scope, group columns by contract type (at most two contract columns per group), retain actual card IDs including legacy IDs, and mark genuinely inapplicable cross-skill questions NOT APPLICABLE rather than inventing a handoff. Keep the original selected questions and mapped evidence; do not duplicate findings or turn this review into a Stage 2 audit.
+
+
+## Supplemental industry standards and engineering-practice lenses — Stage 3
+
+These entries extend the existing optional review, not the core dimensions or report sections. Questions are local adaptations, not verbatim external requirements. `industry_framework_review: relevant` selects justified frameworks and practice lenses from the entire catalog; `industry_framework_review: on` considers the whole catalog proportionately; `industry_frameworks: [...]` selects only named original or supplemental IDs, and takes precedence. Use the existing coverage and official-source tables for selected rows, with the full adapted questions and mapping. Distinguish applicable specification requirements from optional guidance. Review actual proposed SC/IC cards; reuse D-xx and V-xx records, and do not introduce technology solely to satisfy a lens. Stage 4 implements; separately authorized evaluation occurs outside design mode.
+
+### Lens: agent-skills-spec — Agent Skills specification
+
+- **Type:** Open skill packaging specification.
+- **Publisher / version:** Agent Skills project; living specification.
+- **Applicable to:** Skills intended for compatible Agent Skills hosts.
+- **Review questions (Stage 3 adaptation):** Do proposed changes preserve valid discovery, standalone entry and resource resolution? Are host-specific constraints explicit?
+- **Map to contract dimensions:** Interface; Compatibility & Evolution.
+- **Boundary / source caution:** Packaging conformance does not prove runtime support, reliability or portability.
+- **Official source:** https://agentskills.io/specification
+
+### Lens: mcp — Model Context Protocol (MCP)
+
+- **Type:** Open tool/resource integration protocol.
+- **Publisher / version:** MCP specification; 2025-11-25 reference edition.
+- **Applicable to:** External tool or resource dependencies and real interoperability needs.
+- **Review questions (Stage 3 adaptation):** If MCP is used or justified, specify supported tools, input/output schemas, permissions, errors and protocol revision. Is an existing simpler interface sufficient?
+- **Map to contract dimensions:** Interface; Security, Authority & Trust; Reliability; Compatibility & Evolution.
+- **Boundary / source caution:** MCP does not define domain correctness or skill-to-skill contracts. Do not require a server for local handoffs.
+- **Official source:** https://modelcontextprotocol.io/specification/2025-11-25/server/tools
+
+### Lens: a2a — Agent2Agent (A2A)
+
+- **Type:** Open inter-agent communication protocol.
+- **Publisher / version:** A2A project; v1.0.0 reference edition.
+- **Applicable to:** Genuinely independent agent systems that need interoperation.
+- **Review questions (Stage 3 adaptation):** If A2A is justified, define task/message/artifact exchange, lifecycle, authorization, version and failure ownership. Could a manual or local handoff suffice?
+- **Map to contract dimensions:** Interface; Security, Authority & Trust; Reliability; Compatibility & Evolution.
+- **Boundary / source caution:** Do not require A2A for skills exchanging local Markdown or context.
+- **Official source:** https://a2a-protocol.org/v1.0.0/specification/
+
+### Lens: json-schema — JSON Schema and structured interfaces
+
+- **Type:** Open schema specification.
+- **Publisher / version:** JSON Schema project; Draft 2020-12.
+- **Applicable to:** Machine-consumed inputs or outputs needing dependable shape.
+- **Review questions (Stage 3 adaptation):** Where justified, define fields, types, allowed values, dialect and invalid-input/output response. Which conditions need checks beyond schema validation?
+- **Map to contract dimensions:** Interface; Behavioral Guarantees; Reliability; Compatibility & Evolution.
+- **Boundary / source caution:** Schema validity does not establish correctness; avoid forcing JSON onto human-readable handoffs.
+- **Official source:** https://json-schema.org/draft/2020-12/
+
+### Lens: design-by-contract — Design by Contract
+
+- **Type:** Software design method.
+- **Publisher / version:** Eiffel; Design by Contract and Assertions.
+- **Applicable to:** Material individual or producer-consumer obligations.
+- **Review questions (Stage 3 adaptation):** Do terms identify who owes what, preconditions, successful postconditions, invariants and violation response? Are enforcement and verification proportional?
+- **Map to contract dimensions:** Interface; Behavioral Guarantees; Reliability; Security, Authority & Trust.
+- **Boundary / source caution:** Adapt the method to nondeterministic skills; Markdown is not executable assertion checking.
+- **Official source:** https://www.eiffel.org/doc/eiffel/Design_by_Contract_and_Assertions
+
+### Lens: workflow-patterns — Agentic workflow and orchestration patterns
+
+- **Type:** Vendor engineering guidance.
+- **Publisher / version:** Anthropic; Building effective agents (2024).
+- **Applicable to:** Material coordination or multiple execution paths.
+- **Review questions (Stage 3 adaptation):** Choose the smallest sufficient pattern; specify trigger, control owner, context exchange, failure/return behavior and trade-offs. Preserve optional/manual routes where adequate.
+- **Map to contract dimensions:** Interface; Behavioral Guarantees; Reliability; Compatibility & Evolution.
+- **Boundary / source caution:** Multiple skill files do not imply independent agents, parallelism, automatic invocation or orchestration.
+- **Official source:** https://www.anthropic.com/research/building-effective-agents
+
+### Lens: degrees-of-freedom — Degrees of freedom / bounded autonomy
+
+- **Type:** Vendor skill-authoring guidance.
+- **Publisher / version:** Anthropic; Skill authoring best practices (living guidance).
+- **Applicable to:** Skills mixing fixed obligations and context-sensitive judgment.
+- **Review questions (Stage 3 adaptation):** Specify low, medium or high freedom where useful, conditional MUST/MUST NOT obligations and acceptable variation. Choose guidance, templates or deterministic controls proportionate to risk.
+- **Map to contract dimensions:** Behavioral Guarantees; Interface; Security, Authority & Trust.
+- **Boundary / source caution:** The core two-axis expectation review still runs by default; this lens adds proportionality, not another inventory.
+- **Official source:** https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+
+### Lens: runtime-guardrails — Runtime guardrails, validation and approval
+
+- **Type:** Vendor implementation guidance.
+- **Publisher / version:** OpenAI Agents SDK; Guardrails (living documentation).
+- **Applicable to:** Consequential contractual violations or unsafe actions.
+- **Review questions (Stage 3 adaptation):** Specify a proportional control, enforcement owner and location, violation response and limitations. Use permission or approval gates for prohibited side effects; record unsupported host assumptions.
+- **Map to contract dimensions:** Behavioral Guarantees; Security, Authority & Trust; Reliability; Observability & Evidence.
+- **Boundary / source caution:** A proposed guardrail is not proven enforcement; vendor examples do not require that SDK.
+- **Official source:** https://openai.github.io/openai-agents-python/guardrails/
+
+### Lens: evaluation-driven-development — Evaluation-driven development and regression checks
+
+- **Type:** Vendor evaluation methodology.
+- **Publisher / version:** Anthropic; Demystifying evals for AI agents (2026).
+- **Applicable to:** Material quality, reliability or integration expectations.
+- **Review questions (Stage 3 adaptation):** Link material obligations to V-xx assertions using deterministic checks, trusted action evidence, semantic rubrics or human review. Plan representative variations, repeated comparable trials and relevant regression cases.
+- **Map to contract dimensions:** Behavioral Guarantees; Reliability; Observability & Evidence.
+- **Boundary / source caution:** Inspect supplied baselines or propose separately authorized early checks; Stage 2/3 do not execute evaluations.
+- **Official source:** https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+
+### Lens: contract-versioning — Contract compatibility and versioning
+
+- **Type:** Versioning convention and engineering practice.
+- **Publisher / version:** Semantic Versioning 2.0.0 (when applicable).
+- **Applicable to:** A consumer relies on an evolving interface or guarantee.
+- **Review questions (Stage 3 adaptation):** Define supported forms/revisions, compatible and breaking changes, rejection or migration, change approval and affected-consumer revalidation. Adopt SemVer only if warranted.
+- **Map to contract dimensions:** Interface; Compatibility & Evolution; Reliability; Observability & Evidence.
+- **Boundary / source caution:** SemVer applies to a defined public API when adopted; do not impose version infrastructure on simple skills.
+- **Official source:** https://semver.org/

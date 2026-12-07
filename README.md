@@ -72,7 +72,17 @@ The report classifies material expectations by type, variability (FIXED / FLEXIB
 
 - **Quality review** (`quality_review: on`) — Checks Q-01–Q-10 to assess skill quality, including purpose, activation, structure, workflow, contracts, security, evaluation readiness, and portability.
 - **Conference-based review lenses** (`review_lenses: relevant`) — Applies relevant AgentCon/MCPCon insights to identify deeper issues in context engineering, reliability, security, observability, and lifecycle practices.
-- **Industry-framework review** (`industry_framework_review: relevant`) — Uses relevant industry frameworks to assess architecture, software quality, AI risk, and security gaps through established engineering review questions.
+- **Industry-framework and engineering-practices review** (`industry_framework_review: relevant`) — Assess applicable specification compliance, portability, interfaces, coordination, degrees of freedom, enforcement gaps, compatibility and evaluation readiness through the [expanded industry reference](skills/skill-responsibility-overlap-audit/references/industry-framework-review-lenses.md). This is read-only investigation, not contract design.
+
+**Industry review selection (Stages 2 and 3; off by default)**
+
+| Option | Behavior |
+| --- | --- |
+| `industry_framework_review: relevant` | Select only source-relevant frameworks, standards and practices. |
+| `industry_framework_review: on` | Consider the entire catalog proportionally; mark inapplicable entries. |
+| `industry_frameworks: [design-by-contract, runtime-guardrails]` | Review only named IDs; overrides `on` or `relevant`. |
+
+The original five frameworks remain available. Supplemental IDs: `agent-skills-spec`, `mcp`, `a2a`, `json-schema`, `design-by-contract`, `workflow-patterns`, `degrees-of-freedom`, `runtime-guardrails`, `evaluation-driven-development`, `contract-versioning`. Stage 2 identifies current gaps and applicability; Stage 3 evaluates proposed contracts. A lens does not mandate adopting a technology or imply certification. Q/CQ and conference options are independent.
 
 #### Stage 3 — Contract design
 
@@ -98,6 +108,23 @@ Reuse the Stage 2 expectation inventory when available, confirm relevant source 
 These are illustrative examples, not universal requirements. Define what MUST hold and what MAY vary, identify unresolved human decisions, and select proportionate instruction-based guidance, programmatic validation or permission controls, semantic rubrics, and/or human review. Carry observable validation criteria into Stage 5. A valid result need not be identical across executions; a documented guarantee is not proof of enforcement.
 
 See the [contract design guide](skills/skill-contract-design/references/contract-design-guide.md#contracts-for-non-deterministic-skills--two-independent-dimensions) and [report template](skills/skill-contract-design/references/report-template.md).
+
+**Default design consideration — Standards-informed contract design** (always included proportionally; no new flag)
+
+| Consideration | Design question |
+| --- | --- |
+| Applicable standards and patterns | Which specification or practice addresses a material need, and why is adoption justified? |
+| Enforcement mechanism | What guidance, schema, deterministic validator, permission or approval control protects the guarantee, who owns it, and what happens on violation? |
+| Compatibility and versioning | What forms/revisions can consumers rely on, and how are breaking changes, migration, approval and revalidation handled? |
+| Verification method | What observable assertion, action evidence, semantic rubric or human review establishes whether the guarantee and acceptable variability are satisfied? |
+
+These checks fit the existing SC/IC dimensions and evidence/decisions fields, not new mandatory sections. Choose risk-proportionate controls, preserve independent entry paths, distinguish design from demonstrated behavior, and use supplied baseline evidence or propose separately authorized early evaluations. Stage 2 and Stage 3 remain read-only and run no tests.
+
+**Optional Stage 3 design reviews** (independent; off by default):
+
+- **Contract quality review** (`contract_quality_review: on`, or `quality_review: on`) — CQ-01–CQ-06, applied to proposed SC/IC cards.
+- **Conference-based review lenses** (`review_lenses: relevant`) — Selected design perspectives from conference guidance.
+- **Industry-framework and engineering-practices review** (`industry_framework_review: relevant`, `industry_framework_review: on`, or `industry_frameworks: [...]`) — Review proposed SC/IC agreements using the [Stage 3 industry catalog](skills/skill-contract-design/references/industry-framework-review-lenses.md), linking material issues to existing SC/IC, D-xx decisions and V-xx candidates. Do not force MCP/A2A, orchestration, rigid schemas or versioning. These design-mode options do not run in `implementation_alignment_review: on`.
 
 **Checkpoint — Approve the design before implementation**
 

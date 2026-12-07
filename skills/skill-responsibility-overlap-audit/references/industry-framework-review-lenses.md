@@ -2,13 +2,13 @@
 
 Optional **industry-framework-aligned investigation** for `skill-responsibility-overlap-audit`. This is a **third optional review perspective**, separate from (1) `quality-review-questions.md` Q-01–Q-10 and (2) `review-lenses.md` AGNTCon/MCPCon conference lenses. It supplements the **same Stage 2 C1–C6 responsibility investigation**; it is not a separate skill or a new engineering stage.
 
-**Important naming:** These entries are not all formal standards. One is a published international standard; the others are vendor architecture guidance, a voluntary public-sector AI risk framework, an academic architecture-evaluation method, and a community security-risk reference. Do not call the whole group 'standards certification' or infer full compliance.
+**Important naming:** These entries are not all formal standards. The original five frameworks are retained, supplemented by open specifications, protocols, design methods, versioning conventions and vendor guidance. One is a published international standard; the others are vendor architecture guidance, a voluntary public-sector AI risk framework, an academic architecture-evaluation method, and a community security-risk reference. Do not call the whole group 'standards certification' or infer full compliance.
 
 ## Optional invocation and output rules
 
 - **Default: off.** Do not read this file or print industry coverage during a normal audit, Q-only review or conference-lens-only review.
 - `industry_framework_review: relevant` — inspect the named targets first, select only frameworks pertinent to material source-backed issues, and state why each was selected. If none apply, explain in one sentence and omit empty coverage/source tables.
-- `industry_framework_review: on` — consider all five entries **briefly**, marking clearly inapplicable ones NOT APPLICABLE. This is a broader review, not an obligation to create a finding for each framework.
+- `industry_framework_review: on` — consider all catalog entries (the original five frameworks and supplemental lenses) **briefly**, marking clearly inapplicable ones NOT APPLICABLE. This is a broader review, not an obligation to create a finding for each framework.
 - `industry_frameworks: [aws-agentic-ai-lens, cmu-sei-atam]` — consider **only** explicitly named framework IDs in the canonical order below; can be used without `industry_framework_review: on`. If combined with `on` or `relevant`, the explicit subset wins. Do not silently broaden the selection.
 - **Stage 2 only:** Compare documented *current* inputs, responsibilities, outputs, handoffs, boundaries and feedback. Do not design interface schemas, implementation controls, approval mechanisms, invariants, orchestration or evaluation plans under this mode.
 - **Output in Section 2:** After core C1–C6 tables and detailed F-xx notes, and **after** optional Q coverage and/or conference lens coverage plus conference reading when those were selected, insert **Industry Framework Review Coverage (optional)**. Use a Markdown comparison table with first column **Framework & investigation questions** (actual full adapted question text and C/Q mapping), then one or two inspected skill columns. For 3+ skills repeat selected framework rows in groups of at most two skill columns.
@@ -96,3 +96,108 @@ Given an inspected `SKILL.md` stating that its coordinator 'automatically invoke
 ## Maintenance guidance
 
 Reconfirm publisher pages and edition/revision dates before future additions. Label adapted questions as *our questions informed by* the named framework, not exact quotations or normative requirements. Preserve the core audit and other two optional review modes unchanged.
+
+
+## Supplemental industry standards and engineering-practice lenses — Stage 2
+
+These entries extend the existing optional review, not the core dimensions or report sections. Questions are local adaptations, not verbatim external requirements. `industry_framework_review: relevant` selects justified frameworks and practice lenses from the entire catalog; `industry_framework_review: on` considers the whole catalog proportionately; `industry_frameworks: [...]` selects only named original or supplemental IDs, and takes precedence. Use the existing coverage and official-source tables for selected rows, with the full adapted questions and mapping. Distinguish applicable specification requirements from optional guidance. Reuse existing C1–C6/F-xx findings; investigate and hand off unresolved questions, without designing controls or running tests.
+
+### Lens: agent-skills-spec — Agent Skills specification
+
+- **Type:** Open skill packaging specification.
+- **Publisher / version:** Agent Skills project; living specification.
+- **Applicable to:** Skills intended for compatible Agent Skills hosts.
+- **Review questions (Stage 2 adaptation):** Do package metadata, files and resource references follow the applicable specification? Are material host dependencies documented rather than assuming portability?
+- **Map to audit considerations:** C1 Inputs; C2 Responsibilities; C5 Boundaries.
+- **Boundary / source caution:** Packaging conformance does not prove runtime support, reliability or portability.
+- **Official source:** https://agentskills.io/specification
+
+### Lens: mcp — Model Context Protocol (MCP)
+
+- **Type:** Open tool/resource integration protocol.
+- **Publisher / version:** MCP specification; 2025-11-25 reference edition.
+- **Applicable to:** External tool or resource dependencies and real interoperability needs.
+- **Review questions (Stage 2 adaptation):** Which tool dependencies, schemas, errors, trust and authority boundaries are visible? Is standardized tool access actually needed?
+- **Map to audit considerations:** C1 Inputs; C3 Outputs; C4 Handoffs; C5 Boundaries.
+- **Boundary / source caution:** MCP does not define domain correctness or skill-to-skill contracts. Do not require a server for local handoffs.
+- **Official source:** https://modelcontextprotocol.io/specification/2025-11-25/server/tools
+
+### Lens: a2a — Agent2Agent (A2A)
+
+- **Type:** Open inter-agent communication protocol.
+- **Publisher / version:** A2A project; v1.0.0 reference edition.
+- **Applicable to:** Genuinely independent agent systems that need interoperation.
+- **Review questions (Stage 2 adaptation):** Are participants independent systems or just instruction packages within one host? What task, artifact, identity and failure boundaries are documented?
+- **Map to audit considerations:** C2 Responsibilities; C4 Handoffs; C5 Boundaries; C6 Feedback.
+- **Boundary / source caution:** Do not require A2A for skills exchanging local Markdown or context.
+- **Official source:** https://a2a-protocol.org/v1.0.0/specification/
+
+### Lens: json-schema — JSON Schema and structured interfaces
+
+- **Type:** Open schema specification.
+- **Publisher / version:** JSON Schema project; Draft 2020-12.
+- **Applicable to:** Machine-consumed inputs or outputs needing dependable shape.
+- **Review questions (Stage 2 adaptation):** Are required/optional fields, types, statuses and consumer assumptions clear? Are structured-output claims supported by actual validators?
+- **Map to audit considerations:** C1 Inputs; C3 Outputs; C4 Handoffs.
+- **Boundary / source caution:** Schema validity does not establish correctness; avoid forcing JSON onto human-readable handoffs.
+- **Official source:** https://json-schema.org/draft/2020-12/
+
+### Lens: design-by-contract — Design by Contract
+
+- **Type:** Software design method.
+- **Publisher / version:** Eiffel; Design by Contract and Assertions.
+- **Applicable to:** Material individual or producer-consumer obligations.
+- **Review questions (Stage 2 adaptation):** Are caller prerequisites, promised results, preserved invariants, ownership and failure conditions identifiable? Which are missing, ambiguous or instruction-only?
+- **Map to audit considerations:** C1 Inputs; C2 Responsibilities; C3 Outputs; C4 Handoffs; C5 Boundaries.
+- **Boundary / source caution:** Adapt the method to nondeterministic skills; Markdown is not executable assertion checking.
+- **Official source:** https://www.eiffel.org/doc/eiffel/Design_by_Contract_and_Assertions
+
+### Lens: workflow-patterns — Agentic workflow and orchestration patterns
+
+- **Type:** Vendor engineering guidance.
+- **Publisher / version:** Anthropic; Building effective agents (2024).
+- **Applicable to:** Material coordination or multiple execution paths.
+- **Review questions (Stage 2 adaptation):** What sequence, routing, parallel work, feedback or manual handoff is documented or observed? Are dependencies justified?
+- **Map to audit considerations:** C2 Responsibilities; C4 Handoffs; C6 Feedback.
+- **Boundary / source caution:** Multiple skill files do not imply independent agents, parallelism, automatic invocation or orchestration.
+- **Official source:** https://www.anthropic.com/research/building-effective-agents
+
+### Lens: degrees-of-freedom — Degrees of freedom / bounded autonomy
+
+- **Type:** Vendor skill-authoring guidance.
+- **Publisher / version:** Anthropic; Skill authoring best practices (living guidance).
+- **Applicable to:** Skills mixing fixed obligations and context-sensitive judgment.
+- **Review questions (Stage 2 adaptation):** Do constraints match risk and fragility? Which structural, behavioral and semantic expectations must hold or may vary? Is any guidance too restrictive or too vague?
+- **Map to audit considerations:** C1 Inputs; C2 Responsibilities; C3 Outputs; C5 Boundaries.
+- **Boundary / source caution:** The core two-axis expectation review still runs by default; this lens adds proportionality, not another inventory.
+- **Official source:** https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+
+### Lens: runtime-guardrails — Runtime guardrails, validation and approval
+
+- **Type:** Vendor implementation guidance.
+- **Publisher / version:** OpenAI Agents SDK; Guardrails (living documentation).
+- **Applicable to:** Consequential contractual violations or unsafe actions.
+- **Review questions (Stage 2 adaptation):** Which constraints are prompt-only, have inspected validators/permissions/approval controls, or are unverified? Is the expected violation response clear?
+- **Map to audit considerations:** C1 Inputs; C3 Outputs; C4 Handoffs; C5 Boundaries; C6 Feedback.
+- **Boundary / source caution:** A proposed guardrail is not proven enforcement; vendor examples do not require that SDK.
+- **Official source:** https://openai.github.io/openai-agents-python/guardrails/
+
+### Lens: evaluation-driven-development — Evaluation-driven development and regression checks
+
+- **Type:** Vendor evaluation methodology.
+- **Publisher / version:** Anthropic; Demystifying evals for AI agents (2026).
+- **Applicable to:** Material quality, reliability or integration expectations.
+- **Review questions (Stage 2 adaptation):** Are representative cases, existing baseline evidence, acceptable variability and regressions assessable? Which expectations lack observable criteria or evidence?
+- **Map to audit considerations:** C2 Responsibilities; C3 Outputs; C4 Handoffs; C5 Boundaries; C6 Feedback.
+- **Boundary / source caution:** Inspect supplied baselines or propose separately authorized early checks; Stage 2/3 do not execute evaluations.
+- **Official source:** https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+
+### Lens: contract-versioning — Contract compatibility and versioning
+
+- **Type:** Versioning convention and engineering practice.
+- **Publisher / version:** Semantic Versioning 2.0.0 (when applicable).
+- **Applicable to:** A consumer relies on an evolving interface or guarantee.
+- **Review questions (Stage 2 adaptation):** Are consumer dependencies and accepted revisions documented? Could incompatible changes invalidate a handoff or previous approval?
+- **Map to audit considerations:** C1 Inputs; C3 Outputs; C4 Handoffs; C6 Feedback.
+- **Boundary / source caution:** SemVer applies to a defined public API when adopted; do not impose version infrastructure on simple skills.
+- **Official source:** https://semver.org/

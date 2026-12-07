@@ -115,7 +115,7 @@ Show this **immediately after Review Lens Coverage, still inside Section 2**. Th
 
 **Industry Framework Review Coverage (optional; only when industry review is enabled)**
 
-A **framework-informed Stage 2 diagnosis**, not an independent audit, certification or behavioral validation. The five rows below show the reference's **adapted investigation questions**, which are **not verbatim published requirements**. In the actual report include only the named `industry_frameworks` selection, frameworks justified by `industry_framework_review: relevant`, or all five (with NOT APPLICABLE if needed) for `industry_framework_review: on`.
+A **framework-informed Stage 2 diagnosis**, not an independent audit, certification or behavioral validation. The five rows below show the reference's **adapted investigation questions**, which are **not verbatim published requirements**. In the actual report include only the named `industry_frameworks` selection, frameworks justified by `industry_framework_review: relevant`, or the entire catalog (with NOT APPLICABLE if needed) for `industry_framework_review: on`. The five original rows illustrate the format, not the complete catalog. Add selected supplemental rows using the exact Stage 2 questions, C mapping and official sources in [industry-framework-review-lenses.md](industry-framework-review-lenses.md#supplemental-industry-standards-and-engineering-practice-lenses--stage-2); apply the same evidence/status rules without new finding IDs.
 
 | Framework & investigation questions | [Skill A] | [Skill B] |
 | --- | --- | --- |

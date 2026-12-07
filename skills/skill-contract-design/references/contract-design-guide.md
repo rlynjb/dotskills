@@ -109,9 +109,17 @@ Read [review-lenses.md](review-lenses.md) only when the user selects named lense
 
 Keep two evidence types separate: inspected target skills/approved decisions support factual contract findings; conference sources support the review **perspective and further learning**. Show the original session topic, talk title, speaker and actual PDF/YouTube link directly in the report. Do not invent video URLs or claim conference takeaways are official standards. Read only applicable lenses, preserve independent skill operation, and avoid a second issue numbering scheme.
 
+## Standards-informed contract design checks (core; proportional)
+
+Use the existing six dimensions and evidence/decisions section rather than adding mandatory contract headings. Identify relevant specifications/practices and why they apply; distinguish applicable specification requirements from optional guidance. Reuse source-backed Stage 2 findings and compare the simplest adequate alternative. MCP, A2A, JSON Schema, orchestration and versioning systems are conditional on actual needs. The expanded source review remains optional.
+
+- **Enforcement mechanism:** Identify control owner, location, violation response and evidence status. Instructions steer behavior; a schema checks shape; deterministic validation can reject a violated postcondition; permissions and approval gates can prevent prohibited operations. Semantic grading assesses meaning but does not guarantee truth or prevent side effects. State unavailable or unverified controls.
+- **Compatibility and versioning:** Where a consumer depends on an evolving agreement, specify accepted forms/revisions, compatible versus breaking changes, rejection or migration, who approves changes and which consumers must revalidate. Use SemVer only when a public interface warrants it; a simple skill may only need source revisions.
+- **Verification method:** Map fixed obligations and flexible terms to observable criteria and justified V-xx scenarios. Use supplied baseline evidence; recommend separately authorized early and regression checks as appropriate. Do not execute evaluations here. Source alignment is not runtime validation.
+
 ## Optional industry framework review
 
-The [industry-framework-review-lenses.md](industry-framework-review-lenses.md) questions are designed for **Stage 3 SC-xx/IC-xx proposals**; Stage 2's corresponding file examines **existing skills and responsibility boundaries**. The same industry frameworks can inform both stages without creating the same review.
+The [industry-framework-review-lenses.md](industry-framework-review-lenses.md) questions are designed for **Stage 3 SC-xx/IC-xx proposals**; Stage 2's corresponding file examines **existing skills and responsibility boundaries**. The same industry frameworks and supplemental standards/practice lenses can inform both stages without creating the same review: Agent Skills, MCP, A2A, JSON Schema, Design by Contract, workflow patterns, degrees of freedom, runtime guardrails, evaluations and contract versioning.
 
 Load only when `industry_framework_review: relevant`, `industry_framework_review: on` or a named `industry_frameworks` subset is explicitly supplied. The framework questions inspect the existing six contract dimensions, not another set of mandatory contract fields. In Section 5, place optional industry coverage and official publisher readings **after** CQ and conference coverage if those are enabled. A publisher source justifies the question, not target-skill correctness, actual runtime enforcement or certification. Preserve the SC/IC/D human decision structure and avoid unnecessary orchestration.
 
