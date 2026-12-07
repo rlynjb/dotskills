@@ -130,7 +130,8 @@ For each material clause, annotate its independent expectation type (STRUCTURAL 
 
 - **Preconditions (before):** [Conditions that must hold before the selected operation; do not mistake optional upstream context for a prerequisite.]
 - **Postconditions (after successful completion):** [What the result guarantees, not merely its name or format.]
-- **Invariants (what must remain true):** [Properties preserved at relevant boundaries, e.g. standalone capability where supported, source identity, unresolved status and human approval state.]\n- **Permissible variability (when material):** [What may differ across valid runs and the fixed structural, behavioral or semantic criteria that must still hold; e.g. different justified recommendations without changing approved intent. Avoid requiring exact wording or counts without a source-supported reason.]
+- **Invariants (what must remain true):** [Properties preserved at relevant boundaries, e.g. standalone capability where supported, source identity, unresolved status and human approval state.]
+- **Permissible variability (when material):** [What may differ across valid runs and the fixed structural, behavioral or semantic criteria that must still hold; e.g. different justified recommendations without changing approved intent. Avoid requiring exact wording or counts without a source-supported reason.]
 
 **3. Ownership, Security & Authority — Who controls what?**
 
