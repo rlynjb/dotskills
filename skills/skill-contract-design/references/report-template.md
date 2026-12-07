@@ -27,6 +27,8 @@ For 2–3 skills, keep a **compact side-by-side table**; don't put long findings
 
 For a single skill, use a short vertical profile instead of inventing a second table column. For four or more, group by actual interaction when applicable, or by selected skill for independent-only review. Use skill names as column labels; producer/consumer labels apply only to actual connections.
 
+**Relevant expectation classifications:** Reuse the Stage 2 core inventory where available: fixed obligations, flexible behavior, structural/behavioral/semantic types and material unclear boundaries. Cite actual source and existing F-xx (Cx); if no audit exists, state the limited source-review basis. Do not repeat the full Stage 2 audit or infer approvals.
+
 ## 3. Proposed Interaction & Ownership Map
 
 Describe **only the connection(s) actually under review**; a local interaction is not necessarily the full workflow. **Choose details based on inspected source, supplied findings, justified design proposals or explicit user intent**, and identify DOCUMENTED vs PROPOSED paths. Keep the existing broader architecture intact unless a change is explicitly designed and approved.
@@ -114,6 +116,8 @@ For each actual material connection, use a descriptive card heading such as `IC-
 
 Group the exact applicable guarantees under the following stable dimension headings and guiding questions, in the order shown. Keep the original dimension numbers when skipping inapplicable dimensions; do not print empty headings or invent requirements to complete the list. Use concise vertical subfield bullets, not a flat list or wide table. Separate source-backed current behavior, new proposal and unverified enforcement where material; link factual claims to evidence. Explain unfamiliar concepts at first useful occurrence. Avoid duplicating a rule across dimensions.
 
+For each material clause, annotate its independent expectation type (STRUCTURAL / BEHAVIORAL / SEMANTIC) and variability (FIXED / FLEXIBLE, or unresolved D-xx decision). State what is required and what may vary within meaningful limits, not an exact natural-language answer. Keep the six technical dimensions; don't create additional cards or headings for the classifications.
+
 **1. Interface — What do we exchange?**
 
 - **Producer / consumer:** [Who provides and receives the information; omit artificial counterpart for standalone scope.]
@@ -126,7 +130,7 @@ Group the exact applicable guarantees under the following stable dimension headi
 
 - **Preconditions (before):** [Conditions that must hold before the selected operation; do not mistake optional upstream context for a prerequisite.]
 - **Postconditions (after successful completion):** [What the result guarantees, not merely its name or format.]
-- **Invariants (what must remain true):** [Properties preserved at relevant boundaries, e.g. standalone capability where supported, source identity, unresolved status and human approval state.]
+- **Invariants (what must remain true):** [Properties preserved at relevant boundaries, e.g. standalone capability where supported, source identity, unresolved status and human approval state.]\n- **Permissible variability (when material):** [What may differ across valid runs and the fixed structural, behavioral or semantic criteria that must still hold; e.g. different justified recommendations without changing approved intent. Avoid requiring exact wording or counts without a source-supported reason.]
 
 **3. Ownership, Security & Authority — Who controls what?**
 
@@ -156,6 +160,7 @@ Explain why a term or guarantee matters only if the reader cannot already unders
 - **Current documented behavior:** [Actual inspected sources and revisions supporting relevant existing behavior; direct links; identify evidence limits rather than guessing.]
 - **Stage 2 findings:** [Real supplied F-xx (Cx) references and direct audited source, with a brief explanation of the finding that motivated this contract. If no Stage 2 report was provided, say so; do not invent a finding.]
 - **Proposed change / what stays unchanged:** [In one concise statement, connect the evidence to the new agreement and identify existing behavior to preserve. Flag material UNVERIFIED ENFORCEMENT or other evidence limits; no new implementation claims. Refer to the exact guarantees in C rather than repeating them.]
+- **Enforcement and verification:** [For material guarantees, identify instruction-based guidance, inspected/proposed programmatic validation or permission controls, semantic rubric and/or human review; distinguish intended mechanisms from demonstrated runtime enforcement. State applicable limitations and the observable evidence needed for Stage 5.]
 - **Dependencies:** [Describe actual prerequisites or unresolved design decisions in plain English: what is required or needs deciding and why it matters. Distinguish required prerequisites from optional context and identify unresolved blockers. For each decision, show `D-xx — descriptive title/question (Section 6)` and a brief **Why it matters** explanation. Use separate nested bullets for multiple dependencies. Each decision must appear with the same title/question in Section 6 and link back to this SC-xx/IC-xx. Never output a bare key. If none are identified, write `None identified`, qualifying material evidence limits.]
 - **Status:** [PROPOSED / CONDITIONAL — NEEDS HUMAN / APPROVED — DESIGN ONLY, supported by explicit human approval and unresolved required decisions. Separate status from dependencies; never claim implemented or tested.]
 
@@ -337,7 +342,7 @@ Present **all materially distinct choices before inviting approval**, one vertic
 - **Handoff artifact plan — for applicable connections:** [One compact entry per affected skill-local artifact: owner; exact proposed relative path and filename; CREATE / UPDATE / REUSE / NO NEW FILE (reason if no file); related actual IC-xx; producer/consumer role and direction; intended fields, guarantees and feedback/error handling as applicable; necessary local `SKILL.md` link or wording; approval and evidence status. Use `references/<source>-to-<destination>-handoff.md` for one transition, `-handoffs.md` for intentionally grouped transitions, and a separate directional name for separately documented return paths. Use separate local files for all relevant affected skills if explicitly requested; otherwise justify separate references or a concise `SKILL.md`-only approach. Identify and reuse suitable existing files, label new proposed paths PLANNED — NOT CREATED, and show a compact proposed directory tree when helpful. No mandatory shared dependency, unnecessary duplication, or circular import.]
 - **Prerequisites:** [`D-xx / SC-xx/IC-xx` that must receive specific human approval first.]
 - **Preserve standalone behavior:** [How supported independent entry is preserved; retain genuine required dependencies and do not imply automatic invocation.]
-- **Stage 5 candidates — PROPOSED, NOT EXECUTED:** [`V-01`: Given a representative input, when an **approved** individual operation or integration runs in an **authorized** host, then an observable output/approval/failure rule must hold; name needed trace/artifact evidence only if material.]
+- **Stage 5 candidates — PROPOSED, NOT EXECUTED:** [`V-01`: Given a representative input, when an **approved** individual operation or integration runs in an **authorized** host, then an observable output/approval/failure rule must hold; name needed trace/artifact evidence only if material. Check required structure, actual actions and semantic quality using appropriate evidence; propose repeated comparable runs or representative variations where warranted. Accept different valid content within the agreed bounds; no invented run, pass rate or threshold.]
 - **Current status:** [DESIGN PROPOSAL ONLY — NOT IMPLEMENTED, NOT RUN, NOT VERIFIED.]
 
 **Final human gate:** Present the available choices: `Approve D-01 and IC-01`; `Revise D-02: ...`; `Defer IC-02`. Ask for decisions only **after** presenting the proposal. Do not silently move to Stage 4.
