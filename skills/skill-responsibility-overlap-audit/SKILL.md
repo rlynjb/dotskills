@@ -1,6 +1,6 @@
 ---
 name: skill-responsibility-overlap-audit
-description: "Read-only Stage 2 audit of skill responsibilities, overlap and gaps across six considerations. Optional user-requested Q-01–Q-10 quality review and conference-derived review lenses, with evidence-based findings and proposed Stage 3/5 questions. Default concise layout unchanged. No source edits, contracts, workflow execution or inferred approvals."
+description: "Read-only Stage 2 audit of skill responsibilities, overlap and gaps across six considerations. Optional user-requested Q-01–Q-10 quality review and conference-derived review lenses, with evidence-based findings and proposed Stage 3/5 questions. Core fixed/flexible expectation classification with structural, behavioral and semantic types; concise seven-section layout. No source edits, contracts, workflow execution or inferred approvals."
 ---
 
 # Skill Responsibility & Overlap Audit
@@ -11,7 +11,7 @@ Act as a senior software engineer helping a junior developer investigate **who o
 
 Invoke for requests such as "compare these skills' responsibilities," "find overlap and gaps," "audit skill ownership," or "investigate the skill handoffs before designing contracts." Accept one skill, two skills, or larger collections from any workflow or domain. Do not assume a specific PRD, Jira, or sprint workflow.
 
-**This skill owns:** an as-is responsibility assessment, cross-skill overlap classification, documented gaps, prioritized *proposals*, and open questions for humans.
+**This skill owns:** an as-is responsibility assessment, cross-skill overlap classification, expectation and variability inventory, documented gaps, prioritized *proposals*, and open questions for humans.
 
 **This skill does not own:** finalized ownership decisions; formal input/output or other integration contracts; handoff artifact naming, file/folder placement, directory structure or integration-pattern design; agent orchestration implementation; source edits; live execution; security enforcement; or eval grading. Q-01–Q-10 are available here as an **optional review**. [Skill Contract Design](../skill-contract-design/SKILL.md) owns formal Stage 3 contract design. [Evaluate Skill](../evaluate-skill/SKILL.md) and [Profile Agent Workflow](../profile-agent-workflow/SKILL.md) remain separate, permission-scoped capabilities for later behavioral evaluation and trace review. Do not invoke them automatically.
 
@@ -50,9 +50,24 @@ An existing handoff document is DOCUMENTED, not PLANNED; only **new** proposed c
 - Preserve legitimate shared context. Two skills reading the same input is not automatically duplicated decision ownership.
 - Do not silently promote a human review recommendation to an approved design.
 
+## Core review lens — Behavioral Expectations & Variability
+
+Apply this by default across the existing C1–C6 investigation, not as a seventh consideration, separate skill, optional Q review or contract-design step. Traditional deterministic logic may have an exact expected result; AI skills can produce different valid results from equivalent inputs. Ambiguity is uncertainty about what instructions mean; non-determinism is variation in execution or output. The audit asks whether the skill clearly separates obligations from acceptable variation, not whether its output is identical across runs.
+
+Classify each material expectation using two independent dimensions:
+
+- **Variability:** FIXED — a documented obligation or prohibition that must hold when its applicable condition is met (e.g., required information, approval gate, evidence grounding); FLEXIBLE — documented discretion within boundaries (e.g., investigation strategy, wording, number of supported findings or justified recommendations); UNCLEAR — the required/optional boundary cannot be determined. An optional action can have fixed obligations if invoked. Flexible content can still have fixed correctness criteria. Do not infer permission or flexibility from silence, or require an exact answer/count unless the source or authorized requirement justifies it.
+- **Expectation type:** STRUCTURAL — required input/output information, fields, sections, shapes or format; BEHAVIORAL — triggers, workflow/actions, decision/approval boundaries, failure/feedback or tool behavior; SEMANTIC — accuracy, meaning, relevance, evidence support, preservation of intent and other quality criteria. Multiple types may apply; name the primary type and add another only when useful. These categories classify expectations, not new considerations or separate contracts.
+- **Clarity:** EXPLICIT / IMPLICIT / AMBIGUOUS / MISSING / CONFLICTING / OVERCONSTRAINED. Mark inferred expectations as INFERRED, and missing ones as NOT DOCUMENTED IN INSPECTED SOURCES with a concrete reason they matter. Overconstrained means an evidence-backed restriction that needlessly limits legitimate reasoning or valid results, not simply a strict safety or data prerequisite.
+- **Evidence and enforcement:** distinguish documented instructions, inspected programmatic controls and supplied observed runtime evidence. Note the applicable evidence status and enforcement limits; a fixed expectation in SKILL.md is not a verified guarantee. Absence of runtime evidence alone is not a defect; apply the existing material VERIFY rule.
+
+During Step 1, inventory the important expectations of every accessible skill using its actual source and existing C1–C6 findings. Identify whether mandatory, recommended and discretionary wording is clear; whether variability can break consumer needs or quality; and whether unnecessarily rigid wording prevents acceptable results. Do not classify an undocumented expectation as an established contract. Keep legitimate safety, data and authority constraints. For inaccessible scope use NOT ASSESSED.
+
+**Report:** In Section 2, after the Supporting C4–C6 table and vertical F-xx notes, include **Behavioral Expectations & Variability (core)**: a compact per-skill inventory/table with columns `Expectation (Cx) | Type | Variability | Clarity | Evidence / enforcement`; include material fixed and flexible examples where supported, and state explicitly if either is not documented or not assessable. For material issues point to the existing F-xx (Cx) note; don't repeat its full reasoning or invent issues to fill categories. No exhaustive clause-by-clause dump or extra numbered section. This core view precedes all optional review coverage. In Section 7, carry unresolved fixed/flexible and structural/behavioral/semantic expectations into Stage 3 with actual source/F-xx and evidence status; propose Stage 5 candidates only for materially justified behavioral uncertainty. Do not define new contracts, design controls, execute tests or claim compliance here.
+
 ## Optional quality-review questions, conference lenses and industry frameworks
 
-**Default: core investigation only.** The six considerations (C1–C6), four investigation steps, seven report headings, compact Primary/Supporting tables and vertical F-xx findings do not change. Do not load optional reference files or print Q coverage during an ordinary responsibility/overlap audit.
+**Default: core investigation, including Behavioral Expectations & Variability.** The six considerations (C1–C6), four investigation steps, seven report headings, compact Primary/Supporting tables and vertical F-xx findings remain stable. Do not load optional reference files or print Q coverage during an ordinary responsibility/overlap audit.
 
 **Read optional references only when requested:**
 - `quality_review: off` (default): no Q checklist.
@@ -65,13 +80,13 @@ An existing handoff document is DOCUMENTED, not PLANNED; only **new** proposed c
 
 **Preserve the working layout:** Place a material quality/lens issue in the relevant C1–C6 table cell as a **short F-xx pointer**. Explain it using the usual Finding / Evidence / Assessment / Why / Recommendation vertical bullets directly after the corresponding Primary or Supporting table. Add Current wording / Concern / Recommended wording — PROPOSED only when real source wording is consequential. No giant cells, HTML line breaks, new consideration, eighth numbered report section, or mandatory extra fields.
 
-**Q-01–Q-10 coverage (optional, table format):** When a full or subset quality review is explicitly requested, append **Quality Review Coverage (optional)** **inside report Section 2, immediately after the Supporting C4–C6 table and its F-xx notes**. Show a **Markdown comparison table**, not a vertical Q-ID checklist. Its first column is **Quality question**, containing **each selected Q-xx ID, original title, and the complete canonical question verbatim** from [quality-review-questions.md](references/quality-review-questions.md). Remaining columns are audited skills in a consistent order. Each skill's cell contains **one concise** `PRESENT / PARTIAL / MISSING / NOT VERIFIED / NOT APPLICABLE` **status**, a direct source link or explicit evidence limitation, and an **F-xx (Cx) reference only when a material finding exists**. Use `—` rather than inventing a finding. Preserve Q-number ordering; full mode shows all Q-01–Q-10, subset mode shows only requested Q IDs.
+**Q-01–Q-10 coverage (optional, table format):** When a full or subset quality review is explicitly requested, append **Quality Review Coverage (optional)** **inside report Section 2, after the core Behavioral Expectations & Variability view**. Show a **Markdown comparison table**, not a vertical Q-ID checklist. Its first column is **Quality question**, containing **each selected Q-xx ID, original title, and the complete canonical question verbatim** from [quality-review-questions.md](references/quality-review-questions.md). Remaining columns are audited skills in a consistent order. Each skill's cell contains **one concise** `PRESENT / PARTIAL / MISSING / NOT VERIFIED / NOT APPLICABLE` **status**, a direct source link or explicit evidence limitation, and an **F-xx (Cx) reference only when a material finding exists**. Use `—` rather than inventing a finding. Preserve Q-number ordering; full mode shows all Q-01–Q-10, subset mode shows only requested Q IDs.
 
 **Comparison layout:** For two skills use `Quality question | Skill A | Skill B`; for one skill use `Quality question | Skill A`; for three or more skills, divide into groups of **at most two skill columns** and repeat the applicable Q rows so no skill is omitted and the question text remains readable. The Quality Review Coverage table is an **explicit opt-in exception** to the two default C1–C6 comparison tables; it is NOT a new consideration, report section heading, or a wording-detail table. Keep one physical Markdown line per table row, allow normal wrapping, and **never** use HTML line-break tags, multiline cell content, or lists inside cells.
 
 **Cross-references:** Map any material Q concern back to the existing C1–C6 row and F-xx vertical note. Do not generate a second F-xx for the same issue or repeat its explanation in a Q cell. For example, `**PARTIAL** — [SKILL.md §Boundaries](source-url); F-03 (C5)`. A Q with no material finding still gets its accurate status and evidence, without an invented F-xx. A lens-only audit never triggers this table; an ordinary default audit has no Q table.
 
-**Review Lens Coverage (optional):** When named lenses or `review_lenses: relevant` are requested, add **Review Lens Coverage (optional)** inside report Section 2, after Supporting C4–C6 findings; when the user also requests Quality Review Coverage, put **the Q table first, then the lens table**. Do not add an eighth numbered section or change the default six-consideration layout.
+**Review Lens Coverage (optional):** When named lenses or `review_lenses: relevant` are requested, add **Review Lens Coverage (optional)** inside report Section 2, after the core Behavioral Expectations & Variability view; when the user also requests Quality Review Coverage, put **the Q table first, then the lens table**. Do not add an eighth numbered section or change the default six-consideration layout.
 
 **Comparison table:** The first column is `Lens & diagnostic questions`, followed by one or two audited skills as columns. Each selected row contains the **original lens name, complete Review questions text, and C1–C6/Q-xx mapping from [review-lenses.md](references/review-lenses.md)**. Each skill cell contains a **brief evidence-backed diagnosis**, direct source or evidence limit, and when supported an **existing F-xx (Cx)** pointer with assessment such as `F-03 (C5) · CLARIFY — approval owner unclear. [source]`. Without a material finding, use `No material issue identified — [source]`, `NOT APPLICABLE — [reason]`, or `NOT ASSESSED — [unavailable source]`, **not invented F-xx IDs**.
 
@@ -88,7 +103,7 @@ An existing handoff document is DOCUMENTED, not PLANNED; only **new** proposed c
 - **Coverage:** `Industry Framework Review Coverage (optional)` is a Markdown comparison table with first column `Framework & investigation questions` containing each **selected framework name, full adapted Stage 2 questions and C/Q mapping** from [industry-framework-review-lenses.md](references/industry-framework-review-lenses.md); remaining columns compare one or two real target skills. For 3+ skills use groups of at most two skill columns, repeating selected rows. Each cell states `PRESENT / PARTIAL / MISSING / NOT VERIFIED / NOT APPLICABLE` with a **direct inspected skill source** or evidence gap and **existing F-xx (Cx)** only if a material finding exists. Full reasoning remains once in the Cx vertical finding, not the table.
 - **Official references:** Immediately below coverage, include `Official Industry Framework Sources & Further Reading (optional)` with `Framework / type | Topic or official section | Publisher & version | Official URL`. Use real links from the new reference for **only selected** frameworks. Distinguish formal ISO/IEC product-quality standard, AWS vendor guidance, voluntary NIST AI RMF, CMU SEI's architecture-analysis method and community OWASP security guidance.
 - **No certification:** This comparison is a **read-only Stage 2 investigation**, not ISO certification, NIST compliance, an AWS Well-Architected assessment, a completed ATAM evaluation, an OWASP vulnerability test, implementation or Stage 5 validation. Industry publications justify review questions; only inspected target files and real supplied runs justify findings. Never invent measured results, mandatory controls or a new F/IF ID scheme.
-- **Independent options:** Industry mode alone must not activate Q-01–Q-10 or the conference lenses. If all are enabled, output order is `Core C1–C6 → Q → Conference lenses and sources → Industry framework coverage and official sources` inside the original seven numbered sections. Deduplicate overlapping concerns to **one** source-backed F-xx (Cx).
+- **Independent options:** Industry mode alone must not activate Q-01–Q-10 or the conference lenses. If all are enabled, output order is `Core C1–C6 → Behavioral Expectations & Variability → Q → Conference lenses and sources → Industry framework coverage and official sources` inside the original seven numbered sections. Deduplicate overlapping concerns to **one** source-backed F-xx (Cx).
 
 **Critical boundaries:** Q-05 inventories currently documented contracts/gaps, but never drafts Stage 3 interface, invariant or failure contracts. Q-07 does not treat written permission claims as enforced host/tool permissions. Q-09 distinguishes defined eval cases from actual executed results, and this skill **does not run evaluations or profile traces**.
 
@@ -128,7 +143,7 @@ Each field must be on **its own Markdown bullet line**, outside a pipe table. Us
 
 ### Step 1 — Individual skill review
 
-Assess the same **six considerations**, in this order, for each accessible target.
+Assess the same **six considerations**, in this order, for each accessible target. Apply the core Behavioral Expectations & Variability lens across them; classify actual expectations without redesigning them.
 
 **Primary — analyze in detail:**
 
@@ -221,7 +236,7 @@ In the audit report's **Section 5 — Prioritized Recommendations**, add **Optio
 Use these seven headings, in order:
 
 1. **Executive Summary** — scope, skill count, top findings, evidence limits.
-2. **Individual Skill Assessments** — six considerations per target; optional Quality Review Coverage, Conference Review Lens Coverage with source readings, and Industry Framework Review Coverage with official publisher references remain inside Section 2.
+2. **Individual Skill Assessments** — six considerations per target and core Behavioral Expectations & Variability; optional Quality Review Coverage, Conference Review Lens Coverage with source readings, and Industry Framework Review Coverage with official publisher references remain inside Section 2.
 3. **Cross-Skill Responsibility & Overlap Findings** — classifications and effects.
 4. **Missing Responsibilities & Gaps** — including uncertainty.
 5. **Prioritized Recommendations** — High / Medium / Low, proposals only.
@@ -230,11 +245,11 @@ Use these seven headings, in order:
 
 ### Adaptive layout: same compact comparison for Primary and Supporting
 
-**Core Section 2 always has two C1–C6 comparison tables with skills as columns; optional Q and/or lens coverage tables are additional comparisons below them, not replacements:**
+**Core Section 2 retains the two C1–C6 comparison tables with skills as columns, followed by the core Behavioral Expectations & Variability view; optional Q and/or lens coverage tables are additional comparisons below them, not replacements:**
 - **Primary:** `Consideration | Skill A | Skill B` with three main rows: C1 Inputs, C2 Responsibilities, C3 Outputs.
 - **Supporting:** identical skill headers and order, with three main rows: C4 Handoffs, C5 Boundaries, C6 Feedback.
 - **All table cells:** one **short observation** per skill, with `F-xx · Assessment` and a short direct source label where relevant. **Do not print Finding/Evidence/Why/Recommendation or any exact wording quote in full inside table cells.**
-- **Immediately after each C1–C6 table:** put detailed material F-xx notes on separate bullet lines. After Supporting findings, add only selected optional views: Quality Review Coverage, Conference Review Lens Coverage with source readings, then Industry Framework Review Coverage with official sources. Reuse F-xx (Cx); no eighth report section or extra findings table.
+- **Immediately after each C1–C6 table:** put detailed material F-xx notes on separate bullet lines. After Supporting findings, include the core Behavioral Expectations & Variability view, then add only selected optional views: Quality Review Coverage, Conference Review Lens Coverage with source readings, then Industry Framework Review Coverage with official sources. Reuse F-xx (Cx); no eighth report section or duplicate findings table.
 
 **Layout example (not actual findings):**
 
