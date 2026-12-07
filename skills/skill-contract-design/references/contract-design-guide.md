@@ -13,6 +13,22 @@ The skill can be rerun with `implementation_alignment_review: on` for an **adapt
 - **Stage 4 implements** approved wording, contract files, routing or controls; **Stage 5 verifies** actual behavior. Stage 3 may note what evidence future validation would need but cannot say a test passed.
 - **Standalone first:** A skill that can independently start from an idea/ticket must remain able to do so; consuming a PRD when voluntarily supplied is not a required dependency. Do not remove a real required safety or data gate just to make a flow optional.
 
+## Contracts for non-deterministic skills — two independent dimensions
+
+A deterministic function may have an exact expected return value. AI-generated content can vary while still satisfying the same contract. Ambiguous instructions are a design concern; permissible non-determinism is not itself a defect. The design should constrain externally meaningful obligations rather than prescribe every reasoning step.
+
+| Expectation type | Fixed obligation (illustrative) | Flexible within bounds (illustrative) |
+| --- | --- | --- |
+| Structural | Include readiness status and required information | Additional explanation format, number of valid findings |
+| Behavioral | Stop an affected operation at an approval gate | Select an allowed investigation strategy |
+| Semantic | Preserve approved intent; ground material claims in evidence | Propose different supported technical recommendations |
+
+These are examples, not universal obligations. FIXED means a required property at an applicable condition, not identical content or proven enforcement. FLEXIBLE means permitted variation within agreed constraints, not permission to ignore required quality or authority. A required semantic property may be satisfied by several outputs. An optional operation can have mandatory pre/postconditions once chosen.
+
+**Stage 2 → Stage 3:** Reuse existing classifications and cited findings, confirm relevant current source, and resolve material uncertainty with D-xx when needed. Annotate material terms in the existing SC/IC dimensions, with actor, condition, observable obligation and allowed variation. Separate current documented behavior from proposed agreement and approval.
+
+**Define vs. enforce vs. evaluate:** Markdown instructions express the obligation; a programmatic schema, validator or host permission can reject certain violations, but cannot establish all semantic properties. Choose proportional controls, deterministic checks, source-grounded rubrics and/or human review based on risk and actual capabilities. In Stage 5, use representative and repeated authorized runs where meaningful to verify required outcomes across variation. Check actual actions/receipts for permission assertions, not self-reported compliance. Missing evidence is inconclusive. A blocked outcome may be contract-compliant but does not authorize continuation. Do not infer broad reliability from one passing run or average away a mandatory safety failure.
+
 ## Handoff artifact structure and naming — Stage 3
 
 File naming and folder placement are technical design choices, not Stage 2 findings. Design the smallest documentation structure that represents the agreed SC-xx/IC-xx contract without making optional integrations a required dependency.
