@@ -52,6 +52,18 @@ For material C4–C6 findings, show the same **F-xx (Cx) vertical notes immediat
 
 **C4 triage:** Clear documented handoff + missing runtime trace = ordinary evidence limit, not F-xx VERIFY. Create a finding only for material ambiguous/conflicting instructions (CLARIFY/REVISE), explicit unsupported runtime guarantees, user-requested execution assurance, or concrete security/reliability/authorization risk (targeted VERIFY).
 
+**Behavioral Expectations & Variability (core; always assess)**
+
+For each audited skill, show a concise table of material expectations. Classify the type independently from the permissible variation, and distinguish clarity from evidence/enforcement. Include representative fixed and flexible expectations when supported; explicitly state when either is not documented or not assessable. Use actual sources, and refer to the existing F-xx (Cx) for material gaps. Do not create new finding IDs just for this view.
+
+| Expectation (Cx) | Type | Variability | Clarity | Evidence / enforcement |
+| --- | --- | --- | --- | --- |
+| [Required result information (C3)] | STRUCTURAL | FIXED | [EXPLICIT] | [Actual source; documented instruction or inspected control] |
+| [Investigation approach (C2)] | BEHAVIORAL | FLEXIBLE | [EXPLICIT / IMPLICIT] | [Source or inference; applicable constraints] |
+| [Evidence-supported conclusions (C3)] | SEMANTIC | FIXED | [AMBIGUOUS if justified] | [Source / existing F-xx (C3); enforcement limits] |
+
+Illustrative rows only; use the target's real expectations, not these as a checklist of mandatory rules. Valid clarity states: EXPLICIT / IMPLICIT / AMBIGUOUS / MISSING / CONFLICTING / OVERCONSTRAINED. Valid variability: FIXED / FLEXIBLE / UNCLEAR. Cite source and evidence status; an undocumented proposal is not an existing fixed guarantee. A fixed requirement does not mean identical output text, and an optional behavior may have fixed conditional obligations. No runtime compliance claim from static source. Keep this inside Section 2 before optional views. Carry material gaps and unresolved classification into Section 7.
+
 **Quality Review Coverage (optional; only when Q review is requested)**
 
 Show the **complete original question wording**, not only the Q-ID. The following table is a formatting **template**, not actual coverage or evidence. Replace all placeholders with inspected statuses, concise direct source links or evidence limitations, and related **existing** F-xx (Cx) IDs when material; otherwise omit the F reference. A full review uses all ten rows in canonical order, and `quality_questions` subset mode includes only the selected rows.
@@ -69,11 +81,11 @@ Show the **complete original question wording**, not only the Q-ID. The followin
 | **Q-09 — Evals & observability** — Are evaluation cases, existing runs/traces, grading, known gaps and regression evidence identified accurately? | [Status] — [brief source / evidence limit]; [F-xx (Cx) if material] | [Status] — [brief source / evidence limit]; [F-xx (Cx) if material] |
 | **Q-10 — Lifecycle & portability** — Are ownership, versions, review/rollback, dependencies and claimed harness compatibility supported? | [Status] — [brief source / evidence limit]; [F-xx (Cx) if material] | [Status] — [brief source / evidence limit]; [F-xx (Cx) if material] |
 
-**Rules:** Put this optional comparison table **after** the Supporting C4–C6 table and related F-xx notes, still inside Section 2. For a single skill, use `Quality question | [Skill A]`. With three or more skills, group them into comparison tables with **at most two skill columns** per group, repeating the same selected canonical Q rows for complete coverage. Keep all statuses/source links concise and F-xx references attached to the existing C-row findings. Never replace the C1–C6 tables, create a new numbered report section, add HTML tags, or invent status values, findings, or observed runs. A lens-only or default run does **not** generate the Q table.
+**Rules:** Put this optional comparison table **after** the core Behavioral Expectations & Variability view, still inside Section 2. For a single skill, use `Quality question | [Skill A]`. With three or more skills, group them into comparison tables with **at most two skill columns** per group, repeating the same selected canonical Q rows for complete coverage. Keep all statuses/source links concise and F-xx references attached to the existing C-row findings. Never replace the C1–C6 tables, create a new numbered report section, add HTML tags, or invent status values, findings, or observed runs. A lens-only or default run does **not** generate the Q table.
 
 **Review Lens Coverage (optional; only when lenses requested)**
 
-A diagnostic index linked to **existing F-xx (Cx)** findings, not a new findings section. The five rows below use the actual **Stage 2 source-defined review questions** from [review-lenses.md](review-lenses.md). An actual report shows only named lenses or evidence-supported relevant lenses. For `review_lenses: relevant`, explain which lenses apply and why. If Q review was also requested, place this table **after Quality Review Coverage**; otherwise immediately after the Supporting C4–C6 findings.
+A diagnostic index linked to **existing F-xx (Cx)** findings, not a new findings section. The five rows below use the actual **Stage 2 source-defined review questions** from [review-lenses.md](review-lenses.md). An actual report shows only named lenses or evidence-supported relevant lenses. For `review_lenses: relevant`, explain which lenses apply and why. If Q review was also requested, place this table **after Quality Review Coverage**; otherwise after the core Behavioral Expectations & Variability view.
 
 | Lens & diagnostic questions | [Skill A] | [Skill B] |
 | --- | --- | --- |
@@ -129,7 +141,7 @@ Immediately below industry coverage, still within Section 2, include direct **of
 
 **Industry-review scope:** The presence of an official-source link supports the adapted *question*, not the correctness of an audited skill or compliance with an external framework. This is not a completed ATAM, AWS workload review, NIST conformity assessment, ISO certification, OWASP exploit test, implementation or Stage 5 behavioral evaluation. Keep all original seven numbered headings; place these two subsections **after** optional Quality Review Coverage and optional Conference Review Lens Coverage plus conference readings, before Section 3. Neither industry subsection appears unless opted in.
 
-**Core layout contract:** Retain the original two C1–C6 comparison tables and F-xx notes. Append only enabled optional views in this order: Quality Review Coverage, Conference Review Lens Coverage and sources, then Industry Framework Review Coverage and official sources. These are not new C1–C6 or findings tables. Keep full findings out of cells and preserve the seven numbered headings.
+**Core layout contract:** Retain the original two C1–C6 comparison tables and F-xx notes. Append the core Behavioral Expectations & Variability view, then only enabled optional views in this order: Quality Review Coverage, Conference Review Lens Coverage and sources, then Industry Framework Review Coverage and official sources. These are not new C1–C6 or findings tables. Keep full findings out of cells and preserve the seven numbered headings.
 
 ## 3. Cross-Skill Responsibility & Overlap Findings
 
