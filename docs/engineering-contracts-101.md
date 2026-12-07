@@ -498,4 +498,3 @@ Before using any proposed contract in production, confirm it with the responsibl
 - [Skill Responsibility & Overlap Audit README](../skills/skill-responsibility-overlap-audit/README.md)
 - [Skill Contract Design README](../skills/skill-contract-design/README.md)
 - [Evaluate Skill README](../skills/evaluate-skill/README.md)
-- [DotSkills architecture](architecture.md)

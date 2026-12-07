@@ -127,6 +127,5 @@ The smaller scope is deliberate: first investigate **who owns what**, then addre
 - [Conference Review Lenses](references/review-lenses.md) — optional AGNTCon/MCPCon perspectives.
 - [Industry Framework Review Lenses](references/industry-framework-review-lenses.md) — optional industry framework analysis and official sources.
 - [Evaluation cases](evals/evals.json) — static expected-behavior cases; not evidence of an evaluation run.
-- [Copyable original prompt](../../docs/skill-responsibility-overlap-audit-prompt.md) — standalone non-installable prompt.
 
 DotSkills catalog registration makes the skill discoverable; it is not automatically installed in Codex, ChatGPT, or another harness. Check that environment's packaging and available tools.
