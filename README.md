@@ -56,7 +56,17 @@ Define the problem, workflow, skill boundaries, and high-level flow. No dedicate
 
 - **Skill:** [skill-responsibility-overlap-audit](skills/skill-responsibility-overlap-audit/SKILL.md)  
   **Purpose:** Focused read-only investigation of skill inputs, ownership, outputs, handoffs, boundaries, and feedback. Shows two or more skills side by side; identifies overlap and gaps **before** contract design.  
-  **What you'll learn:** Comparing evidence across skills, separating shared context from duplicated decisions, identifying unowned responsibilities, and forming proposals for human review.
+  **What you'll learn:** Comparing evidence across skills, separating shared context from duplicated decisions, identifying unowned responsibilities, distinguishing required behavior from permissible AI variability, and forming proposals for human review.
+
+**Default review — Behavioral Expectations & Variability** (always included; no flag required)
+
+A cross-cutting review of the existing six considerations, not an additional consideration or optional quality review. Identifies what the skill must do consistently, what may vary across runs, and where its instructions are ambiguous, missing, conflicting, or unnecessarily restrictive.
+
+- **Fixed expectations:** Required information, approval boundaries, mandatory actions, and quality criteria that must hold when applicable.
+- **Flexible behavior:** Permitted variation in reasoning, investigation methods, wording, findings, and recommendations within those boundaries.
+- **Expectation types:** Structural (information and format), behavioral (actions and decisions), and semantic (meaning, accuracy, and evidence).
+
+The report classifies material expectations by type, variability (FIXED / FLEXIBLE / UNCLEAR), clarity, and evidence/enforcement. It distinguishes documented instructions from inspected controls and observed runtime evidence. Material gaps feed into Stage 3; no new contracts are approved and no tests are run here. See the [audit report template](skills/skill-responsibility-overlap-audit/references/report-template.md).
 
 **Optional reviews** (each can be enabled independently; off by default):
 
@@ -70,10 +80,24 @@ Define the problem, workflow, skill boundaries, and high-level flow. No dedicate
 
 - **Skill:** [skill-contract-design](skills/skill-contract-design/SKILL.md)  
   **Purpose:** Define evidence-backed guarantees for individual skills (SC-xx) and meaningful integrations (IC-xx), with scope-aware coverage and human decisions before implementation.  
-  **What you'll learn:** Behavioral contracts, pre/postconditions and invariants, interface guarantees, authority and failure boundaries, and traceable design decisions.  
+  **What you'll learn:** Behavioral contracts, pre/postconditions and invariants, interface guarantees, authority and failure boundaries, permissible variability, and traceable design decisions.  
 
   - **Individual skill contracts:** What each skill guarantees about its own inputs, outputs, behavior and authority.
   - **Integration contracts:** What connected skills guarantee to one another, including handoffs, feedback and compatibility.
+
+**Default design consideration — Behavioral Guarantees & Permissible Variability** (always included; no flag required)
+
+Reuse the Stage 2 expectation inventory when available, confirm relevant source evidence, and formalize the applicable terms within the existing SC-xx/IC-xx contract dimensions.
+
+| Expectation type | Fixed obligation (example) | Flexible within bounds (example) |
+| --- | --- | --- |
+| Structural | Include required output information | Wording or format of supplementary explanations |
+| Behavioral | Respect the human approval checkpoint | Choose an allowed investigation strategy |
+| Semantic | Preserve approved intent and ground findings in evidence | Offer different supported technical recommendations |
+
+These are illustrative examples, not universal requirements. Define what MUST hold and what MAY vary, identify unresolved human decisions, and select proportionate instruction-based guidance, programmatic validation or permission controls, semantic rubrics, and/or human review. Carry observable validation criteria into Stage 5. A valid result need not be identical across executions; a documented guarantee is not proof of enforcement.
+
+See the [contract design guide](skills/skill-contract-design/references/contract-design-guide.md#contracts-for-non-deterministic-skills--two-independent-dimensions) and [report template](skills/skill-contract-design/references/report-template.md).
 
 **Checkpoint — Approve the design before implementation**
 
@@ -102,7 +126,7 @@ Implement the approved changes from Stage 3 using your chosen coding harness. No
    Compare the current implementation against the approved contracts.
    ```
 
-3. Review the source-alignment results:
+3. Review the source-alignment results, including whether fixed obligations and permitted variability match the applicable design basis. Source alignment does not prove that the AI follows those expectations at runtime:
    - **ALIGNED:** The implementation reflects the approved contract at the inspected source level.
    - **PARTIALLY ALIGNED:** Some guarantees are missing or ambiguous.
    - **MISMATCH:** The implementation contradicts an approved contract.
@@ -126,7 +150,9 @@ Proceed to Stage 5 when the implementation is ready for separately authorized be
   **Purpose:** Read-only analysis of approved dispatch rules and normalized agent traces: detect routing violations, measure token/cost/tool usage, flag repeat candidates, and propose bounded efficiency tests without running agents.  
   **What you'll learn:** Dispatch correctness, resource budgeting, trace coverage, evidence-based optimization, and separating profiler findings from eval results.
 
-Use evaluation to test behavior and profile supplied traces to assess dispatch and resource efficiency. Profiling is complementary, not a required subsequent step or proof of an eval pass.
+Use Stage 3 validation candidates to test fixed structural requirements, observable behavioral obligations, and semantic quality while allowing contract-compliant variation. Use deterministic checks, trusted action evidence, grounded rubrics and/or human review as applicable. Where nondeterminism matters, plan representative input variations and repeated comparable authorized runs; do not require identical output unless the contract specifically requires it. Use Evaluate Skill when its execution prerequisites are met, or an appropriately controlled manual/integration test when needed; do not claim a test ran without evidence.
+
+Profile supplied traces separately to assess dispatch and resource efficiency. Profiling is complementary, not a required subsequent step or proof of an eval pass.
 
 ---
 
