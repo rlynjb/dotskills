@@ -182,6 +182,33 @@
       "path": "skills/buffr-decision-support",
       "reference_count": 18,
       "exposed": false
+    },
+    {
+      "name": "generate-qa-instructions",
+      "category": "engineering",
+      "purpose": "Evidence-grounded frontend QA planning with manual/agent task split, stable acceptance-linked scenarios, screenshot checkpoints and a human-reviewed handoff.",
+      "source": "dotskills",
+      "path": "skills/generate-qa-instructions",
+      "reference_count": 0,
+      "exposed": true
+    },
+    {
+      "name": "frontend-visual-qa",
+      "category": "engineering",
+      "purpose": "Authorized Playwright setup and frontend runtime checks with browser assertions, screenshots, evidence reporting and human visual review.",
+      "source": "dotskills",
+      "path": "skills/frontend-visual-qa",
+      "reference_count": 0,
+      "exposed": true
+    },
+    {
+      "name": "api-endpoint-qa",
+      "category": "engineering",
+      "purpose": "Project-native tests for new or changed HTTP endpoints with focused, smoke and regression modes, human instructions and optional authorized nonproduction execution.",
+      "source": "dotskills",
+      "path": "skills/api-endpoint-qa",
+      "reference_count": 0,
+      "exposed": true
     }
   ]
 }
