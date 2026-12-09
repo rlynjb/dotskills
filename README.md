@@ -218,6 +218,13 @@ Proceed to Stage 5 when the implementation is ready for separately authorized be
   **Purpose:** Read-only analysis of approved dispatch rules and normalized agent traces: detect routing violations, measure token/cost/tool usage, flag repeat candidates, and propose bounded efficiency tests without running agents.  
   **What you'll learn:** Dispatch correctness, resource budgeting, trace coverage, evidence-based optimization, and separating profiler findings from eval results.
 
+- **Skill:** [resource-efficiency](skills/resource-efficiency/SKILL.md)  
+  **Purpose:** Plan and assess token and monetary budgets, identify avoidable inference work, compare cost and quality, and propose bounded optimizations without running target agents or changing budgets.  
+  **Core capabilities:** COST (Constrain, Optimize, Select, Track); design-only, budget planning and comparison modes; fixed vs flexible behavior; progressive disclosure, caching, model routing, bounded execution, and cost per successful unit.  
+  **What you'll learn:** Resource-aware skill design, token vs monetary budgeting, cost-quality trade-offs, and evidence-driven optimization.
+
+**Resource efficiency is a cross-cutting quality attribute.** Use this skill independently at design time or with supplied Stage 5 evidence. Profile Agent Workflow measures observed dispatch and resource use; Evaluate Skill validates behavior; Resource Efficiency turns those inputs into budget plans and prioritized optimization proposals. No automatic chaining or live execution.
+
 Use Stage 3 validation candidates to test fixed structural requirements, observable behavioral obligations, and semantic quality while allowing contract-compliant variation. Use deterministic checks, trusted action evidence, grounded rubrics and/or human review as applicable. Where nondeterminism matters, plan representative input variations and repeated comparable authorized runs; do not require identical output unless the contract specifically requires it. Use Evaluate Skill when its execution prerequisites are met, or an appropriately controlled manual/integration test when needed; do not claim a test ran without evidence.
 
 Profile supplied traces separately to assess dispatch and resource efficiency. Profiling is complementary, not a required subsequent step or proof of an eval pass.

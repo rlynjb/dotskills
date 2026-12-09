@@ -34,6 +34,15 @@
       "exposed": true
     },
     {
+      "name": "resource-efficiency",
+      "category": "methodology",
+      "purpose": "Read-only resource budget planning, evidence-based token/cost and quality comparison, and bounded optimization recommendations for agent skills and workflows.",
+      "source": "dotskills",
+      "path": "skills/resource-efficiency",
+      "reference_count": 0,
+      "exposed": true
+    },
+    {
       "name": "skill-responsibility-overlap-audit",
       "category": "methodology",
       "purpose": "Read-only, evidence-based investigation of responsibilities and overlaps across one or more agent skills. Six considerations per skill, mandatory side-by-side comparisons for two or more, explicit gaps and human-reviewed recommendations, stopping before integration contracts or implementation.",
