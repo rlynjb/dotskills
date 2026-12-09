@@ -3,10 +3,13 @@
 **Table of contents**
 
 - [1. Progress overview](#1-progress-overview)
-  - [Verbal explanation — meeting practice](#verbal-explanation--meeting-practice)
 - [2. Discussion questions](#2-discussion-questions)
   - [A. Intended usage](#a-intended-usage)
   - [B. Execution patterns and routing](#b-execution-patterns-and-routing)
+    - [Architecture at different levels](#architecture-at-different-levels)
+    - [Architectural consideration — Pattern 3 vs. Pattern 4](#architectural-consideration--pattern-3-vs-pattern-4)
+    - [Proposed architectural direction](#proposed-architectural-direction)
+    - [Questions](#questions)
   - [C. Routing and feedback](#c-routing-and-feedback)
   - [D. Batch processing and dispatch](#d-batch-processing-and-dispatch)
   - [E. Department standards and plugin deployment](#e-department-standards-and-plugin-deployment)
@@ -26,37 +29,29 @@ The PRD-to-Sprint workflow follows a five-stage engineering process. Stages 1 an
 
 **Stage 1 — Architecture:** A top-down approach was taken, starting with the overall workflow architecture, skill interactions, human approval checkpoints, and feedback paths. The architecture separates specialized skill responsibilities from human decisions and technical activities, preserving independent entry points and composability.
 
-**Engineering concepts and design rationale**
-
-| Engineering concept | Application to the PRD-to-Sprint workflow |
-| --- | --- |
-| Modularity | Preserve four independently usable skills within the six-phase architecture. |
-| Loose coupling | Avoid unnecessary cross-skill invocation dependencies; support optional handoffs. |
-| Separation of concerns | Distinguish product framing, requirements refinement, ticket construction, readiness assessment, and human decisions. |
-| Composability | Allow standalone skills to participate in a larger workflow through agreed interfaces. |
-| System-wide complexity | Avoid unnecessary architectural components and evaluate whether combining or separating functionality simplifies the overall workflow. |
+| FODE / APOSD | AAIA | Workflow application | Audit methodology | Actual source instructions (`SKILL.md`) | Engineering finding / coverage |
+| --- | --- | --- | --- | --- | --- |
+| Modularity | Control; decision-making | Preserve four independently usable skills within the six-phase architecture. Keep each skill independently invocable; assign reasoning authority within its own scope. | • C1 — Inputs<br />• C2 — Responsibilities<br />• C3 — Outputs<br />• C4 — Handoffs | [Step 1, lines 164–167](https://github.com/rlynjb/dotskills/blob/main/skills/skill-responsibility-overlap-audit/SKILL.md#L164-L167) — Check standalone inputs, complete workflow and meaningful outputs; another skill's output must not silently become required. | DIRECT — Independent-use assessment is built into the audit. Workplace evidence: standalone entry/exit instructions and any mandatory dependencies; actual independent execution is not verified. |
+| Loose coupling | Control; communication | Avoid unnecessary cross-skill invocation dependencies; support optional handoffs. Separate authorization and invocation from domain logic; transfer only required context through optional handoffs. | • C1 — Inputs<br />• C4 — Handoffs<br />• C5 — Boundaries | [Step 1, lines 164–174](https://github.com/rlynjb/dotskills/blob/main/skills/skill-responsibility-overlap-audit/SKILL.md#L164-L174) — Consider optional connections, retain independent decisions and avoid converting genuine prerequisites into optional inputs. | DIRECT — Coupling and optional-handoff checks are documented. Workplace evidence: producer/consumer instructions, required versus optional dependencies, and any proposed clarification. |
+| Separation of concerns | Decision-making; control | Distinguish product framing, requirements refinement, ticket construction, readiness assessment, and human decisions. Define who identifies findings, chooses next phases, routes issues, and approves material decisions; distinguish human approval from agent execution. | • C2 — Responsibilities<br />• C5 — Boundaries<br />• C6 — Feedback<br />• Step 2 — Cross-skill responsibility and overlap analysis | [Step 1, lines 153–170](https://github.com/rlynjb/dotskills/blob/main/skills/skill-responsibility-overlap-audit/SKILL.md#L153-L170) — Check owned decisions, competing authority, responsibility leakage and owner-reviewed feedback. [Step 2, lines 178–188](https://github.com/rlynjb/dotskills/blob/main/skills/skill-responsibility-overlap-audit/SKILL.md#L178-L188) — Classify shared or conflicting responsibilities. | DIRECT — Responsibility and authority separation is audited. Workplace evidence: ownership comparison, overlapping duties and affected decision owners. |
+| Composability | Communication; control | Allow standalone skills to participate in a larger workflow through agreed interfaces. Map artifact flow, phase outputs, handoffs, macro feedback and context boundaries so skills can participate without relying on one another's internals. | • C1 — Inputs<br />• C3 — Outputs<br />• C4 — Handoffs<br />• C6 — Feedback | [Step 1, lines 152–170](https://github.com/rlynjb/dotskills/blob/main/skills/skill-responsibility-overlap-audit/SKILL.md#L152-L170) — Identify producer-consumer relationships, optional context, complete outputs and feedback ownership. | DIRECT — Composability is assessed through documented interfaces and handoffs. Workplace evidence: actual outputs, consumers and useful optional connections; formal contracts are deferred. |
+| System-wide complexity | Decision-making; control; communication | Avoid unnecessary architectural components and evaluate whether combining or separating functionality simplifies the overall workflow. Compare manual routing, direct delegation and optional coordination; add mechanisms only when they reduce total complexity. | • C4 — Handoffs<br />• C5 — Boundaries<br />• C6 — Feedback<br />• Step 4 — Recommended changes for human review | [Optional coordinator assessment, lines 216–234](https://github.com/rlynjb/dotskills/blob/main/skills/skill-responsibility-overlap-audit/SKILL.md#L216-L234) — Compare simpler manual handoffs with additional coordination; justify an optional coordinator only for a material combined-workflow problem. | DIRECT — Simplicity/trade-off review is documented for coordination. Workplace evidence: specific routing burden, alternative and recommendation; total complexity reduction is not measured. |
 
 **Stage 2 — Investigation:** The focus shifted to component-level investigation. Each skill was examined through six considerations: inputs, responsibilities, outputs, handoffs, boundaries, and feedback. Overlapping responsibilities were identified and addressed during the initial cleanup, with remaining gaps to be resolved during contract design.
 
-**Engineering concepts and design rationale**
-
-| Engineering concept | Application to the PRD-to-Sprint workflow |
-| --- | --- |
-| Cohesion | Keep related responsibilities together within a skill, rather than fragmenting functionality unnecessarily. |
-| Responsibility ownership | Identify who owns a responsibility, who reports findings, and who approves changes. |
-| Information hiding | Examine where internal design knowledge belongs and identify duplicated ownership across skills. |
-| Interface vs. implementation | Examine each skill's inputs, outputs, responsibilities, handoffs, boundaries, and feedback to distinguish external expectations from internal execution. |
-| Elimination of unnecessary duplication | Identify and address redundant responsibilities or implementation where justified. |
-| Intentional overlap and independent verification | Distinguish conflicting ownership from useful checks performed for different purposes; preserve independent verification where warranted. |
-| General-purpose vs. special-purpose functionality | Examine which capabilities are reusable and which responsibilities belong to a specialized skill; avoid premature extraction. |
-
-**Illustrative boundary:** Refine Requirements can clarify ambiguous requirements, while Sprint Assessment can independently detect and report remaining ambiguities. Both may analyze the same information, but they need not own the same resolution responsibility. This is an example of the intended distinction, not a verified source-code finding.
-
-**Note:** These principles are grouped by their primary application, not exclusive to a single stage. The Stage 1 and Stage 2 entries explain the rationale and review lens for completed work; they do not establish that every principle has been verified in the implementation.
+| APOSD | AAIA | Workflow application | Audit methodology | Actual source instructions (`SKILL.md`) | Engineering finding / coverage |
+| --- | --- | --- | --- | --- | --- |
+| Cohesion | Decision-making; control | Keep related responsibilities together within a skill, rather than fragmenting functionality unnecessarily. Check whether related reasoning and execution responsibilities are grouped coherently within a skill's scope. | • C2 — Responsibilities<br />• C5 — Boundaries<br />• Step 2 — Cross-skill responsibility and overlap analysis | [Step 1, lines 152–159](https://github.com/rlynjb/dotskills/blob/main/skills/skill-responsibility-overlap-audit/SKILL.md#L152-L159) — Check purpose, owned activities, exclusions, competing authority and responsibility leakage. [Skill cleanup, lines 210–214](https://github.com/rlynjb/dotskills/blob/main/skills/skill-responsibility-overlap-audit/SKILL.md#L210-L214) — Recommend the smallest responsibility clarification. | DIRECT — Related responsibility and scope checks are documented. Workplace evidence: source-backed ownership/scope finding and proposed cleanup. |
+| Responsibility ownership | Decision-making; control | Identify who owns a responsibility, who reports findings, and who approves changes. Identify who detects issues, recommends action, decides, invokes skills, dispatches workers, modifies artifacts and authorizes changes. Flag unclear or duplicate authority. | • C2 — Responsibilities<br />• C5 — Boundaries<br />• C6 — Feedback<br />• Step 3 — Missing responsibilities and gaps | [Step 1, lines 153–170](https://github.com/rlynjb/dotskills/blob/main/skills/skill-responsibility-overlap-audit/SKILL.md#L153-L170) — Identify decision owners, edit/publish/invocation authority and owner-reviewed feedback. [Step 3, lines 190–192](https://github.com/rlynjb/dotskills/blob/main/skills/skill-responsibility-overlap-audit/SKILL.md#L190-L192) — Investigate orphaned activities and ambiguous authority. | DIRECT — Ownership and decision-boundary review is explicit. Workplace evidence: named responsibilities, conflicting or missing owners, and human decision requirements. |
+| Information hiding | Communication | Examine where internal design knowledge belongs and identify duplicated ownership across skills. Check whether internal knowledge is exposed unnecessarily or whether receiving skills depend on another skill's implementation. | • C1 — Inputs<br />• C4 — Handoffs<br />• C5 — Boundaries | [Step 1, lines 152–170](https://github.com/rlynjb/dotskills/blob/main/skills/skill-responsibility-overlap-audit/SKILL.md#L152-L170) — Inspect dependencies, context crossing boundaries, producer-consumer exchanges and retained authority. | PARTIAL — Information exchange and boundaries are reviewed; comprehensive hiding of internal design complexity is not an explicit audit requirement. Workplace evidence: unnecessary exposure or dependencies, if identified. |
+| Interface vs. implementation | Communication; control | Examine each skill's inputs, outputs, responsibilities, handoffs, boundaries, and feedback to distinguish external expectations from internal execution. Audit required and produced context, handoff triggers, and authorized execution; distinguish observable behavior from internal reasoning. | • C1 — Inputs<br />• C3 — Outputs<br />• C4 — Handoffs<br />• C5 — Boundaries | [Step 1, lines 148–176](https://github.com/rlynjb/dotskills/blob/main/skills/skill-responsibility-overlap-audit/SKILL.md#L148-L176) — Separate input/output and interaction assessment from design of schemas and runtime controls. [Behavioral Expectations & Variability, lines 57–64](https://github.com/rlynjb/dotskills/blob/main/skills/skill-responsibility-overlap-audit/SKILL.md#L57-L64) — Distinguish documented expectations, programmatic controls and observed evidence. | DIRECT — External expectations and enforcement limits are explicitly assessed; internal implementation and formal contracts are not fully designed here. Workplace evidence: documented input/output expectations and evidence of actual implementation when available. |
+| Elimination of unnecessary duplication | Decision-making; communication | Identify and address redundant responsibilities or implementation where justified. Identify duplicate decision rights, redundant reasoning, repeated context transfer and unnecessary shared information. | • C2 — Responsibilities<br />• C3 — Outputs<br />• C4 — Handoffs<br />• Step 2 — Cross-skill responsibility and overlap analysis | [Step 2, lines 178–188](https://github.com/rlynjb/dotskills/blob/main/skills/skill-responsibility-overlap-audit/SKILL.md#L178-L188) — Classify unnecessary duplication, conflicting instructions, complementary work and shared checks; require evidence of cost or conflict risk. | DIRECT — Redundant responsibilities and decision authority are explicitly investigated. Workplace evidence: duplicated passages, workflow effect and proposed owner clarification. |
+| Intentional overlap and independent verification | Decision-making; communication | Distinguish conflicting ownership from useful checks performed for different purposes; preserve independent verification where warranted. Preserve independent checks with distinct resolution ownership and evidence-based feedback; avoid conflicting decisions. | • C2 — Responsibilities<br />• C3 — Outputs<br />• C5 — Boundaries<br />• C6 — Feedback<br />• Step 2 — Cross-skill responsibility and overlap analysis | [Step 2, lines 180–188](https://github.com/rlynjb/dotskills/blob/main/skills/skill-responsibility-overlap-audit/SKILL.md#L180-L188) — Preserve intentional/shared checks and complementary roles; do not treat downstream use of an upstream output as duplication. [Step 4, lines 200–203](https://github.com/rlynjb/dotskills/blob/main/skills/skill-responsibility-overlap-audit/SKILL.md#L200-L203) — Consider no change when overlap is reasonable. | DIRECT for intentional overlap; independent verification is a design intention, not a proven runtime result. Workplace evidence: distinct check purposes, resolution owner and justification to retain the overlap. |
+| General-purpose vs. special-purpose functionality | Control; communication | Examine which capabilities are reusable and which responsibilities belong to a specialized skill; avoid premature extraction. Distinguish reusable dispatch or context mechanisms from specialized skill logic; avoid premature extraction and excess execution scope. | • C2 — Responsibilities<br />• C5 — Boundaries<br />• Step 4 — Recommended changes for human review | [Purpose, lines 10–16](https://github.com/rlynjb/dotskills/blob/main/skills/skill-responsibility-overlap-audit/SKILL.md#L10-L16) — The audit itself accepts skills from any domain and separates audit ownership from contract design. [Skill cleanup, lines 210–214](https://github.com/rlynjb/dotskills/blob/main/skills/skill-responsibility-overlap-audit/SKILL.md#L210-L214) — Prefer the smallest evidence-backed change; defer integration structure. | PARTIAL — Domain-agnostic design is documented for the audit itself; no comprehensive reusable-versus-specialized functionality assessment is mandated for every target. Workplace evidence: concrete reusable capability or specialization trade-off, if identified. |
 
 **Architectural objective:** Preserve loose coupling and independent execution while promoting cohesion within skills, clear responsibility ownership, and simple interfaces. Evaluate separation and consolidation based on total system complexity, not merely the number of components.
 
-```text
+```txt
 Stage 1 — Architecture
   | Define workflow and feedback paths
   v
@@ -86,22 +81,6 @@ Stage 5 — Behavioral Validation
 
 **Current discussion:** Determine whether standalone execution and optional handoffs are sufficient, or whether automated routing through a separate coordinator is needed.
 
-### Verbal explanation — meeting practice
-
-> So far, I've completed the first two stages of the PRD-to-Sprint engineering workflow.
->
-> For Stage 1, I took a top-down approach, starting with the overall architecture before getting into the individual skills. My primary design considerations were modularity, loose coupling, separation of concerns, and composability.
->
-> I wanted each skill to remain independently usable while still being able to participate in a larger workflow, with clear responsibilities, human approval checkpoints, and feedback paths.
->
-> For Stage 2, I shifted to a component-level approach. I examined the individual skills based on six considerations: inputs, responsibilities, outputs, handoffs, boundaries, and feedback. I identified unnecessary overlapping responsibilities and performed some initial cleanup.
->
-> The objective wasn't to eliminate all overlap. It was to establish clear responsibility ownership and improve cohesion while preserving useful independent verification. Just because two skills analyze the same information doesn't necessarily mean they should own the same responsibility.
->
-> Ideally, each skill should encapsulate its internal complexity behind a relatively simple interface. At the same time, I want to make sure we aren't introducing unnecessary complexity by separating responsibilities too much. Ultimately, the goal is to minimize the complexity of the overall system, not just the complexity of each skill.
->
-> Moving into Stage 3, I'd like to understand how the team intends to use these skills before formalizing their interfaces and contracts, and determining whether additional coordination would actually simplify the workflow.
-
 **Quick mental anchor:** High cohesion within skills. Loose coupling between skills. Simple interfaces. Minimal system-wide complexity.
 
 ---
@@ -117,7 +96,7 @@ The findings will inform Stage 3 contract design while preserving loose coupling
 | Topic | Focus |
 | --- | --- |
 | A. Intended usage | How the skills will be used independently and together. |
-| B. Execution patterns and routing | Standalone execution, optional handoffs, direct automatic routing and coordinator-based execution. |
+| B. Execution patterns and routing | • Pattern 1 — Standalone execution<br />• Pattern 2 — Optional handoff<br />• Pattern 3 — Automatic routing<br />• Pattern 4 — Coordinator-based execution<br />• Pattern 5 — Collaboration (optional) |
 | C. Routing and feedback | How findings, issues and follow-up work should be routed. |
 | D. Batch processing and dispatch | How work is distributed and managed where batch execution applies. |
 | E. Department standards and plugin deployment | Departmental conventions for Codex plugin development, distribution and maintenance. |
@@ -134,7 +113,7 @@ The findings will inform Stage 3 contract design while preserving loose coupling
 
 **Pattern 1 — Standalone execution**
 
-```text
+```txt
 User          User          User
   |             |             |
   v             v             v
@@ -143,9 +122,16 @@ Skill A       Skill B       Skill C ...
 
 Users invoke the skill they need independently.
 
+**Agentic AI architecture lens**
+
+- **AAIA pattern:** Not applicable (single-agent execution).
+- **Pattern interpretation:** Single-agent baseline; outside the three multi-agent patterns if only one agent runs.
+- **Decision-making and control:** User invokes; skill-running agent reasons and acts within its scope.
+- **Communication:** User input, tools and local artifacts.
+
 **Pattern 2 — Optional handoff**
 
-```text
+```txt
 Skill A
    |
    v
@@ -160,9 +146,16 @@ Skill B
 
 The skill recommends a next action; the user controls execution.
 
+**Agentic AI architecture lens**
+
+- **AAIA pattern:** Agent flow (assembly line) — human-coordinated variant.
+- **Pattern interpretation:** Human-coordinated flow.
+- **Decision-making and control:** Skill recommends; user decides and initiates next execution.
+- **Communication:** Relevant handoff artifacts or findings passed downstream.
+
 **Pattern 3 — Automatic routing**
 
-```text
+```txt
 Skill A
    |
    | Condition satisfied
@@ -175,9 +168,16 @@ Return findings
 
 A participating skill owns the routing instructions and delegates work to another skill under defined conditions, where supported by the runtime.
 
+**Agentic AI architecture lens**
+
+- **AAIA pattern:** Agent flow (assembly line) — conditional variant, if distinct agents execute the steps.
+- **Pattern interpretation:** Conditional agent flow if independent agents are invoked; may be a delegated call depending on runtime.
+- **Decision-making and control:** Participating skill or explicit rule selects the route and initiates authorized work.
+- **Communication:** Scoped handoff; findings returned as applicable.
+
 **Pattern 4 — Coordinator-based execution**
 
-```text
+```txt
            User
              |
              v
@@ -191,7 +191,162 @@ A participating skill owns the routing instructions and delegates work to anothe
 
 A separate component selects skills and manages interactions.
 
-**Architectural consideration — Pattern 3 vs. Pattern 4**
+**Agentic AI architecture lens**
+
+- **AAIA pattern:** Orchestrator (hub-and-spoke).
+- **Pattern interpretation:** Orchestrator if a central component manages agent delegation.
+- **Decision-making and control:** Optional coordinator selects and delegates work within authorized limits; humans retain approval rights.
+- **Communication:** Coordinator supplies relevant context and collects results.
+
+**Pattern 5 — Collaboration (optional)**
+
+```txt
+              Agent A
+              /     \
+             /       \
+            v         v
+        Agent B <---> Agent C
+             ^         ^
+             |_________|
+
+       Peer-to-peer exchanges
+       Shared goal and scoped context
+```
+
+Specialized agents work toward a shared goal, exchange findings, and coordinate their next actions as peers rather than relying on a central coordinator to route every interaction. Each agent retains its own responsibility and acts within defined permissions. Human approval remains required for material decisions.
+
+**Agentic AI architecture lens**
+
+- **AAIA pattern:** Collaboration (peer-to-peer).
+- **Pattern interpretation:** Distributed coordination among independently executing agents. Unlike automatic routing, collaboration allows peers to exchange findings and revise their work iteratively rather than simply following a defined downstream transition.
+- **Decision-making and control:** Agents make local decisions within their assigned responsibilities and coordinate through agreed rules. Contracts must define ownership, conflict resolution, escalation, termination conditions and human approval boundaries.
+- **Communication:** Bidirectional exchanges of scoped context, findings, questions and revisions through supported messaging or shared artifacts. Avoid unrestricted access or unnecessary context sharing.
+
+**PRD-to-Sprint example:** An agent using Sprint Assessment identifies an ambiguous requirement and exchanges evidence with an agent using Refine Requirements. The latter investigates and returns clarifications or open decisions; the assessment agent reassesses the affected ticket. Both remain within their respective responsibilities, and any material scope change requires human approval.
+
+**Trade-off:** Peer collaboration may help when a problem genuinely requires iterative reasoning across specialties. It also increases coordination complexity, potential conflicting decisions, repeated execution and context costs. Establish clear communication contracts, bounded iterations and escalation rules before adoption.
+
+**Status:** Optional architectural alternative for team discussion, not an approved or implemented execution pattern. Existing macro and micro feedback loops support iterative collaboration between roles, but are not evidence of actual peer-to-peer agent execution. Runtime support and behavioral validation are required.
+
+#### Architecture at different levels
+
+A single system can combine architectural patterns at different scopes. Distinguish the overall workflow structure, cross-skill integration, and the internal execution of each skill. These are architectural scopes, not additional engineering stages or workflow phases.
+
+**Level 1 — Workflow-level architecture**
+
+**Question:** How is work organized across the entire PRD-to-Sprint workflow?
+
+**AAIA pattern:** Agent flow (assembly line), with conditional paths and feedback, if the participating skills run as distinct agents. Otherwise, this is a skill-based workflow flow.
+
+```txt
+        Product Framing
+        PRD Development
+               |
+               v
+      Requirements Refinement
+        Refine Requirements
+               |
+        Technical design?
+           /        \
+         Yes         No
+          |           |
+          v           |
+   Technical Readiness|
+   (Design + review)  |
+          |           |
+          +-----+-----+
+                |
+                v
+        Delivery Planning
+    Jira Ticket Decomposition
+                |
+                v
+       Governance & Review
+          (Human approval)
+                |
+                v
+          Sprint Planning
+         Sprint Assessment
+                |
+                v
+       Human sprint selection
+
+   Feedback may return affected
+   work to an earlier phase.
+```
+
+The workflow defines the phase sequence, requirements-only shortcut, expected artifacts, human decisions and macro feedback routes. It does not by itself specify who invokes the next skill.
+
+**Level 2 — Skill-level architecture**
+
+**Question:** How does an individual skill execute its responsibilities internally?
+
+**AAIA pattern:** Orchestrator (hub-and-spoke), where a parent agent delegates ticket assessment to independently executing workers.
+
+```txt
+          Sprint Assessment
+             Parent agent
+                  |
+         Batch of Jira tickets
+                  |
+       +----------+----------+
+       |          |          |
+       v          v          v
+    Agent 1    Agent 2    Agent N
+    Ticket 1   Ticket 2   Ticket N
+       |          |          |
+       +----------+----------+
+                  |
+                  v
+      Aggregate findings and
+      per-ticket execution status
+```
+
+Sprint Assessment's documented one-subagent-per-ticket strategy is a manager-worker example. Actual dispatch, parallelism, result aggregation and failure isolation must be verified in the runtime. Other skills may execute with a single agent and do not necessarily need internal orchestration.
+
+**Level 3 — Integration-level architecture**
+
+**Question:** How do independently usable skills exchange information, hand off work and handle feedback?
+
+**AAIA pattern:** Depends on the selected execution option: agent flow, orchestrator or collaboration, where genuine multi-agent execution is supported.
+
+```txt
+   Sprint Assessment
+           |
+           | Ambiguous requirement
+           | Finding + ticket + evidence
+           v
+    Handoff / routing decision
+    (User or authorized mechanism)
+           |
+           v
+    Refine Requirements
+           |
+           | Clarification or open decision
+           v
+    Review affected ticket
+           |
+           v
+   Sprint Assessment (if needed)
+```
+
+This illustrates a conditional micro feedback loop. A user may initiate the handoff manually, an approved coordinator may route it, or collaborating agents may exchange findings if peer-to-peer execution is justified. Material product-scope changes still require human approval. The trigger, payload, authority and rerun rules belong in Stage 3 Skill Contract Design.
+
+**How the levels coexist**
+
+| Architecture level | Scope | Example in this project |
+| --- | --- | --- |
+| Workflow | Entire product-to-sprint process | Sequential/conditional flow with human checkpoints and macro feedback |
+| Skill | Internal execution of one skill | Sprint Assessment parent-agent delegation and aggregation |
+| Integration | Interactions between independently usable skills | Optional handoffs, automatic routing, optional coordinator or peer collaboration |
+
+For example, the overall workflow may remain sequential while Sprint Assessment uses internal orchestration, and cross-skill handoffs remain human-controlled. Selecting an internal orchestrator does not require adding a workflow-level orchestrator.
+
+Patterns can coexist. A skill is reusable instructions/capability, not automatically a separately executing agent. A coordinator may also be deterministic rather than agentic. Classify the actual architecture by runtime behavior, not names.
+
+**Selection principle:** Start with standalone use and simple handoffs. Add automation, centralized coordination or peer collaboration only when usage and evidence justify the additional complexity. Preserve independent skill use and human approval boundaries. The proposed coordinator and collaboration pattern are not approved decisions.
+
+#### Architectural consideration — Pattern 3 vs. Pattern 4
 
 Skill responsibilities were intentionally separated to preserve loose coupling and standalone usability. Embedding automatic cross-skill routing inside individual skills (Pattern 3) risks reintroducing coupling at the execution level and undermining that original design objective.
 
@@ -207,7 +362,7 @@ With Pattern 4, a separate, optional coordinator owns routing, sequencing, hando
 | Maintenance | Routing rules may be spread across skills | Routing rules can be managed centrally |
 | Trade-off | Simpler for a small, bounded transition | Additional component to maintain and evaluate |
 
-```text
+```txt
 Pattern 3: routing inside the skill
 
 User
@@ -230,22 +385,24 @@ User -- standalone --> Individual skill
                          +--> Skill C ...
 ```
 
-**Proposed architectural direction:** Keep standalone execution and optional human-controlled handoffs available. If the team needs automated cross-skill execution, consider an optional coordinator rather than embedding workflow routing in every individual skill. Direct routing is not inherently incompatible with loose coupling, but it needs explicit boundaries to preserve independent use. A coordinator also needs well-defined contracts and actual harness/runtime support; a `SKILL.md` alone does not guarantee orchestration.
+#### Proposed architectural direction
+
+Keep standalone execution and optional human-controlled handoffs available. If the team needs automated cross-skill execution, consider an optional coordinator rather than embedding workflow routing in every individual skill. Direct routing is not inherently incompatible with loose coupling, but it needs explicit boundaries to preserve independent use. A coordinator also needs well-defined contracts and actual harness/runtime support; a `SKILL.md` alone does not guarantee orchestration.
 
 This is a proposed architectural preference for discussion, not an approved team decision. The main question is whether the team's actual usage justifies the extra coordination component.
 
-**Questions**
+#### Questions
 
 - Which execution patterns are preferred?
 - Should multiple execution patterns be supported?
-- Who should determine the next action: the user, the skill or a coordinator?
-- Is there a real need for automatic orchestration, or are manual handoffs sufficient?
+- Who should determine the next action: the user, the skill, a coordinator or collaborating agents within agreed boundaries?
+- Is there a real need for automatic orchestration or peer collaboration, or are manual handoffs sufficient?
 
 These patterns are discussion alternatives, not approved design decisions.
 
 ### C. Routing and feedback
 
-```text
+```txt
 Participating skill
         |
         v
@@ -268,7 +425,7 @@ What should happen next?
 
 ### D. Batch processing and dispatch
 
-```text
+```txt
       Batch-capable skill
               |
        Batch of work items
@@ -301,7 +458,7 @@ Applies to skills that process batches of work, such as Jira ticket assessment. 
 - How will plugin updates, versioning and maintenance be managed?
 - Is there an existing review or approval process before making the plugin available to the department?
 
-```text
+```txt
 Skill Development
        |
        v
@@ -335,18 +492,22 @@ Existing departmental requirements, if any, should inform the contract design an
 - [ ] **Consider applicable industry standards and practices:** Design by Contract, Agent Skills specifications, structured interfaces, guardrails and evaluation-driven development. Adopt selectively.
 - [ ] **Contract approval checkpoint:** Review and approve material design decisions before implementation.
 
-**Engineering concepts and design rationale**
-
 Focus: Interface and integration design — formalize boundaries, simplify interactions, and establish behavioral expectations. These are design objectives, not completed or approved implementation changes.
 
-| Engineering concept | Application to the PRD-to-Sprint workflow |
-| --- | --- |
-| Abstraction and encapsulation | Expose the information users and other skills need without requiring them to manage internal execution details. |
-| Deep modules | Aim for simple external interfaces that encapsulate meaningful internal functionality; verify this through later behavioral validation. |
-| Information ownership | Formalize authoritative sources of shared information and define ownership in the contracts. |
-| Interface simplification | Define clear inputs, outputs, handoffs, and necessary guarantees without exposing unnecessary implementation details. |
-| Separation of concerns | Keep reusable mechanisms, domain-specific reasoning, and workflow-specific coordination policies distinct where justified. |
-| System-wide complexity and trade-offs | Compare manual handoffs, direct routing, and an optional coordinator based on total usage and maintenance complexity. |
+| APOSD | Application to the PRD-to-Sprint workflow | AAIA | Agentic AI application |
+| --- | --- | --- | --- |
+| Abstraction and encapsulation | Expose the information users and other skills need without requiring them to manage internal execution details. | Communication; control | Specify the information and authorized actions exposed to callers without revealing unnecessary execution details. |
+| Deep modules | Aim for simple external interfaces that encapsulate meaningful internal functionality; verify this through later behavioral validation. | Communication; control | Define simple invocation and handoff interfaces that encapsulate internal reasoning; validate behavior later. |
+| Information ownership | Formalize authoritative sources of shared information and define ownership in the contracts. | Decision-making; communication | Define decision owners, authoritative information, allowed recommendations, escalation conditions and source/version references. |
+| Interface simplification | Define clear inputs, outputs, handoffs, and necessary guarantees without exposing unnecessary implementation details. | Communication; control | Specify required inputs and outputs, structured findings, handoff schemas, minimum sufficient context and preconditions for invocation. |
+| Separation of concerns | Keep reusable mechanisms, domain-specific reasoning, and workflow-specific coordination policies distinct where justified. | Decision-making; control | Separate fixed routing policy from flexible agent reasoning; define delegation limits, permissions, approval gates, stopping conditions, fault isolation and authorized re-execution. |
+| System-wide complexity and trade-offs | Compare manual handoffs, direct routing, and an optional coordinator based on total usage and maintenance complexity. | Decision-making; control; communication | Compare coordination patterns, routing triggers, authority boundaries and context-transfer costs; adopt only justified contracts. |
+
+**DCC contract coverage:** Specify decision authority and acceptable reasoning variability, execution authorization and failure behavior, and required context and evidence. The axes complement rather than replace contractual guarantees.
+
+Example: Sprint Assessment can identify an unclear requirement and return evidence; a user or approved coordinator may initiate Refine Requirements; Refine Requirements owns clarification within scope. A material product-scope change requires the appropriate human decision. Contract design must specify the actual trigger, payload, owner, and approval boundary. This is illustrative, not a verified integration.
+
+**Stage 3 decision lens:** Who decides? Who executes? What information is exchanged? Compare direct routing and optional orchestration using all three axes alongside the traditional software engineering trade-offs. Formalize only justified and approved contracts.
 
 **Design considerations for Stage 3:** Establish authoritative information ownership; simplify skill interfaces; separate reusable capabilities from specialized skill reasoning and workflow-specific routing; and consider a coordinator only if it removes more complexity than it introduces. Preserve necessary human approval and trust boundaries. These are design objectives, not approved implementation decisions.
 
@@ -355,10 +516,24 @@ Focus: Interface and integration design — formalize boundaries, simplify inter
 - [ ] Apply authorized contract changes.
 - [ ] Conduct Implementation Alignment Review against the approved contracts.
 
+**Agentic AI engineering lens — implementation**
+
+Apply approved decision rules and authorization gates, supported runtime dispatch, and scoped communication interfaces. Alignment review checks whether implementation matches the agreed DCC responsibilities; instructions alone do not establish permission enforcement or runtime orchestration.
+
 **Stage 5 — Behavioral Validation**
 
 - [ ] Evaluate standalone and integrated behavior, fixed guarantees and acceptable variability. Verify more than output structure alone.
 - [ ] Profile dispatch and resource efficiency separately.
+
+**Agentic AI engineering lens — behavioral validation**
+
+| Architectural axis | Stage 5 validation focus |
+| --- | --- |
+| Decision-making | Correct routing and escalation under representative and ambiguous scenarios; human decisions are not silently overridden. |
+| Control | Correct invocation and dispatch, approval enforcement, no unauthorized execution, safe termination and isolated work-item failures. |
+| Communication | Required context arrives accurately; handoffs handle missing/invalid data; context sharing is appropriately scoped; profile token and latency costs. |
+
+Evaluate both standalone and integrated execution. Distinguish contract compliance from permissible variability and support conclusions with actual test results or traces.
 
 **Status:** The reusable methodology has been expanded in DotSkills; workplace integration and behavioral validation remain pending.
 
