@@ -3,6 +3,7 @@
 **Table of contents**
 
 - [1. Progress overview](#1-progress-overview)
+  - [Verbal explanation — meeting practice](#verbal-explanation--meeting-practice)
 - [2. Discussion questions](#2-discussion-questions)
   - [A. Intended usage](#a-intended-usage)
   - [B. Execution patterns and routing](#b-execution-patterns-and-routing)
@@ -23,11 +24,37 @@
 
 The PRD-to-Sprint workflow follows a five-stage engineering process. Stages 1 and 2 have been completed; Stage 3 is the next task.
 
-**Stage 1 — Architecture:** A top-down approach was taken, starting with the overall workflow architecture, skill interactions, human approval checkpoints, and feedback paths.
+**Stage 1 — Architecture:** A top-down approach was taken, starting with the overall workflow architecture, skill interactions, human approval checkpoints, and feedback paths. The architecture separates specialized skill responsibilities from human decisions and technical activities, preserving independent entry points and composability.
 
-**Stage 2 — Investigation:** Each skill was investigated individually to understand its responsibilities, inputs, outputs, and boundaries. Overlapping responsibilities were identified and addressed during the initial cleanup, with remaining gaps to be resolved during contract design.
+**Engineering concepts and design rationale**
 
-**Architectural objective:** Preserve loose coupling so that each skill remains independently usable and composable, without introducing unnecessary integration complexity.
+| Engineering concept | Application to the PRD-to-Sprint workflow |
+| --- | --- |
+| Modularity | Preserve four independently usable skills within the six-phase architecture. |
+| Loose coupling | Avoid unnecessary cross-skill invocation dependencies; support optional handoffs. |
+| Separation of concerns | Distinguish product framing, requirements refinement, ticket construction, readiness assessment, and human decisions. |
+| Composability | Allow standalone skills to participate in a larger workflow through agreed interfaces. |
+| System-wide complexity | Avoid unnecessary architectural components and evaluate whether combining or separating functionality simplifies the overall workflow. |
+
+**Stage 2 — Investigation:** The focus shifted to component-level investigation. Each skill was examined through six considerations: inputs, responsibilities, outputs, handoffs, boundaries, and feedback. Overlapping responsibilities were identified and addressed during the initial cleanup, with remaining gaps to be resolved during contract design.
+
+**Engineering concepts and design rationale**
+
+| Engineering concept | Application to the PRD-to-Sprint workflow |
+| --- | --- |
+| Cohesion | Keep related responsibilities together within a skill, rather than fragmenting functionality unnecessarily. |
+| Responsibility ownership | Identify who owns a responsibility, who reports findings, and who approves changes. |
+| Information hiding | Examine where internal design knowledge belongs and identify duplicated ownership across skills. |
+| Interface vs. implementation | Examine each skill's inputs, outputs, responsibilities, handoffs, boundaries, and feedback to distinguish external expectations from internal execution. |
+| Elimination of unnecessary duplication | Identify and address redundant responsibilities or implementation where justified. |
+| Intentional overlap and independent verification | Distinguish conflicting ownership from useful checks performed for different purposes; preserve independent verification where warranted. |
+| General-purpose vs. special-purpose functionality | Examine which capabilities are reusable and which responsibilities belong to a specialized skill; avoid premature extraction. |
+
+**Illustrative boundary:** Refine Requirements can clarify ambiguous requirements, while Sprint Assessment can independently detect and report remaining ambiguities. Both may analyze the same information, but they need not own the same resolution responsibility. This is an example of the intended distinction, not a verified source-code finding.
+
+**Note:** These principles are grouped by their primary application, not exclusive to a single stage. The Stage 1 and Stage 2 entries explain the rationale and review lens for completed work; they do not establish that every principle has been verified in the implementation.
+
+**Architectural objective:** Preserve loose coupling and independent execution while promoting cohesion within skills, clear responsibility ownership, and simple interfaces. Evaluate separation and consolidation based on total system complexity, not merely the number of components.
 
 ```text
 Stage 1 — Architecture
@@ -58,6 +85,24 @@ Stage 5 — Behavioral Validation
 ```
 
 **Current discussion:** Determine whether standalone execution and optional handoffs are sufficient, or whether automated routing through a separate coordinator is needed.
+
+### Verbal explanation — meeting practice
+
+> So far, I've completed the first two stages of the PRD-to-Sprint engineering workflow.
+>
+> For Stage 1, I took a top-down approach, starting with the overall architecture before getting into the individual skills. My primary design considerations were modularity, loose coupling, separation of concerns, and composability.
+>
+> I wanted each skill to remain independently usable while still being able to participate in a larger workflow, with clear responsibilities, human approval checkpoints, and feedback paths.
+>
+> For Stage 2, I shifted to a component-level approach. I examined the individual skills based on six considerations: inputs, responsibilities, outputs, handoffs, boundaries, and feedback. I identified unnecessary overlapping responsibilities and performed some initial cleanup.
+>
+> The objective wasn't to eliminate all overlap. It was to establish clear responsibility ownership and improve cohesion while preserving useful independent verification. Just because two skills analyze the same information doesn't necessarily mean they should own the same responsibility.
+>
+> Ideally, each skill should encapsulate its internal complexity behind a relatively simple interface. At the same time, I want to make sure we aren't introducing unnecessary complexity by separating responsibilities too much. Ultimately, the goal is to minimize the complexity of the overall system, not just the complexity of each skill.
+>
+> Moving into Stage 3, I'd like to understand how the team intends to use these skills before formalizing their interfaces and contracts, and determining whether additional coordination would actually simplify the workflow.
+
+**Quick mental anchor:** High cohesion within skills. Loose coupling between skills. Simple interfaces. Minimal system-wide complexity.
 
 ---
 
@@ -289,6 +334,21 @@ Existing departmental requirements, if any, should inform the contract design an
 - [ ] **Define integration contracts:** Establish handoffs, ownership, failure handling, and feedback between skills.
 - [ ] **Consider applicable industry standards and practices:** Design by Contract, Agent Skills specifications, structured interfaces, guardrails and evaluation-driven development. Adopt selectively.
 - [ ] **Contract approval checkpoint:** Review and approve material design decisions before implementation.
+
+**Engineering concepts and design rationale**
+
+Focus: Interface and integration design — formalize boundaries, simplify interactions, and establish behavioral expectations. These are design objectives, not completed or approved implementation changes.
+
+| Engineering concept | Application to the PRD-to-Sprint workflow |
+| --- | --- |
+| Abstraction and encapsulation | Expose the information users and other skills need without requiring them to manage internal execution details. |
+| Deep modules | Aim for simple external interfaces that encapsulate meaningful internal functionality; verify this through later behavioral validation. |
+| Information ownership | Formalize authoritative sources of shared information and define ownership in the contracts. |
+| Interface simplification | Define clear inputs, outputs, handoffs, and necessary guarantees without exposing unnecessary implementation details. |
+| Separation of concerns | Keep reusable mechanisms, domain-specific reasoning, and workflow-specific coordination policies distinct where justified. |
+| System-wide complexity and trade-offs | Compare manual handoffs, direct routing, and an optional coordinator based on total usage and maintenance complexity. |
+
+**Design considerations for Stage 3:** Establish authoritative information ownership; simplify skill interfaces; separate reusable capabilities from specialized skill reasoning and workflow-specific routing; and consider a coordinator only if it removes more complexity than it introduces. Preserve necessary human approval and trust boundaries. These are design objectives, not approved implementation decisions.
 
 **Stage 4 — Implementation**
 
