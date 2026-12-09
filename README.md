@@ -18,6 +18,20 @@ Skills are grouped by use.
   **Core capabilities:** Vertical outcome slicing; Story/Task/Subtask classification with slicing rationale; INVEST Story-quality checks; `ST-xx` / `AC-xx` criteria linked to `FR/NFR/D` evidence; proportionate subtasks, dependencies and provisional readiness.  
   **What you'll learn:** Defining independently verifiable delivery boundaries, applying INVEST to Story quality, translating technical assessments into actionable work, and preserving acceptance traceability.
 
+- **Skill:** [review-implementation](skills/review-implementation/SKILL.md)  
+  **Purpose:** Use **after [reazn](skills/reazn/SKILL.md) and after implementation**, before a merge request. Inspect → Understand → Challenge → Verify the actual changes against requirements, contracts, and risks. A prior REAZN report helps but is not required.  
+  **What you'll learn:** Taking ownership of AI-generated or human-written changes, checking design/contract alignment, investigating failure modes, verifying tests, and assessing readiness for human review.
+
+---
+
+### AI-assisted application QA
+
+**Value:** Verify completed frontend and backend changes using actionable test instructions, reproducible execution evidence, and human-in-the-loop validation before merge. These skills are independently callable; the workflow is guidance, not automatic orchestration.
+
+#### Frontend QA
+
+**Workflow:** Implemented change → QA instructions → manual QA and/or Playwright execution → evidence review → targeted revalidation.
+
 - **Skill:** [generate-qa-instructions](skills/generate-qa-instructions/SKILL.md)  
   **Purpose:** Produce actionable frontend QA instructions, acceptance-linked scenarios, human and agent prerequisites, and screenshot checkpoints before execution.  
   **Core capabilities:** Manual/browser ownership, stable QA IDs, expected results, and evidence handoff; no test execution.  
@@ -28,16 +42,26 @@ Skills are grouped by use.
   **Core capabilities:** Runtime readiness, browser assertions, screenshot evidence, blocked-case handling, and optional approved-baseline comparison.  
   **What you'll learn:** Browser automation, visual inspection vs visual regression, reproducible evidence, and QA feedback loops.
 
+#### Backend / API endpoint QA
+
+**Workflow:** New or changed endpoint → select test strategy → generate tests → optional authorized execution → evidence review.
+
 - **Skill:** [api-endpoint-qa](skills/api-endpoint-qa/SKILL.md)  
   **Purpose:** Generate targeted tests for new or changed microservice endpoints, with focused, smoke, and regression modes and optional authorized execution.  
   **Core capabilities:** Project-native HTTP tests, contract assertions, negative and authorization cases, integration coverage where needed, and human run instructions.  
   **What you'll learn:** API functional testing, smoke vs contract/integration coverage, test isolation, and backend evidence.
 
-See [AI-assisted application QA — Human-in-the-loop validation](docs/ai-assisted-application-qa.md) for the two frontend skills, independent backend path, handoffs, invocation examples and initial validation candidates.
+| Option | Behavior |
+| --- | --- |
+| `mode: focused` (default) | Targeted functional, API contract, negative, authorization and relevant integration checks. |
+| `mode: smoke` | Quick checks of reachability and agreed critical response; not comprehensive verification. |
+| `mode: regression` | Verify previously supported behavior or reproduce a known defect. |
+| `execution: generate` (default) | Generate test code and human run instructions without executing tests. |
+| `execution: run` | Execute explicitly authorized tests in a suitable nonproduction environment and report evidence. |
 
-- **Skill:** [review-implementation](skills/review-implementation/SKILL.md)  
-  **Purpose:** Use **after [reazn](skills/reazn/SKILL.md) and after implementation**, before a merge request. Inspect → Understand → Challenge → Verify the actual changes against requirements, contracts, and risks. A prior REAZN report helps but is not required.  
-  **What you'll learn:** Taking ownership of AI-generated or human-written changes, checking design/contract alignment, investigating failure modes, verifying tests, and assessing readiness for human review.
+**Human checkpoint:** Confirm intended behavior, environment and permissions; review actual results and screenshots. Missing evidence remains unverified. No automatic fixes, merge approvals, or baseline updates.
+
+See [AI-assisted application QA — Human-in-the-loop validation](docs/ai-assisted-application-qa.md) for the two frontend skills, independent backend path, handoffs, invocation examples and initial validation candidates.
 
 ---
 
