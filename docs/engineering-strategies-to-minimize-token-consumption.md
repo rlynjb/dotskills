@@ -1,6 +1,17 @@
 # Engineering Strategies to Minimize Token Consumption
 
-## 2.1. Token-efficient representation
+## Table of Contents
+
+1. [Token-efficient representation](#1-token-efficient-representation)
+2. [Context isolation and selective context propagation](#2-context-isolation-and-selective-context-propagation)
+3. [Progressive disclosure and lazy loading](#3-progressive-disclosure-and-lazy-loading)
+4. [Prompt caching](#4-prompt-caching)
+5. [Deterministic execution over probabilistic execution](#5-deterministic-execution-over-probabilistic-execution)
+6. [Adaptive reasoning and model routing](#6-adaptive-reasoning-and-model-routing)
+7. [Memory compression and context pruning](#7-memory-compression-and-context-pruning)
+8. [Bounded execution and stagnation detection](#8-bounded-execution-and-stagnation-detection)
+
+## 1. Token-efficient representation
 
 You actually identified this principle in your earlier study notes when comparing JSON and natural language.
 
@@ -29,7 +40,7 @@ Both convey similar instructions, but the second may require fewer tokens. Measu
 
 ---
 
-## 2.2. Context isolation and selective context propagation
+## 2. Context isolation and selective context propagation
 
 The relevant concepts include context dilution, selection accuracy and the *lost-in-the-middle* problem. Providing more information does not necessarily improve an agent's ability to identify what matters.
 
@@ -75,7 +86,7 @@ For your PRD-to-Sprint workflow, each skill should receive the information neces
 
 ---
 
-## 2.3. Progressive disclosure and lazy loading
+## 3. Progressive disclosure and lazy loading
 
 Instead of loading every skill, reference document and MCP tool definition upfront, load additional capabilities as they become necessary.
 
@@ -95,7 +106,7 @@ This also connects directly to your AgentCon/MCPCon EvalBench conference materia
 
 ---
 
-## 2.4. Prompt caching
+## 4. Prompt caching
 
 Organize stable instructions before dynamic information to increase the likelihood of eligible cache reuse.
 
@@ -120,7 +131,7 @@ However, caching primarily reduces processing overhead and potentially billed co
 
 ---
 
-## 2.5. Deterministic execution over probabilistic execution
+## 5. Deterministic execution over probabilistic execution
 
 Not every operation requires intelligence or reasoning.
 
@@ -141,7 +152,7 @@ This is closely related to your distinction between fixed contractual expectatio
 
 ---
 
-## 2.6. Adaptive reasoning and model routing
+## 6. Adaptive reasoning and model routing
 
 Not every task requires a powerful reasoning model or an elaborate agentic workflow.
 
@@ -162,7 +173,7 @@ The cheapest model per call isn't necessarily the cheapest model per completed t
 
 ---
 
-## 2.7. Memory compression and context pruning
+## 7. Memory compression and context pruning
 
 Rather than continuously accumulating conversation history, preserve the meaningful state and retrieve the original evidence when necessary.
 
@@ -181,7 +192,7 @@ Compression must preserve constraints, unresolved decisions and evidence referen
 
 ---
 
-## 2.8. Bounded execution and stagnation detection
+## 8. Bounded execution and stagnation detection
 
 Agents should have explicit conditions for determining when additional work is no longer valuable.
 
