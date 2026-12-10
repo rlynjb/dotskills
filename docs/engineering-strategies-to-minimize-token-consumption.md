@@ -98,7 +98,7 @@ flowchart TD
     A --> B --> C
 ```
 
-Your DotSkills architecture already follows this approach in several places. Optional review lenses and external references do not need to be loaded for every invocation.
+Optional review lenses and external references do not need to be loaded for every invocation.
 
 This also connects directly to your AgentCon/MCPCon EvalBench conference material, which identified upfront tool schema loading and plugin size as significant contributors to token cost.
 
