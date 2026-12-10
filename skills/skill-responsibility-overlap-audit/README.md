@@ -26,16 +26,17 @@ It does **not** decide the future architecture, draft contracts, execute skills,
 The **default** remains the established six-consideration, four-step, seven-section audit. It does not load extra questions or generate a new quality checklist.
 
 - **Ten questions:** `quality_review: on` asks Q-01–Q-10, using [quality-review-questions.md](references/quality-review-questions.md); `quality_questions: Q-06,Q-07` reviews only those Qs. Coverage is an optional **side-by-side table** within report Section 2, displaying **every selected question's complete wording**, each skill's status and evidence, and any related F-xx (Cx) findings. Significant questions use the **same** existing F-xx finding format instead of a second findings system.
+- **Five functional layers:** `functional_layer_review: on` adds an independent review of Persona, Tools & Actions, Reasoning & Planning, Knowledge & Memory, and Evaluation & Feedback using [functional-layer-review.md](references/functional-layer-review.md). Revisit target evidence after C1–C6 and any requested Q review; attribute responsibilities to the skill, tool, harness, human or other component as applicable. Report the five questions, statuses, ownership and evidence in Section 2, sharing existing F-xx (Cx) findings rather than duplicating them. Off by default; it does not activate other review options or execute tests.
 - **Conference-derived lenses:** `review_lenses: [context-engineering, security-and-trust]` selects named perspectives and `review_lenses: relevant` selects only applicable ones. Existing five lenses now include questions on source authority, unnecessary context transfer, delegation, handoff states, coordinator responsibility, actionable findings, instruction drift and portability. The Section 2 **Review Lens Coverage** table retains direct inspected-skill evidence and existing **F-xx (Cx)** links. A lens-only review does not turn on Q-01–Q-10.
 - **Conference sources:** Lens-enabled reports now include a **Conference Sources & Further Reading** table right after Review Lens Coverage, with session topic, title, speaker, direct PDF link and matched YouTube link when available. These readings explain the review lenses, not the audited skill's observed behavior.
-- **Both:** Within Section 2, show C1–C6 findings, optional Quality Review Coverage, optional Review Lens Coverage, and its conference source table in that order. Reuse F-xx (Cx) and never infer runtime enforcement or passing evals from instructions alone.
+- **Combined reviews:** Within Section 2, show C1–C6 findings, core Behavioral Expectations & Variability, optional Quality Review Coverage, optional Functional Layer Review Coverage, optional conference Review Lens Coverage and its source table, then optional industry coverage and sources in that order. Reuse F-xx (Cx) and never infer runtime enforcement or passing evals from instructions alone.
 
-**Industry framework review (third optional perspective):** [Industry Framework Review Lenses](references/industry-framework-review-lenses.md) supplements the core audit with **ISO/IEC 25010:2023**, **AWS Well-Architected Agentic AI Lens**, **NIST AI RMF**, **CMU SEI ATAM**, and **OWASP Agentic Top 10 (2026)**. These are different kinds of industry references, not five formal certification standards.
+**Industry framework review (independent optional perspective):** [Industry Framework Review Lenses](references/industry-framework-review-lenses.md) supplements the core audit with **ISO/IEC 25010:2023**, **AWS Well-Architected Agentic AI Lens**, **NIST AI RMF**, **CMU SEI ATAM**, and **OWASP Agentic Top 10 (2026)**. These are different kinds of industry references, not five formal certification standards.
 
 - `industry_framework_review: relevant` — select the smallest source-justified set and explain selection.
 - `industry_framework_review: on` — consider all five briefly, marking inapplicable categories.
 - `industry_frameworks: [aws-agentic-ai-lens, cmu-sei-atam]` — select only the named framework IDs.
-- Without this parameter the new reference and tables stay **off**; it does not trigger Q or conference review automatically.
+- Without this parameter the new reference and tables stay **off**; it does not trigger Q, functional-layer or conference review automatically.
 
 **Report output:** Section 2 includes **Industry Framework Review Coverage** after the other optional reviews if requested, then **Official Industry Framework Sources & Further Reading** with type, publisher/version, topic and direct official links. Issues point back to existing **F-xx (Cx)** source-backed findings; no extra certification verdict, test run or Stage 3 contract is implied.
 
@@ -52,6 +53,7 @@ industry_framework_review: relevant
 ```text
 Use skill-responsibility-overlap-audit on skills/first-skill and skills/second-skill.
 quality_review: on
+functional_layer_review: on
 review_lenses: [context-engineering, evaluation-and-observability]
 Keep the core report layout; do not edit source files or run evaluations.
 ```
@@ -124,6 +126,7 @@ The smaller scope is deliberate: first investigate **who owns what**, then addre
 - [SKILL.md](SKILL.md) — installable skill instructions.
 - [Report template](references/report-template.md) — aligned comparison layout.
 - [Quality Review Questions](references/quality-review-questions.md) — optional Q-01–Q-10.
+- [Five Functional Layers Review](references/functional-layer-review.md) — optional FL-01–FL-05, adapted from *AI Agents in Action, Second Edition*.
 - [Conference Review Lenses](references/review-lenses.md) — optional AGNTCon/MCPCon perspectives.
 - [Industry Framework Review Lenses](references/industry-framework-review-lenses.md) — optional industry framework analysis and official sources.
 - [Evaluation cases](evals/evals.json) — static expected-behavior cases; not evidence of an evaluation run.

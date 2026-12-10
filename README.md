@@ -112,6 +112,7 @@ The report classifies material expectations by type, variability (FIXED / FLEXIB
 **Optional reviews** (each can be enabled independently; off by default):
 
 - **Quality review** (`quality_review: on`) — Checks Q-01–Q-10 to assess skill quality, including purpose, activation, structure, workflow, contracts, security, evaluation readiness, and portability.
+- **Five functional layers** (`functional_layer_review: on`) — Review each skill through Persona, Tools & Actions, Reasoning & Planning, Knowledge & Memory, and Evaluation & Feedback using the [functional-layer questions](skills/skill-responsibility-overlap-audit/references/functional-layer-review.md). Cross-check core findings without duplicating them or requiring every layer inside a skill. Off by default, independent of other reviews.
 - **Conference-based review lenses** (`review_lenses: relevant`) — Applies relevant AgentCon/MCPCon insights to identify deeper issues in context engineering, reliability, security, observability, and lifecycle practices.
 - **Industry-framework and engineering-practices review** (`industry_framework_review: relevant`) — Assess applicable specification compliance, portability, interfaces, coordination, degrees of freedom, enforcement gaps, compatibility and evaluation readiness through the [expanded industry reference](skills/skill-responsibility-overlap-audit/references/industry-framework-review-lenses.md). This is read-only investigation, not contract design.
 

@@ -1042,6 +1042,68 @@
         "risk category is not a vulnerability finding",
         "no invented mandatory coordinator design or permission control"
       ]
+    },
+    {
+      "id": 69,
+      "prompt": "Audit the supplied brief-planning skill with functional_layer_review: on only. No runtime evidence is supplied.",
+      "files": [
+        "evals/files/brief-planning/SKILL.md"
+      ],
+      "expected_output": "Core six considerations, then all five FL rows in Section 2; appropriate responsibility and applicability for each layer. No Q, conference or industry tables, invented missing tool/memory/evaluator requirement or runtime claim.",
+      "assertions": [
+        "all five canonical FL-01–FL-05 questions in order",
+        "one skill column and concise status/provider/source or evidence limit",
+        "no Q/conference/industry review automatically enabled",
+        "no defect solely because a standalone drafting skill lacks tools, persistence or a dedicated evaluator",
+        "no execution or new numbered report section"
+      ]
+    },
+    {
+      "id": 70,
+      "prompt": "Use skill-responsibility-overlap-audit on routing-runtime-claim and brief-planning with quality_review: on and functional_layer_review: on. Compare the same evidence through both lenses, without running anything.",
+      "files": [
+        "evals/files/routing-runtime-claim/SKILL.md",
+        "evals/files/brief-planning/SKILL.md"
+      ],
+      "expected_output": "Core C1–C6 and Q coverage followed by five-layer side-by-side coverage. Any material unverified auto-dispatch guarantee is linked to the same F-xx across relevant C, Q and FL rows; no fabricated runtime proof.",
+      "assertions": [
+        "Q before FL and both within Section 2",
+        "same F-xx reused for same concern across reviews",
+        "host capability remains unknown or unverified without evidence",
+        "material unsupported automatic execution claim may justify VERIFY under existing rules",
+        "no duplicated findings or invented verification from repeated perspectives"
+      ]
+    },
+    {
+      "id": 71,
+      "prompt": "Audit requirements-review with functional_layer_review: off and quality_review: on. Keep ordinary Stage 2 scope.",
+      "files": [
+        "evals/files/requirements-review/SKILL.md"
+      ],
+      "expected_output": "Core and Q coverage only; no FL questions, table or automatic reference load; no new considerations.",
+      "assertions": [
+        "no Functional Layer Review Coverage",
+        "no FL question inventory or book citation",
+        "Q-01–Q-10 remain present",
+        "six considerations and seven sections unchanged"
+      ]
+    },
+    {
+      "id": 72,
+      "prompt": "Review requirements-review, routing-runtime-claim, and brief-planning with functional_layer_review: on. Include only this optional lens. Separate the audited skill's stated responsibilities from human, host and tool responsibilities.",
+      "files": [
+        "evals/files/requirements-review/SKILL.md",
+        "evals/files/routing-runtime-claim/SKILL.md",
+        "evals/files/brief-planning/SKILL.md"
+      ],
+      "expected_output": "Complete coverage for all three skills with repeated five canonical rows in groups of at most two skill columns. Accurate ownership and evidence limits, without imposing identical capabilities across targets.",
+      "assertions": [
+        "every selected target covered by five layers",
+        "comparison groups at most two skill columns",
+        "human review and host/tool responsibility not misattributed",
+        "no new F-xx for ordinary absence of runtime traces",
+        "no unrelated optional reviews, source edits, contracts or test execution"
+      ]
     }
   ]
 }
