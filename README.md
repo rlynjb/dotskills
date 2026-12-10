@@ -99,6 +99,8 @@ Define the problem, workflow, skill boundaries, and high-level flow. No dedicate
   **Purpose:** Focused read-only investigation of skill inputs, ownership, outputs, handoffs, boundaries, and feedback. Shows two or more skills side by side; identifies overlap and gaps **before** contract design.  
   **What you'll learn:** Comparing evidence across skills, separating shared context from duplicated decisions, identifying unowned responsibilities, distinguishing required behavior from permissible AI variability, and forming proposals for human review.
 
+**Review methodology — Multi-perspective review:** Inspired by methodological triangulation, the audit investigates the same skill or set of skills through complementary sets of diagnostic questions. The six core considerations establish the baseline investigation; behavioral expectations and optional quality, functional-layer, conference and industry review lenses cross-check findings, uncover overlooked issues and challenge earlier interpretations. Material findings are consolidated by source evidence rather than duplicated across reviews. Agreement across lenses strengthens analytical coverage, but does not constitute independent runtime validation.
+
 **Default review — Behavioral Expectations & Variability** (always included; no flag required)
 
 A cross-cutting review of the existing six considerations, not an additional consideration or optional quality review. Identifies what the skill must do consistently, what may vary across runs, and where its instructions are ambiguous, missing, conflicting, or unnecessarily restrictive.
