@@ -13,7 +13,7 @@
 
 ## 1. Token-efficient representation
 
-You actually identified this principle in your earlier study notes when comparing JSON and natural language.
+This principle can be illustrated by comparing JSON and natural language.
 
 **Structured representation**
 
@@ -80,7 +80,7 @@ flowchart TD
 
 *Hypothetical example, excluding context preparation, outputs, caching and additional calls.*
 
-For your PRD-to-Sprint workflow, each skill should receive the information necessary to fulfill its own responsibility, rather than automatically receiving the entire workflow history.
+For a PRD-to-Sprint workflow, each skill should receive the information necessary to fulfill its own responsibility, rather than automatically receiving the entire workflow history.
 
 **Engineering principle:** Minimize context propagation across system boundaries.
 
@@ -100,7 +100,7 @@ flowchart TD
 
 Optional review lenses and external references do not need to be loaded for every invocation.
 
-This also connects directly to your AgentCon/MCPCon EvalBench conference material, which identified upfront tool schema loading and plugin size as significant contributors to token cost.
+This also connects directly to AgentCon/MCPCon EvalBench conference material, which identified upfront tool schema loading and plugin size as significant contributors to token cost.
 
 **Engineering principle:** Deferred resource loading.
 
@@ -146,7 +146,7 @@ Not every operation requires intelligence or reasoning.
 | Evaluate architectural trade-offs | LLM |
 | Determine whether an implementation satisfies business intent | LLM and/or human |
 
-This is closely related to your distinction between fixed contractual expectations and flexible nondeterministic behavior.
+This is closely related to the distinction between fixed contractual expectations and flexible nondeterministic behavior.
 
 **Engineering principle:** Use deterministic computation wherever reasoning is unnecessary.
 
@@ -165,7 +165,7 @@ Not every task requires a powerful reasoning model or an elaborate agentic workf
 | Resolve complex dependencies | Advanced reasoning when justified |
 | Validate fixed rules | Deterministic code |
 
-Your strategy at work of using cheaper models with well-defined skills is reasonable, provided those models can consistently meet your structural, behavioral and semantic expectations.
+Using cheaper models with well-defined skills is a reasonable strategy, provided those models can consistently meet the structural, behavioral and semantic expectations.
 
 The cheapest model per call isn't necessarily the cheapest model per completed task if it introduces more retries and rework.
 
@@ -184,7 +184,7 @@ flowchart TD
     A --> B
 ```
 
-This is particularly useful when moving between your Five Stages of Engineering. You can preserve approved decisions in an artifact rather than carrying an increasingly large conversation into every stage.
+This is particularly useful when moving between stages of engineering. Approved decisions can be preserved in an artifact rather than carrying an increasingly large conversation into every stage.
 
 Compression must preserve constraints, unresolved decisions and evidence references.
 
