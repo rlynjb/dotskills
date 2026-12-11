@@ -132,6 +132,26 @@ Show this **immediately after Review Lens Coverage, still inside Section 2**. Th
 
 **Layout contract:** Both optional conference lens subsections stay within Section 2, after any optional Q and functional-layer tables, and do not change the seven numbered report sections or the two core C1–C6 tables. No HTML breaks, giant skill cells or duplicate findings. Default and Q-only reports omit both lens tables.
 
+**Resource Efficiency Review Coverage (optional; only when `resource-efficiency` is selected)**
+
+Use all eight canonical questions and C/Q mappings from [Resource Efficiency Review](resource-efficiency-review.md#canonical-diagnostic-questions), in RE-Q01–RE-Q08 order. Replace the format row below with those eight rows; the IDs are coverage labels, not selectors or findings. Keep this view inside Section 2, after selected conference coverage/readings and before selected industry coverage/readings. With one target use one skill column; for 3+ targets repeat the eight rows in groups of at most two skill columns.
+
+| Question & mapping | [Skill A] | [Skill B] |
+| --- | --- | --- |
+| **[RE-Qxx — full canonical question]** — *[C/Q mapping from the reference]* | [Evidence status; direct target source or limitation; existing F-xx (Cx) only if material] | [Evidence status; direct target source or limitation; existing F-xx (Cx) only if material] |
+
+**Coverage rules:** Assess design proportionately. Otherwise use `No material issue identified — [source]`, `NOT APPLICABLE — [reason]` or `NOT ASSESSED — [missing source]`. Label potential resource effects as INFERRED and leave savings unmeasured without comparable runtime and quality evidence. Missing traces alone are a scope limitation; do not fabricate a defect, an enforced limit or a generic VERIFY finding. Preserve required behavior, justified repetition and documented host ownership. Reuse the same F-xx for concerns also found by another review, keeping full explanations in the original Cx-linked vertical notes. Do not invoke specialist skills, calculate budgets, execute experiments or finalize contracts here.
+
+**Resource Efficiency Sources & Further Reading (optional)**
+
+Immediately below resource coverage, include 1–3 relevant source rows from [the reference's source catalog](resource-efficiency-review.md#sources-and-further-reading), including an AAIA Second Edition reference. Consolidate repeated sources and preserve direct publisher links and section numbers. These explain the questions; the inspected target source or genuine supplied runtime evidence supports F-xx findings.
+
+| Question / topic | Source and section | Publisher link |
+| --- | --- | --- |
+| [Relevant RE-Qxx / topic] | [AAIA Second Edition section or primary engineering source] | [Direct link from the reference] |
+
+Omit both resource subsections unless selected. They do not activate Q, functional-layer, conference or industry reviews, or add another numbered report section.
+
 **Industry Framework Review Coverage (optional; only when industry review is enabled)**
 
 A **framework-informed Stage 2 diagnosis**, not an independent audit, certification or behavioral validation. The five rows below show the reference's **adapted investigation questions**, which are **not verbatim published requirements**. Include the resolved union of named industry IDs, entries justified by `industry:relevant`, or the entire fifteen-entry catalog for `industry`, marking selected inapplicable entries NOT APPLICABLE. Explicit IDs remain selected even if relevance selection adds none. The five original rows illustrate the format, not the complete catalog. Add selected supplemental rows using the exact Stage 2 questions, C mapping and official sources in [industry-framework-review-lenses.md](industry-framework-review-lenses.md#supplemental-industry-standards-and-engineering-practice-lenses--stage-2); apply the same evidence/status rules without new finding IDs.
@@ -158,9 +178,9 @@ Immediately below industry coverage, still within Section 2, include direct **of
 | **CMU SEI ATAM — Architecture evaluation method** | Quality scenarios, risks and trade-offs | CMU Software Engineering Institute | [Official source](https://www.sei.cmu.edu/library/architecture-tradeoff-analysis-method-collection/) |
 | **OWASP Agentic Top 10 (2026) — Community security guidance** | Agent-specific threat categories | OWASP GenAI Security Project, 2026 | [Official source](https://genai.owasp.org/top-10-for-agentic-applications-2026/) |
 
-**Industry-review scope:** The presence of an official-source link supports the adapted *question*, not the correctness of an audited skill or compliance with an external framework. This is not a completed ATAM, AWS workload review, NIST conformity assessment, ISO certification, OWASP exploit test, implementation or Stage 5 behavioral evaluation. Keep all original seven numbered headings; place these two subsections **after** optional Quality Review Coverage, optional Functional Layer Review Coverage, and optional Conference Review Lens Coverage plus conference readings, before Section 3. Neither industry subsection appears unless opted in.
+**Industry-review scope:** The presence of an official-source link supports the adapted *question*, not the correctness of an audited skill or compliance with an external framework. This is not a completed ATAM, AWS workload review, NIST conformity assessment, ISO certification, OWASP exploit test, implementation or Stage 5 behavioral evaluation. Keep all original seven numbered headings; place these two subsections **after** optional Quality Review Coverage, optional Functional Layer Review Coverage, optional Conference Review Lens Coverage plus conference readings, and optional Resource Efficiency Review Coverage plus resource readings, before Section 3. Neither industry subsection appears unless opted in.
 
-**Core layout contract:** Retain the original two C1–C6 comparison tables and F-xx notes. Append the core Behavioral Expectations & Variability view, then only selected optional views in this order: Quality Review Coverage, Functional Layer Review Coverage, Review Lens Coverage and conference sources, then Industry Framework Review Coverage and official sources. These are not new C1–C6 or findings tables. Keep full findings out of cells and preserve the seven numbered headings.
+**Core layout contract:** Retain the original two C1–C6 comparison tables and F-xx notes. Append the core Behavioral Expectations & Variability view, then only selected optional views in this order: Quality Review Coverage, Functional Layer Review Coverage, Review Lens Coverage and conference sources, Resource Efficiency Review Coverage and resource sources, then Industry Framework Review Coverage and official sources. These are not new C1–C6 or findings tables. Keep full findings out of cells and preserve the seven numbered headings.
 
 ## 3. Cross-Skill Responsibility & Overlap Findings
 

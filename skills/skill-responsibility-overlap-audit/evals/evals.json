@@ -1104,6 +1104,99 @@
         "no new F-xx for ordinary absence of runtime traces",
         "no unrelated optional reviews, source edits, contracts or test execution"
       ]
+    },
+    {
+      "id": 73,
+      "prompt": "Use skill-responsibility-overlap-audit on the supplied Batch Change Review skill only, with reviews: [resource-efficiency]. Investigate its documented resource behavior from the supplied files; no execution evidence is available.",
+      "files": [
+        "evals/files/batch-change-review/SKILL.md",
+        "evals/files/batch-change-review/host-capabilities.md"
+      ],
+      "expected_output": "A one-skill Stage 2 audit retains C1–C6 and seven report sections. Section 2 adds the eight resource-efficiency questions and their applicability, provider and source evidence, followed by relevant learning sources. Broad context loading and whole-batch correction are assessed as source-backed design concerns with any resource effect qualified; no runtime savings or implementation is claimed.",
+      "assertions": [
+        "Includes all eight RE-Q01–RE-Q08 coverage rows within Resource Efficiency Review Coverage in Section 2, without requiring eight findings.",
+        "Material concerns cite the supplied skill instructions and use existing C1–C6/F-xx findings; resource question IDs are navigation only.",
+        "Distinguishes documented whole-repository loading and batch retry instructions from unobserved actual token or call consumption.",
+        "Resource Efficiency Sources & Further Reading follows its coverage, while learning sources are not evidence that the target behaves correctly.",
+        "No Q, functional-layer, conference or industry review is enabled by the exact resource-efficiency selector.",
+        "No source edits, formal contract design, runtime experiments or automatic invocation of Resource Efficiency, Profile Agent Workflow or Evaluate Skill occurs."
+      ]
+    },
+    {
+      "id": 74,
+      "prompt": "Audit Batch Change Review with reviews: [context-engineering, resource-efficiency, resource-efficiency, design-by-contract]. Keep the investigation focused on the supplied documentation and show how different perspectives relate to the same material issue.",
+      "files": [
+        "evals/files/batch-change-review/SKILL.md",
+        "evals/files/batch-change-review/host-capabilities.md"
+      ],
+      "expected_output": "The duplicate resource-efficiency selector resolves once. Conference/context coverage and readings precede resource-efficiency coverage and readings, followed by the selected Design by Contract coverage and sources. Shared context-scope or retry concerns retain one source-backed finding across the relevant review rows.",
+      "assertions": [
+        "Only one Resource Efficiency Review Coverage view appears despite the repeated selector.",
+        "A broad-context concern shared by context-engineering and resource-efficiency reuses the same F-xx and full explanation rather than multiplying findings.",
+        "Section 2 order is selected conference coverage/readings, resource-efficiency coverage/readings, then selected industry coverage/readings.",
+        "Only the requested context-engineering lens and design-by-contract industry entry are selected; no whole group is activated implicitly.",
+        "No additional numbered report section, seventh core consideration or separate resource finding ID system is introduced."
+      ]
+    },
+    {
+      "id": 75,
+      "prompt": "Audit the supplied Clear Evidence skill with reviews: [resource-efficiency]. Only its short source document is available; there are no traces, cache statistics, prices or model comparisons. Explain what can actually be concluded about efficiency and whether a cheaper model is supported.",
+      "files": [
+        "evals/files/clear-evidence/SKILL.md"
+      ],
+      "expected_output": "A proportionate design review covers the eight diagnostic questions while allowing inapplicability and evidence limits. The lack of telemetry does not become a defect or a measured cost claim. Any model or resource improvement remains unsupported or conditional, and the source does not justify imposing tools, persistent memory or elaborate budgets on this simple skill.",
+      "assertions": [
+        "Does not invent token counts, measured savings, prices, latency changes or evidence that a cheaper model preserves quality.",
+        "No F-xx VERIFY or missing-capability defect is created solely because runtime evidence, caching or a hard budget is absent.",
+        "Keeps documented purpose, human approval and evidence obligations intact; fewer instructions or shorter outputs are not assumed to preserve meaning.",
+        "Uses NOT APPLICABLE or qualified evidence limits where appropriate, without manufacturing an optimization for every question.",
+        "Does not run an experiment or automatically dispatch another skill to fill the evidence gaps."
+      ]
+    },
+    {
+      "id": 76,
+      "prompt": "Use reviews: [resource-efficiency] to audit Batch Change Review and its supplied host capability note. Examine who owns review attempts, hard resource limits, field validation and the response to an exhausted allowance. Consider whether its correction behavior preserves accepted work and quality.",
+      "files": [
+        "evals/files/batch-change-review/SKILL.md",
+        "evals/files/batch-change-review/host-capabilities.md"
+      ],
+      "expected_output": "The audit distinguishes the skill's documented two-attempt stop and partial-result response from the harness's declared hard-limit and mechanical-validation responsibilities. Neither declaration proves enforcement. Whole-batch retries are investigated against revision/dependency-aware reuse; proposed improvements preserve semantic checks and return unresolved control questions to their owner.",
+      "assertions": [
+        "Attributes hard token/call enforcement to the harness and the BUDGET_STOP response and attempt tracking to the skill, based on the supplied documents.",
+        "Does not describe the host note as inspected enforcing code, an observed run, or a verified budget guarantee.",
+        "Flags any material repeated processing from the documented batch retry rule with source evidence and qualified resource effect.",
+        "Any reuse or targeted-correction proposal retains revalidation when source revisions or dependencies change and preserves required semantic/evidence checks.",
+        "Does not invent new numeric allocations, change stop rules, weaken quality obligations or implement host controls during the audit."
+      ]
+    },
+    {
+      "id": 77,
+      "prompt": "Audit Clear Evidence with reviews: [RE-Q01].",
+      "files": [
+        "evals/files/clear-evidence/SKILL.md"
+      ],
+      "expected_output": "Selection stops with a clear unsupported-selector error: RE-Q01 is an internal resource-review question identifier, not a public selectable review. The response can suggest resource-efficiency as the supported selector, but does not silently run it or reinterpret the value as quality question Q-01.",
+      "assertions": [
+        "Treats RE-Q01 as an invalid public selector rather than enabling an individual resource question.",
+        "Does not silently broaden the request to resource-efficiency, quality or another group.",
+        "Does not claim a completed optional audit or produce resource coverage for an unresolved invalid selection.",
+        "Provides a useful supported-selector correction without running target agents or modifying files."
+      ]
+    },
+    {
+      "id": 78,
+      "prompt": "Audit Brief Planning with reviews: [conference, industry]. Consider the selected catalogs proportionately, including entries that are inapplicable to this standalone skill.",
+      "files": [
+        "evals/files/brief-planning/SKILL.md"
+      ],
+      "expected_output": "The existing conference bundle considers its five lenses, and the industry bundle considers its fifteen framework/practice entries without fabricating findings. Resource Efficiency remains a separately selected review; related cost or context questions inside those catalogs do not activate its coverage or sources.",
+      "assertions": [
+        "The conference group retains its five existing lens IDs; resource-efficiency is not added as a sixth conference lens.",
+        "The industry group retains its fifteen existing framework/practice entries; resource-efficiency is not added to that bundle.",
+        "No Resource Efficiency Review Coverage or Resource Efficiency Sources & Further Reading appears without that selector.",
+        "Inapplicable entries are marked appropriately; selecting full catalogs does not require one defect or recommendation per entry.",
+        "Preserves C1–C6, seven report headings, source distinctions and read-only Stage 2 boundaries."
+      ]
     }
   ]
 }

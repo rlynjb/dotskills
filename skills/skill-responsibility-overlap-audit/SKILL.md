@@ -1,6 +1,6 @@
 ---
 name: skill-responsibility-overlap-audit
-description: "Read-only Stage 2 audit of skill responsibilities, overlap and gaps across six considerations. Select optional quality questions, five functional layers, focused lenses and industry practices with one reviews list. Evidence-based findings and proposed Stage 3/5 questions. Core fixed/flexible expectation classification with structural, behavioral and semantic types; concise seven-section layout. No source edits, contracts, workflow execution or inferred approvals."
+description: "Read-only Stage 2 audit of skill responsibilities, overlap and gaps across six considerations. Select optional quality questions, five functional layers, focused lenses, resource efficiency and industry practices with one reviews list. Evidence-based findings and proposed Stage 3/5 questions. Core fixed/flexible expectation classification with structural, behavioral and semantic types; concise seven-section layout. No source edits, contracts, workflow execution or inferred approvals."
 ---
 
 # Skill Responsibility & Overlap Audit
@@ -80,6 +80,7 @@ reviews: [functional-layers, context-engineering, design-by-contract]
 | `quality` or individual `Q-01`–`Q-10` IDs | All ten or only selected [quality questions](references/quality-review-questions.md). |
 | `functional-layers` | All five [AAIA functional-layer perspectives](references/functional-layer-review.md), with applicability and responsible provider; individual FL IDs are not selectors. |
 | `conference` or a named lens such as `context-engineering` | All five or only selected [focused review lenses](references/review-lenses.md), with their conference sources. |
+| `resource-efficiency` | Eight [resource-efficiency questions](references/resource-efficiency-review.md) on avoidable work, proportionate execution and preserved quality; RE-Q01–RE-Q08 are coverage labels, not selectors. |
 | `industry` or a named entry such as `design-by-contract` | All fifteen or only selected [frameworks, specifications and practices](references/industry-framework-review-lenses.md), considered proportionately. |
 | `conference:relevant` / `industry:relevant` | Select target-relevant entries from the specified catalog and explain the choice. |
 
@@ -92,11 +93,12 @@ reviews: [functional-layers, context-engineering, design-by-contract]
 ### Optional coverage and findings
 
 - Briefly state resolved review scope in **Section 1**. Explain evidence-based relevance choices once in **Section 2**. When a relevance selector adds no applicable entries, say why and omit only empty coverage/source tables; retain explicit selections and mark inapplicable ones NOT APPLICABLE.
-- Preserve existing **Section 2** order: core C1–C6 tables and F-xx notes → Behavioral Expectations & Variability → selected Quality Review Coverage → selected Functional Layer Review Coverage → selected Review Lens Coverage and Conference Sources & Further Reading → selected Industry Framework Review Coverage and Official Industry Framework Sources & Further Reading. Emit only selected views; no new consideration, investigation step, numbered section or findings system.
+- Preserve existing **Section 2** order: core C1–C6 tables and F-xx notes → Behavioral Expectations & Variability → selected Quality Review Coverage → selected Functional Layer Review Coverage → selected Review Lens Coverage and Conference Sources & Further Reading → selected Resource Efficiency Review Coverage and Resource Efficiency Sources & Further Reading → selected Industry Framework Review Coverage and Official Industry Framework Sources & Further Reading. Emit only selected views; no new consideration, investigation step, numbered section or findings system.
 - Follow each selected reference's question, status, provider and source requirements. Optional comparison tables show full canonical diagnostic questions and mappings, then one or two audited skill columns; repeat selected rows in groups for larger target sets. Keep one Markdown line per row, concise evidence-backed cells and complete findings in the existing Cx-linked vertical F-xx notes. No HTML breaks, lists in cells or invented findings to fill a group.
 - Reconcile a repeated concern into **one F-xx (Cx)** across perspectives. Re-examine source when a new perspective changes a diagnosis; explain the evidence. More perspectives using the same source do not constitute independent runtime validation. An inapplicable capability or ordinary absence of traces is not automatically a defect or VERIFY.
-- Preserve source attribution: AAIA publisher links belong with functional-layer coverage; selected conference lenses retain saved PDF and established video links; selected industry entries retain official references and accurate source types. Those sources support the review questions; inspected target evidence supports the findings. Never claim certification, deployment, runtime enforcement, measured savings or an executed evaluation from source review.
+- Preserve source attribution: AAIA publisher links belong with functional-layer coverage; selected conference lenses retain saved PDF and established video links; resource-efficiency coverage retains its AAIA and primary engineering references; selected industry entries retain official references and accurate source types. Those sources support the review questions; inspected target evidence supports the findings. Never claim certification, deployment, runtime enforcement, measured savings or an executed evaluation from source review.
 - Keep skill/tool/harness/human responsibility distinct. Do not require every skill to implement tools, memory or independent evaluation. Q-05 inventories existing contracts, Q-07 distinguishes instructions from enforcement, and Q-09 distinguishes eval definitions from observed results. Keep detailed design and execution with their existing owners.
+- Resource-efficiency selection screens source-based resource concerns within C1–C6. The separate [Resource Efficiency](../resource-efficiency/SKILL.md) skill owns detailed assessment, budget planning and cost/quality comparisons; profiling and evaluation retain their existing owners. Do not load or invoke those skills merely because this review is selected.
 
 **Stage handoffs:** In Section 7, list grounded Stage 3 questions and materially justified Stage 5 candidates as PROPOSED, NOT EXECUTED. A candidate needs a material finding, explicit assurance request or relevant unresolved decision, not merely missing traces for a clear documented handoff. Explain the future Given / When / Then evidence without claiming READY TO TEST, TESTED or PASS.
 
@@ -229,7 +231,7 @@ In the audit report's **Section 5 — Prioritized Recommendations**, add **Optio
 Use these seven headings, in order:
 
 1. **Executive Summary** — scope, skill count, top findings, evidence limits.
-2. **Individual Skill Assessments** — six considerations per target and core Behavioral Expectations & Variability; optional Quality Review Coverage, Functional Layer Review Coverage, Conference Review Lens Coverage with source readings, and Industry Framework Review Coverage with official publisher references remain inside Section 2.
+2. **Individual Skill Assessments** — six considerations per target and core Behavioral Expectations & Variability; optional Quality Review Coverage, Functional Layer Review Coverage, Conference Review Lens Coverage with source readings, Resource Efficiency Review Coverage with source readings, and Industry Framework Review Coverage with official publisher references remain inside Section 2.
 3. **Cross-Skill Responsibility & Overlap Findings** — classifications and effects.
 4. **Missing Responsibilities & Gaps** — including uncertainty.
 5. **Prioritized Recommendations** — High / Medium / Low, proposals only.
@@ -242,7 +244,7 @@ Use these seven headings, in order:
 - **Primary:** `Consideration | Skill A | Skill B` with three main rows: C1 Inputs, C2 Responsibilities, C3 Outputs.
 - **Supporting:** identical skill headers and order, with three main rows: C4 Handoffs, C5 Boundaries, C6 Feedback.
 - **All table cells:** one **short observation** per skill, with `F-xx · Assessment` and a short direct source label where relevant. **Do not print Finding/Evidence/Why/Recommendation or any exact wording quote in full inside table cells.**
-- **Immediately after each C1–C6 table:** put detailed material F-xx notes on separate bullet lines. After Supporting findings, include the core Behavioral Expectations & Variability view, then add only selected optional views in this order: Quality Review Coverage, Functional Layer Review Coverage, Conference Review Lens Coverage with source readings, then Industry Framework Review Coverage with official sources. Reuse F-xx (Cx); no eighth report section or duplicate findings table.
+- **Immediately after each C1–C6 table:** put detailed material F-xx notes on separate bullet lines. After Supporting findings, include the core Behavioral Expectations & Variability view, then add only selected optional views in this order: Quality Review Coverage, Functional Layer Review Coverage, Conference Review Lens Coverage with source readings, Resource Efficiency Review Coverage with source readings, then Industry Framework Review Coverage with official sources. Reuse F-xx (Cx); no eighth report section or duplicate findings table.
 
 **Layout example (not actual findings):**
 

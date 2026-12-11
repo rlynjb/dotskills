@@ -99,7 +99,7 @@ Define the problem, workflow, skill boundaries, and high-level flow. No dedicate
   **Purpose:** Focused read-only investigation of skill inputs, ownership, outputs, handoffs, boundaries, and feedback. Shows two or more skills side by side; identifies overlap and gaps **before** contract design.  
   **What you'll learn:** Comparing evidence across skills, separating shared context from duplicated decisions, identifying unowned responsibilities, distinguishing required behavior from permissible AI variability, and forming proposals for human review.
 
-**Review methodology — Multi-perspective review:** Inspired by methodological triangulation, the audit investigates the same skill or set of skills through complementary sets of diagnostic questions. The six core considerations establish the baseline investigation; behavioral expectations and optional quality, functional-layer, conference and industry review lenses cross-check findings, uncover overlooked issues and challenge earlier interpretations. Material findings are consolidated by source evidence rather than duplicated across reviews. Agreement across lenses strengthens analytical coverage, but does not constitute independent runtime validation.
+**Review methodology — Multi-perspective review:** Inspired by methodological triangulation, the audit investigates the same skill or set of skills through complementary sets of diagnostic questions. The six core considerations establish the baseline investigation; behavioral expectations and optional quality, functional-layer, conference, resource-efficiency and industry review lenses cross-check findings, uncover overlooked issues and challenge earlier interpretations. Material findings are consolidated by source evidence rather than duplicated across reviews. Agreement across lenses strengthens analytical coverage, but does not constitute independent runtime validation.
 
 **Default review — Behavioral Expectations & Variability** (always included; no flag required)
 
@@ -120,6 +120,7 @@ Choose review groups or individual IDs in a single list. Omit `reviews` or use `
 | `quality` | All ten Q-01–Q-10 quality questions. |
 | `functional-layers` | All five AAIA functional-layer perspectives, with capability ownership and applicability. |
 | `conference` | All five existing conference-derived lenses. |
+| `resource-efficiency` | Eight [resource-efficiency screening questions](skills/skill-responsibility-overlap-audit/references/resource-efficiency-review.md), informed by AAIA and official engineering references. |
 | `industry` | All fifteen industry-framework and engineering-practice entries, considered proportionately. |
 | `conference:relevant` or `industry:relevant` | Select applicable entries from that catalog and explain the choice. |
 | An individual ID, such as `Q-06`, `context-engineering` or `design-by-contract` | Include exactly that question, lens or framework/practice. |
@@ -128,6 +129,15 @@ Choose review groups or individual IDs in a single list. Omit `reviews` or use `
 Use skill-responsibility-overlap-audit on skills/first-skill and skills/second-skill.
 reviews: [functional-layers, context-engineering, industry:relevant]
 ```
+
+For resource-efficiency screening alone:
+
+```text
+Use skill-responsibility-overlap-audit on skills/first-skill.
+reviews: [resource-efficiency]
+```
+
+The resource-efficiency lens examines potential unnecessary work in the documented design while preserving required behavior and quality. It is selected independently of the conference and industry groups. Detailed budgets and optimization plans belong to the separate [Resource Efficiency skill](skills/resource-efficiency/SKILL.md); observed resource use comes from supplied traces, and savings remain unverified without runtime evidence.
 
 Selections combine and duplicates count once: `reviews: [quality, Q-06]` includes Q-06 once. Explicitly named entries remain selected when combined with `:relevant`. The report identifies the resolved review scope, preserves the six considerations and seven sections, and consolidates shared concerns into existing F-xx findings.
 

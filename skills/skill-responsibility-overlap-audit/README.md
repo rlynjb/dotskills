@@ -30,6 +30,7 @@ Use a `reviews` list to select groups, individual questions or named lenses. Omi
 | `quality` | All ten [quality questions](references/quality-review-questions.md), Q-01–Q-10. |
 | `functional-layers` | All five [AAIA functional-layer perspectives](references/functional-layer-review.md): Persona, Tools & Actions, Reasoning & Planning, Knowledge & Memory, Evaluation & Feedback. |
 | `conference` | All five [conference-derived lenses](references/review-lenses.md). |
+| `resource-efficiency` | Eight [resource-efficiency screening questions](references/resource-efficiency-review.md), selected independently of the other groups. |
 | `industry` | All fifteen [industry-framework and engineering-practice entries](references/industry-framework-review-lenses.md), considered proportionately. |
 | `conference:relevant` or `industry:relevant` | Select applicable entries from the specified catalog and explain why. |
 | An individual ID | Include exactly that question, lens or framework/practice, such as `Q-06`, `context-engineering` or `design-by-contract`. |
@@ -48,6 +49,15 @@ Use skill-responsibility-overlap-audit on skills/first-skill.
 reviews: [Q-06, context-engineering, design-by-contract]
 ```
 
+**Resource-efficiency screening:**
+
+```text
+Use skill-responsibility-overlap-audit on skills/first-skill.
+reviews: [resource-efficiency]
+```
+
+This review examines whether documented context, computation, outputs, handoffs and execution limits are proportionate to the required outcome. Its eight questions connect resource demand to responsibility, quality and evidence; shorter prompts or cheaper models are not automatically improvements. `RE-Q01`–`RE-Q08` identify coverage inside the report, not individual selectors. Select the complete lens with `resource-efficiency`; it can also be combined with other reviews.
+
 **Select applicable industry guidance:**
 
 ```text
@@ -62,9 +72,9 @@ Selections combine and duplicates count once. `reviews: [quality, Q-06]` include
 
 **Compatibility:** Existing flags remain accepted only when `reviews` is absent. Use one syntax per request; the [compatibility mapping](references/review-catalog.md#compatibility-with-existing-prompts) preserves saved prompts without adding separate public switches to new examples.
 
-**Report output:** Record the resolved review scope in the existing report. Within Section 2, keep C1–C6 findings, core Behavioral Expectations & Variability, then selected quality, functional-layer, conference and industry coverage in that order. Use the complete selected questions and source evidence, and reuse the same F-xx (Cx) for shared concerns. Attribute capabilities to the skill, tool, harness, human or other component as applicable; every skill need not implement all five functional layers.
+**Report output:** Record the resolved review scope in the existing report. Within Section 2, keep C1–C6 findings, core Behavioral Expectations & Variability, then selected quality, functional-layer, conference, resource-efficiency and industry coverage in that order. Resource Efficiency Review Coverage and Resource Efficiency Sources & Further Reading follow the conference coverage/readings and precede industry coverage/readings. Use the complete selected questions and source evidence, and reuse the same F-xx (Cx) for shared concerns. Attribute capabilities to the skill, tool, harness, human or other component as applicable; every skill need not implement all five functional layers.
 
-Conference coverage includes relevant session titles, speakers, direct PDFs and matched YouTube links when available. Industry coverage includes official sources with their type, publisher/version and topic. Learning sources explain the questions; inspected skill files and genuine supplied results support findings. Load detailed references only for selected families, and omit unselected coverage and source tables.
+Conference coverage includes relevant session titles, speakers, direct PDFs and matched YouTube links when available. Resource-efficiency coverage includes AAIA and official engineering references. Industry coverage includes official sources with their type, publisher/version and topic. Learning sources explain the questions; inspected skill files and genuine supplied results support findings. Load detailed references only for selected families, and omit unselected coverage and source tables.
 
 **Stage 3 / Stage 5 preparation:** Section 7 can include grounded contract questions and proposed `Given / When / Then` validation candidates, explicitly **NOT EXECUTED**. Selecting reviews does not authorize edits, invoke other skills, finalize contracts or run evaluations.
 
@@ -124,10 +134,13 @@ When warranted, the audit may identify a separate optional coordination responsi
 
 ## How this differs from other DotSkills skills
 
-- **This skill:** investigates current responsibilities and gaps, with optional broader Q/lens review and proposed next-stage questions; stops before integration design.
+- **This skill:** investigates current responsibilities and gaps, including optional resource-efficiency design screening. It proposes source-backed follow-up questions; without runtime evidence it does not claim measured usage or savings.
 - **[Skill Contract Design](../skill-contract-design/SKILL.md):** separate Stage 3 individual and integration contract design and human-reviewed proposals. Q-01–Q-10 remain available in this Stage 2 skill as an optional review.
-- **[Evaluate Skill](../evaluate-skill/SKILL.md):** guided evaluations and evidence-based skill improvements, where an authorized runner exists.
-- **[Profile Agent Workflow](../profile-agent-workflow/SKILL.md):** read-only analysis of dispatch and resource traces against approved routing rules.
+- **[Resource Efficiency](../resource-efficiency/SKILL.md):** detailed resource assessment, budget planning, optimization proposals and interpretation of supplied cost/quality comparisons.
+- **[Evaluate Skill](../evaluate-skill/SKILL.md):** separately authorized behavioral and quality evaluations and evidence-based skill improvements, where a suitable runner exists.
+- **[Profile Agent Workflow](../profile-agent-workflow/SKILL.md):** read-only analysis of supplied dispatch and resource traces against approved routing rules.
+
+These are optional handoffs with independent owners; the audit does not invoke these skills automatically.
 
 The smaller scope is deliberate: first investigate **who owns what**, then address **how skills communicate and what they guarantee** in a separate design stage.
 
@@ -139,6 +152,7 @@ The smaller scope is deliberate: first investigate **who owns what**, then addre
 - [Quality Review Questions](references/quality-review-questions.md) — optional Q-01–Q-10.
 - [Five Functional Layers Review](references/functional-layer-review.md) — optional FL-01–FL-05, adapted from *AI Agents in Action, Second Edition*.
 - [Conference Review Lenses](references/review-lenses.md) — optional AGNTCon/MCPCon perspectives.
+- [Resource Efficiency Review](references/resource-efficiency-review.md) — optional design screening with eight coverage questions, AAIA and official engineering references.
 - [Industry Framework Review Lenses](references/industry-framework-review-lenses.md) — optional industry framework analysis and official sources.
 - [Evaluation cases](evals/evals.json) — static expected-behavior cases; not evidence of an evaluation run.
 

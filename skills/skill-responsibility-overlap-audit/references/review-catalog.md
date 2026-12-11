@@ -16,7 +16,7 @@ Use one public option, `reviews`, to select additional investigation perspective
 2. Resolve groups, exact IDs and relevance selectors below. Combine their selected entries and remove duplicates. Groups and individual IDs are additive: `reviews: [quality, Q-06]` includes Q-06 once. An individual ID never narrows a group selected in the same list.
 3. For `conference:relevant` or `industry:relevant`, first inspect the target and use this index to choose applicable entries. Read the selected family's reference for the chosen questions; do not load unrelated families. State which entries were selected and why. A relevant selector adds entries; it never removes explicit entries or reduces an explicitly selected group. If it adds none, briefly explain; preserve other selections and omit only genuinely empty coverage/source tables.
 4. A full group includes all its entries for proportionate consideration, with NOT APPLICABLE where justified. An explicitly selected but inapplicable item remains visible as NOT APPLICABLE. A relevant topic need not produce a defect. Never manufacture findings to fill a selected group.
-5. Render selected entries in their reference's canonical order: Q questions, functional layers, focused conference lenses and readings, then industry entries and readings. Keep all optional coverage inside existing report Section 2; briefly identify the resolved scope in Section 1. Cross-mappings to other questions do not activate those questions.
+5. Render selected entries in their reference's canonical order: Q questions, functional layers, focused conference lenses and readings, resource efficiency and readings, then industry entries and readings. Keep all optional coverage inside existing report Section 2; briefly identify the resolved scope in Section 1. Cross-mappings to other questions do not activate those questions.
 6. Consolidate the same underlying concern into one existing F-xx (Cx) finding across all selected perspectives. Selection deduplication and finding deduplication are separate obligations. Multiple perspectives are not independent runtime verification.
 
 These are invocation instructions for the skill, not a new executable parser, workflow engine or permission mechanism. Unambiguous natural-language requests such as “include the five functional layers” map to the same selections. An ordinary “full audit” does not silently mean every optional review.
@@ -61,6 +61,14 @@ No global `all`, `auto` or `relevant` selector is defined. Source categories org
 | `evaluation-and-observability` | Evaluation evidence, traces, outcomes and resource claims |
 | `lifecycle-and-portability` | Ownership, versions, canonical instructions and host compatibility |
 
+### Resource efficiency
+
+| ID | Topic and reference |
+| --- | --- |
+| `resource-efficiency` | Avoidable resource demand across context, responsibilities, execution, outputs, reuse, stopping, correction and quality evidence. Read [Resource Efficiency Review](resource-efficiency-review.md) only when selected. |
+
+This is one independent review informed by AAIA and primary engineering guidance. It is not part of `conference`, `conference:relevant`, `industry` or `industry:relevant`; those groups retain their existing membership. It covers all eight RE-Q01–RE-Q08 questions proportionately. Those IDs are coverage labels, not selectors or a new findings system. Selecting this review does not invoke the separate Resource Efficiency skill. An unambiguous request to include a resource-efficiency review selects this ID under the same natural-language rules as other optional reviews.
+
 ### Frameworks, specifications and engineering practices
 
 | ID | Topic |
@@ -93,6 +101,18 @@ Focused review across categories:
 
 ```yaml
 reviews: [Q-06, context-engineering, design-by-contract]
+```
+
+Focused resource review, usable for one skill or a collection:
+
+```yaml
+reviews: [resource-efficiency]
+```
+
+Combine independent perspectives:
+
+```yaml
+reviews: [functional-layers, resource-efficiency]
 ```
 
 Explicit selection plus applicable industry perspectives:
