@@ -21,42 +21,52 @@ When a meaningful issue comes from ambiguous instructions, its **Current wording
 
 It does **not** decide the future architecture, draft contracts, execute skills, run evaluations, make repository edits, or mark recommendations as approved.
 
-## Optional broader reviews — opt in
+## Optional reviews — one selector
 
-The **default** remains the established six-consideration, four-step, seven-section audit. It does not load extra questions or generate a new quality checklist.
+Use a `reviews` list to select groups, individual questions or named lenses. Omit it or use `reviews: []` for the core six-consideration, four-step, seven-section audit, including **Behavioral Expectations & Variability**.
 
-- **Ten questions:** `quality_review: on` asks Q-01–Q-10, using [quality-review-questions.md](references/quality-review-questions.md); `quality_questions: Q-06,Q-07` reviews only those Qs. Coverage is an optional **side-by-side table** within report Section 2, displaying **every selected question's complete wording**, each skill's status and evidence, and any related F-xx (Cx) findings. Significant questions use the **same** existing F-xx finding format instead of a second findings system.
-- **Five functional layers:** `functional_layer_review: on` adds an independent review of Persona, Tools & Actions, Reasoning & Planning, Knowledge & Memory, and Evaluation & Feedback using [functional-layer-review.md](references/functional-layer-review.md). Revisit target evidence after C1–C6 and any requested Q review; attribute responsibilities to the skill, tool, harness, human or other component as applicable. Report the five questions, statuses, ownership and evidence in Section 2, sharing existing F-xx (Cx) findings rather than duplicating them. Off by default; it does not activate other review options or execute tests.
-- **Conference-derived lenses:** `review_lenses: [context-engineering, security-and-trust]` selects named perspectives and `review_lenses: relevant` selects only applicable ones. Existing five lenses now include questions on source authority, unnecessary context transfer, delegation, handoff states, coordinator responsibility, actionable findings, instruction drift and portability. The Section 2 **Review Lens Coverage** table retains direct inspected-skill evidence and existing **F-xx (Cx)** links. A lens-only review does not turn on Q-01–Q-10.
-- **Conference sources:** Lens-enabled reports now include a **Conference Sources & Further Reading** table right after Review Lens Coverage, with session topic, title, speaker, direct PDF link and matched YouTube link when available. These readings explain the review lenses, not the audited skill's observed behavior.
-- **Combined reviews:** Within Section 2, show C1–C6 findings, core Behavioral Expectations & Variability, optional Quality Review Coverage, optional Functional Layer Review Coverage, optional conference Review Lens Coverage and its source table, then optional industry coverage and sources in that order. Reuse F-xx (Cx) and never infer runtime enforcement or passing evals from instructions alone.
+| Value in `reviews` | What it adds |
+| --- | --- |
+| `quality` | All ten [quality questions](references/quality-review-questions.md), Q-01–Q-10. |
+| `functional-layers` | All five [AAIA functional-layer perspectives](references/functional-layer-review.md): Persona, Tools & Actions, Reasoning & Planning, Knowledge & Memory, Evaluation & Feedback. |
+| `conference` | All five [conference-derived lenses](references/review-lenses.md). |
+| `industry` | All fifteen [industry-framework and engineering-practice entries](references/industry-framework-review-lenses.md), considered proportionately. |
+| `conference:relevant` or `industry:relevant` | Select applicable entries from the specified catalog and explain why. |
+| An individual ID | Include exactly that question, lens or framework/practice, such as `Q-06`, `context-engineering` or `design-by-contract`. |
 
-**Industry framework review (independent optional perspective):** [Industry Framework Review Lenses](references/industry-framework-review-lenses.md) supplements the core audit with **ISO/IEC 25010:2023**, **AWS Well-Architected Agentic AI Lens**, **NIST AI RMF**, **CMU SEI ATAM**, and **OWASP Agentic Top 10 (2026)**. These are different kinds of industry references, not five formal certification standards.
+**Common review:**
 
-- `industry_framework_review: relevant` — select the smallest source-justified set and explain selection.
-- `industry_framework_review: on` — consider all five briefly, marking inapplicable categories.
-- `industry_frameworks: [aws-agentic-ai-lens, cmu-sei-atam]` — select only the named framework IDs.
-- Without this parameter the new reference and tables stay **off**; it does not trigger Q, functional-layer or conference review automatically.
+```text
+Use skill-responsibility-overlap-audit on skills/first-skill and skills/second-skill.
+reviews: [quality, functional-layers]
+```
 
-**Report output:** Section 2 includes **Industry Framework Review Coverage** after the other optional reviews if requested, then **Official Industry Framework Sources & Further Reading** with type, publisher/version, topic and direct official links. Issues point back to existing **F-xx (Cx)** source-backed findings; no extra certification verdict, test run or Stage 3 contract is implied.
+**Focused review:**
+
+```text
+Use skill-responsibility-overlap-audit on skills/first-skill.
+reviews: [Q-06, context-engineering, design-by-contract]
+```
+
+**Select applicable industry guidance:**
 
 ```text
 Use skill-responsibility-overlap-audit on:
 - PRD Development
 - Refine Requirements
 
-industry_framework_review: relevant
+reviews: [functional-layers, industry:relevant]
 ```
 
-**Stage 3 / Stage 5 preparation:** Section 7 can include brief contract questions and proposed `Given / When / Then` validation candidates, explicitly **NOT EXECUTED**. Designing contracts and running evals remain separate activities.
+Selections combine and duplicates count once. `reviews: [quality, Q-06]` includes Q-06 once; a named entry stays selected even if a combined `:relevant` selector adds no entries. The five functional layers are selected as a group. Consult the [review catalog](references/review-catalog.md) for all supported selectors, selection rules and examples. Unsupported values or mixed old/new syntax produce a selection error rather than silently changing scope.
 
-```text
-Use skill-responsibility-overlap-audit on skills/first-skill and skills/second-skill.
-quality_review: on
-functional_layer_review: on
-review_lenses: [context-engineering, evaluation-and-observability]
-Keep the core report layout; do not edit source files or run evaluations.
-```
+**Compatibility:** Existing flags remain accepted only when `reviews` is absent. Use one syntax per request; the [compatibility mapping](references/review-catalog.md#compatibility-with-existing-prompts) preserves saved prompts without adding separate public switches to new examples.
+
+**Report output:** Record the resolved review scope in the existing report. Within Section 2, keep C1–C6 findings, core Behavioral Expectations & Variability, then selected quality, functional-layer, conference and industry coverage in that order. Use the complete selected questions and source evidence, and reuse the same F-xx (Cx) for shared concerns. Attribute capabilities to the skill, tool, harness, human or other component as applicable; every skill need not implement all five functional layers.
+
+Conference coverage includes relevant session titles, speakers, direct PDFs and matched YouTube links when available. Industry coverage includes official sources with their type, publisher/version and topic. Learning sources explain the questions; inspected skill files and genuine supplied results support findings. Load detailed references only for selected families, and omit unselected coverage and source tables.
+
+**Stage 3 / Stage 5 preparation:** Section 7 can include grounded contract questions and proposed `Given / When / Then` validation candidates, explicitly **NOT EXECUTED**. Selecting reviews does not authorize edits, invoke other skills, finalize contracts or run evaluations.
 
 ## Handoffs: evidence limitations versus findings
 
@@ -124,6 +134,7 @@ The smaller scope is deliberate: first investigate **who owns what**, then addre
 ## Files
 
 - [SKILL.md](SKILL.md) — installable skill instructions.
+- [Review catalog](references/review-catalog.md) — unified `reviews` selection, complete selector index and compatibility aliases.
 - [Report template](references/report-template.md) — aligned comparison layout.
 - [Quality Review Questions](references/quality-review-questions.md) — optional Q-01–Q-10.
 - [Five Functional Layers Review](references/functional-layer-review.md) — optional FL-01–FL-05, adapted from *AI Agents in Action, Second Edition*.

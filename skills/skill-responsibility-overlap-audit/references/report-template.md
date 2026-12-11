@@ -2,9 +2,12 @@
 
 Use as an **output guide, not a source of facts**. Replace all bracketed placeholders with actual findings and direct source links. Keep the seven section headings stable.
 
+When optional reviews are requested, resolve them using the [review catalog](review-catalog.md) before rendering this template. Core-only audits skip that catalog and all optional coverage. Include only selected review families and entries; example rows do not activate a review. See [compatibility with existing prompts](review-catalog.md#compatibility-with-existing-prompts) when legacy options are supplied.
+
 ## 1. Executive Summary
 
 - **Scope:** [Skills, revisions, known workflow.]
+- **Optional reviews:** [Resolved groups/IDs, or none. Briefly identify any entries selected by `conference:relevant` or `industry:relevant`; explain selection here or once beside the corresponding Section 2 coverage.]
 - **Available evidence:** [Files inspected; inaccessible files.]
 - **Main observations:** [Two or three grounded findings.]
 - **Unverified:** [Important evidence limits, such as traces not inspected; do not automatically create F-xx VERIFY or claim runtime failure.]
@@ -66,7 +69,7 @@ Illustrative rows only; use the target's real expectations, not these as a check
 
 **Quality Review Coverage (optional; only when Q review is requested)**
 
-Show the **complete original question wording**, not only the Q-ID. The following table is a formatting **template**, not actual coverage or evidence. Replace all placeholders with inspected statuses, concise direct source links or evidence limitations, and related **existing** F-xx (Cx) IDs when material; otherwise omit the F reference. A full review uses all ten rows in canonical order, and `quality_questions` subset mode includes only the selected rows.
+Show the **complete original question wording**, not only the Q-ID. The following table is a formatting **template**, not actual coverage or evidence. Replace all placeholders with inspected statuses, concise direct source links or evidence limitations, and related **existing** F-xx (Cx) IDs when material; otherwise omit the F reference. The `quality` bundle uses all ten rows in canonical order; individual Q IDs in `reviews` select only those rows unless combined with the full bundle. Deduplicate repeated selections.
 
 | Quality question | [Skill A] | [Skill B] |
 | --- | --- | --- |
@@ -83,7 +86,7 @@ Show the **complete original question wording**, not only the Q-ID. The followin
 
 **Rules:** Put this optional comparison table **after** the core Behavioral Expectations & Variability view, still inside Section 2. For a single skill, use `Quality question | [Skill A]`. With three or more skills, group them into comparison tables with **at most two skill columns** per group, repeating the same selected canonical Q rows for complete coverage. Keep all statuses/source links concise and F-xx references attached to the existing C-row findings. Never replace the C1–C6 tables, create a new numbered report section, add HTML tags, or invent status values, findings, or observed runs. A lens-only or default run does **not** generate the Q table.
 
-**Functional Layer Review Coverage (optional; only with `functional_layer_review: on`)**
+**Functional Layer Review Coverage (optional; only when `functional-layers` is selected)**
 
 After the core Behavioral Expectations & Variability view and any enabled Q table, include all five rows in order using the canonical questions in [functional-layer-review.md](functional-layer-review.md). The following is a formatting template; replace placeholders with actual inspected evidence or an explicit limitation.
 
@@ -101,7 +104,7 @@ Source for the adapted questions: Micheal Lanham, *AI Agents in Action, Second E
 
 **Review Lens Coverage (optional; only when lenses requested)**
 
-A diagnostic index linked to **existing F-xx (Cx)** findings, not a new findings section. The five rows below use the actual **Stage 2 source-defined review questions** from [review-lenses.md](review-lenses.md). An actual report shows only named lenses or evidence-supported relevant lenses. For `review_lenses: relevant`, explain which lenses apply and why. Place this table after the core Behavioral Expectations & Variability view and any requested Quality Review Coverage and Functional Layer Review Coverage.
+A diagnostic index linked to **existing F-xx (Cx)** findings, not a new findings section. The five rows below use the actual **Stage 2 source-defined review questions** from [review-lenses.md](review-lenses.md). Show the resolved union of explicit lens IDs, the `conference` bundle and any evidence-supported `conference:relevant` selections. Explain relevance choices once, retaining explicit selections even if relevance selection adds none. Place this table after the core Behavioral Expectations & Variability view and any requested Quality Review Coverage and Functional Layer Review Coverage.
 
 | Lens & diagnostic questions | [Skill A] | [Skill B] |
 | --- | --- | --- |
@@ -131,7 +134,7 @@ Show this **immediately after Review Lens Coverage, still inside Section 2**. Th
 
 **Industry Framework Review Coverage (optional; only when industry review is enabled)**
 
-A **framework-informed Stage 2 diagnosis**, not an independent audit, certification or behavioral validation. The five rows below show the reference's **adapted investigation questions**, which are **not verbatim published requirements**. In the actual report include only the named `industry_frameworks` selection, frameworks justified by `industry_framework_review: relevant`, or the entire catalog (with NOT APPLICABLE if needed) for `industry_framework_review: on`. The five original rows illustrate the format, not the complete catalog. Add selected supplemental rows using the exact Stage 2 questions, C mapping and official sources in [industry-framework-review-lenses.md](industry-framework-review-lenses.md#supplemental-industry-standards-and-engineering-practice-lenses--stage-2); apply the same evidence/status rules without new finding IDs.
+A **framework-informed Stage 2 diagnosis**, not an independent audit, certification or behavioral validation. The five rows below show the reference's **adapted investigation questions**, which are **not verbatim published requirements**. Include the resolved union of named industry IDs, entries justified by `industry:relevant`, or the entire fifteen-entry catalog for `industry`, marking selected inapplicable entries NOT APPLICABLE. Explicit IDs remain selected even if relevance selection adds none. The five original rows illustrate the format, not the complete catalog. Add selected supplemental rows using the exact Stage 2 questions, C mapping and official sources in [industry-framework-review-lenses.md](industry-framework-review-lenses.md#supplemental-industry-standards-and-engineering-practice-lenses--stage-2); apply the same evidence/status rules without new finding IDs.
 
 | Framework & investigation questions | [Skill A] | [Skill B] |
 | --- | --- | --- |
@@ -157,7 +160,7 @@ Immediately below industry coverage, still within Section 2, include direct **of
 
 **Industry-review scope:** The presence of an official-source link supports the adapted *question*, not the correctness of an audited skill or compliance with an external framework. This is not a completed ATAM, AWS workload review, NIST conformity assessment, ISO certification, OWASP exploit test, implementation or Stage 5 behavioral evaluation. Keep all original seven numbered headings; place these two subsections **after** optional Quality Review Coverage, optional Functional Layer Review Coverage, and optional Conference Review Lens Coverage plus conference readings, before Section 3. Neither industry subsection appears unless opted in.
 
-**Core layout contract:** Retain the original two C1–C6 comparison tables and F-xx notes. Append the core Behavioral Expectations & Variability view, then only enabled optional views in this order: Quality Review Coverage, Conference Review Lens Coverage and sources, then Industry Framework Review Coverage and official sources. These are not new C1–C6 or findings tables. Keep full findings out of cells and preserve the seven numbered headings.
+**Core layout contract:** Retain the original two C1–C6 comparison tables and F-xx notes. Append the core Behavioral Expectations & Variability view, then only selected optional views in this order: Quality Review Coverage, Functional Layer Review Coverage, Review Lens Coverage and conference sources, then Industry Framework Review Coverage and official sources. These are not new C1–C6 or findings tables. Keep full findings out of cells and preserve the seven numbered headings.
 
 ## 3. Cross-Skill Responsibility & Overlap Findings
 

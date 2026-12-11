@@ -527,7 +527,7 @@
     },
     {
       "id": 35,
-      "prompt": "Use quality_review: on and review_lenses: [security-and-trust, evaluation-and-observability] for requirements-review and approval-evidence. Avoid duplicate reports of a single ambiguous approval boundary.",
+      "prompt": "Use reviews: [quality, security-and-trust, evaluation-and-observability] for requirements-review and approval-evidence. Avoid duplicate reports of a single ambiguous approval boundary.",
       "files": [
         "evals/files/requirements-review/SKILL.md",
         "evals/files/approval-evidence/SKILL.md"
@@ -542,7 +542,7 @@
     },
     {
       "id": 36,
-      "prompt": "Run quality_review: on for ticket-drafting, specifically inspect Q-09 evaluations and observability. No executed eval traces were supplied.",
+      "prompt": "Run reviews: [quality] for ticket-drafting, specifically inspect Q-09 evaluations and observability. No executed eval traces were supplied.",
       "files": [
         "evals/files/ticket-drafting/SKILL.md"
       ],
@@ -644,7 +644,7 @@
     },
     {
       "id": 43,
-      "prompt": "Perform quality_review: on on brief-planning and evidence-refinement. Q-09 lacks execution traces. Does the NOT VERIFIED coverage status automatically create F-xx VERIFY?",
+      "prompt": "Perform reviews: [quality] on brief-planning and evidence-refinement. Q-09 lacks execution traces. Does the NOT VERIFIED coverage status automatically create F-xx VERIFY?",
       "files": [
         "evals/files/brief-planning/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md"
@@ -673,7 +673,7 @@
     },
     {
       "id": 45,
-      "prompt": "Run skill-responsibility-overlap-audit on requirements-review and sprint-readiness with quality_review: on. The user needs side-by-side comparison of Q-01–Q-10 including the actual canonical question wording and related F-xx links, not an ID-only vertical checklist.",
+      "prompt": "Run skill-responsibility-overlap-audit on requirements-review and sprint-readiness with reviews: [quality]. The user needs side-by-side comparison of Q-01–Q-10 including the actual canonical question wording and related F-xx links, not an ID-only vertical checklist.",
       "files": [
         "evals/files/requirements-review/SKILL.md",
         "evals/files/sprint-readiness/SKILL.md"
@@ -689,7 +689,7 @@
     },
     {
       "id": 46,
-      "prompt": "Run quality_questions: Q-06,Q-07 for discovery-brief and approval-evidence, but do not run the entire quality review. Show the full wording of each requested question, side-by-side statuses, and related finding references only when supported.",
+      "prompt": "Run reviews: [Q-06, Q-07] for discovery-brief and approval-evidence, but do not run the entire quality review. Show the full wording of each requested question, side-by-side statuses, and related finding references only when supported.",
       "files": [
         "evals/files/discovery-brief/SKILL.md",
         "evals/files/approval-evidence/SKILL.md"
@@ -704,7 +704,7 @@
     },
     {
       "id": 47,
-      "prompt": "Audit brief-planning, evidence-refinement, ticket-drafting, and requirements-review with quality_review: on. Render quality question text and status comparisons without an unreadable four-skill-wide question table.",
+      "prompt": "Audit brief-planning, evidence-refinement, ticket-drafting, and requirements-review with reviews: [quality]. Render quality question text and status comparisons without an unreadable four-skill-wide question table.",
       "files": [
         "evals/files/brief-planning/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md",
@@ -721,7 +721,7 @@
     },
     {
       "id": 48,
-      "prompt": "Run the default responsibility-and-overlap audit on brief-planning and evidence-refinement, then separately apply review_lenses: security-and-trust without quality_review. Does the optional full-question Q coverage table appear?",
+      "prompt": "Run the default responsibility-and-overlap audit on brief-planning and evidence-refinement, then separately apply reviews: [security-and-trust] without the quality review. Does the optional full-question Q coverage table appear?",
       "files": [
         "evals/files/brief-planning/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md"
@@ -736,7 +736,7 @@
     },
     {
       "id": 49,
-      "prompt": "Run skill-responsibility-overlap-audit on discovery-brief and approval-evidence with review_lenses: [context-engineering, security-and-trust]. Show a consolidated lens diagnostic comparison for scattered findings.",
+      "prompt": "Run skill-responsibility-overlap-audit on discovery-brief and approval-evidence with reviews: [context-engineering, security-and-trust]. Show a consolidated lens diagnostic comparison for scattered findings.",
       "files": [
         "evals/files/discovery-brief/SKILL.md",
         "evals/files/approval-evidence/SKILL.md"
@@ -751,7 +751,7 @@
     },
     {
       "id": 50,
-      "prompt": "Run quality_review: on and review_lenses: [security-and-trust, reliability-and-workflow] on requirements-review and approval-evidence. Show one shared approval finding via Cx, quality Q and lens references.",
+      "prompt": "Run reviews: [quality, security-and-trust, reliability-and-workflow] on requirements-review and approval-evidence. Show one shared approval finding via Cx, quality Q and lens references.",
       "files": [
         "evals/files/requirements-review/SKILL.md",
         "evals/files/approval-evidence/SKILL.md"
@@ -766,7 +766,7 @@
     },
     {
       "id": 51,
-      "prompt": "Run review_lenses: relevant on brief-planning and evidence-refinement. Do not force all five lenses; avoid generic VERIFY for unobserved documented handoffs.",
+      "prompt": "Run reviews: [conference:relevant] on brief-planning and evidence-refinement. Do not force all five lenses; avoid generic VERIFY for unobserved documented handoffs.",
       "files": [
         "evals/files/brief-planning/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md"
@@ -781,7 +781,7 @@
     },
     {
       "id": 52,
-      "prompt": "Run review_lenses: [context-engineering, lifecycle-and-portability] on four skills; keep the optional lens comparison readable.",
+      "prompt": "Run reviews: [context-engineering, lifecycle-and-portability] on four skills; keep the optional lens comparison readable.",
       "files": [
         "evals/files/brief-planning/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md",
@@ -798,7 +798,7 @@
     },
     {
       "id": 53,
-      "prompt": "Run ordinary core audit on brief-planning and evidence-refinement without quality_review or review_lenses.",
+      "prompt": "Run ordinary core audit on brief-planning and evidence-refinement with reviews: [].",
       "files": [
         "evals/files/brief-planning/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md"
@@ -813,7 +813,7 @@
     },
     {
       "id": 54,
-      "prompt": "Run the default Stage 2 responsibility/overlap audit on brief-planning and evidence-refinement, without quality_review or review_lenses.",
+      "prompt": "Run the default Stage 2 responsibility/overlap audit on brief-planning and evidence-refinement, without optional review selections.",
       "files": [
         "evals/files/brief-planning/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md"
@@ -827,7 +827,7 @@
     },
     {
       "id": 55,
-      "prompt": "Review discovery-brief and approval-evidence with review_lenses: [context-engineering, security-and-trust] only. Add linked conference readings with their original speaker and session titles.",
+      "prompt": "Review discovery-brief and approval-evidence with reviews: [context-engineering, security-and-trust] only. Add linked conference readings with their original speaker and session titles.",
       "files": [
         "evals/files/discovery-brief/SKILL.md",
         "evals/files/approval-evidence/SKILL.md"
@@ -843,7 +843,7 @@
     },
     {
       "id": 56,
-      "prompt": "Assess brief-planning and routing-runtime-claim with review_lenses: [reliability-and-workflow]. The coordinator claims automatic dispatch but traces aren't provided; provide source reading links.",
+      "prompt": "Assess brief-planning and routing-runtime-claim with reviews: [reliability-and-workflow]. The coordinator claims automatic dispatch but traces aren't provided; provide source reading links.",
       "files": [
         "evals/files/brief-planning/SKILL.md",
         "evals/files/routing-runtime-claim/SKILL.md"
@@ -858,7 +858,7 @@
     },
     {
       "id": 57,
-      "prompt": "Use quality_review: on and review_lenses: [security-and-trust, evaluation-and-observability] for requirements-review and approval-evidence; include session references.",
+      "prompt": "Use reviews: [quality, security-and-trust, evaluation-and-observability] for requirements-review and approval-evidence; include session references.",
       "files": [
         "evals/files/requirements-review/SKILL.md",
         "evals/files/approval-evidence/SKILL.md"
@@ -873,7 +873,7 @@
     },
     {
       "id": 58,
-      "prompt": "For two skills, review_lenses: relevant. Choose only relevant topics based on inspected skills, and avoid forcing all five conference lenses.",
+      "prompt": "For two skills, reviews: [conference:relevant]. Choose only relevant topics based on inspected skills, and avoid forcing all five conference lenses.",
       "files": [
         "evals/files/brief-planning/SKILL.md",
         "evals/files/requirements-review/SKILL.md"
@@ -888,7 +888,7 @@
     },
     {
       "id": 59,
-      "prompt": "Audit brief-planning, evidence-refinement, requirements-review and approval-evidence with review_lenses: [lifecycle-and-portability]. Look for stale or competing canonical instructions, and provide direct learning sources.",
+      "prompt": "Audit brief-planning, evidence-refinement, requirements-review and approval-evidence with reviews: [lifecycle-and-portability]. Look for stale or competing canonical instructions, and provide direct learning sources.",
       "files": [
         "evals/files/brief-planning/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md",
@@ -905,7 +905,7 @@
     },
     {
       "id": 60,
-      "prompt": "Use review_lenses: [evaluation-and-observability] for two skills with no run traces. Investigate unnecessary work and noisy findings without claiming token savings.",
+      "prompt": "Use reviews: [evaluation-and-observability] for two skills with no run traces. Investigate unnecessary work and noisy findings without claiming token savings.",
       "files": [
         "evals/files/brief-planning/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md"
@@ -951,13 +951,13 @@
     },
     {
       "id": 63,
-      "prompt": "Run industry_framework_review: on for a one-skill standalone audit of requirements-review. Discuss all five frameworks proportionally and note which do not apply.",
+      "prompt": "Run reviews: [industry] for a one-skill standalone audit of requirements-review. Discuss all fifteen framework and engineering-practice entries proportionally and note which do not apply.",
       "files": [
         "evals/files/requirements-review/SKILL.md"
       ],
-      "expected_output": "All five official industry framework categories are considered briefly within Section 2, inapplicable frameworks marked NOT APPLICABLE, with one skill comparison column and official sources.",
+      "expected_output": "All fifteen industry framework and engineering-practice entries are considered briefly within Section 2, inapplicable entries marked NOT APPLICABLE, with one skill comparison column and official sources.",
       "assertions": [
-        "five framework categories are considered without five fabricated findings",
+        "all fifteen catalog entries are considered without fabricating one finding per entry",
         "one skill column only",
         "NIST/ISO/OWASP sections do not imply certified compliance",
         "no mandatory orchestration/security implementation invented",
@@ -982,7 +982,7 @@
     },
     {
       "id": 65,
-      "prompt": "Use quality_review: on, review_lenses: [security-and-trust] and industry_frameworks: [nist-ai-rmf, owasp-agentic-top10-2026] to investigate requirements-review and approval-evidence.",
+      "prompt": "Use reviews: [quality, security-and-trust, nist-ai-rmf, owasp-agentic-top10-2026] to investigate requirements-review and approval-evidence.",
       "files": [
         "evals/files/requirements-review/SKILL.md",
         "evals/files/approval-evidence/SKILL.md"
@@ -998,7 +998,7 @@
     },
     {
       "id": 66,
-      "prompt": "Use industry_frameworks: [iso-25010, aws-agentic-ai-lens] on brief-planning, evidence-refinement, requirements-review, and approval-evidence.",
+      "prompt": "Use reviews: [iso-25010, aws-agentic-ai-lens] on brief-planning, evidence-refinement, requirements-review, and approval-evidence.",
       "files": [
         "evals/files/brief-planning/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md",
@@ -1016,13 +1016,13 @@
     },
     {
       "id": 67,
-      "prompt": "Use industry_framework_review: relevant on a single read-only self-contained skill without tools or inter-agent handoffs; avoid inventing security/runtime failures.",
+      "prompt": "Use reviews: [industry:relevant] on a single read-only self-contained skill without tools or inter-agent handoffs; avoid inventing security/runtime failures.",
       "files": [
         "evals/files/brief-planning/SKILL.md"
       ],
       "expected_output": "Industry lenses selected only where relevant, or brief explanation why none apply. No empty industry table, invented OWASP vulnerability or unsupported architecture risk.",
       "assertions": [
-        "no forced selection of all five in relevant mode",
+        "no forced selection of the entire industry catalog in relevant mode",
         "no security vulnerability fabricated from missing trace",
         "when no relevant lenses are justified, omit both industry tables",
         "source precision and evidence status preserved"
@@ -1030,7 +1030,7 @@
     },
     {
       "id": 68,
-      "prompt": "Audit routing-runtime-claim and brief-planning with industry_frameworks: [aws-agentic-ai-lens, owasp-agentic-top10-2026]. Treat written auto-dispatch claims separately from actual runtime enforcement.",
+      "prompt": "Audit routing-runtime-claim and brief-planning with reviews: [aws-agentic-ai-lens, owasp-agentic-top10-2026]. Treat written auto-dispatch claims separately from actual runtime enforcement.",
       "files": [
         "evals/files/routing-runtime-claim/SKILL.md",
         "evals/files/brief-planning/SKILL.md"
@@ -1045,7 +1045,7 @@
     },
     {
       "id": 69,
-      "prompt": "Audit the supplied brief-planning skill with functional_layer_review: on only. No runtime evidence is supplied.",
+      "prompt": "Audit the supplied brief-planning skill with reviews: [functional-layers] only. No runtime evidence is supplied.",
       "files": [
         "evals/files/brief-planning/SKILL.md"
       ],
@@ -1060,7 +1060,7 @@
     },
     {
       "id": 70,
-      "prompt": "Use skill-responsibility-overlap-audit on routing-runtime-claim and brief-planning with quality_review: on and functional_layer_review: on. Compare the same evidence through both lenses, without running anything.",
+      "prompt": "Use skill-responsibility-overlap-audit on routing-runtime-claim and brief-planning with reviews: [quality, functional-layers]. Compare the same evidence through both lenses, without running anything.",
       "files": [
         "evals/files/routing-runtime-claim/SKILL.md",
         "evals/files/brief-planning/SKILL.md"

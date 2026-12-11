@@ -111,22 +111,27 @@ A cross-cutting review of the existing six considerations, not an additional con
 
 The report classifies material expectations by type, variability (FIXED / FLEXIBLE / UNCLEAR), clarity, and evidence/enforcement. It distinguishes documented instructions from inspected controls and observed runtime evidence. Material gaps feed into Stage 3; no new contracts are approved and no tests are run here. See the [audit report template](skills/skill-responsibility-overlap-audit/references/report-template.md).
 
-**Optional reviews** (each can be enabled independently; off by default):
+**Optional reviews — one `reviews` list**
 
-- **Quality review** (`quality_review: on`) — Checks Q-01–Q-10 to assess skill quality, including purpose, activation, structure, workflow, contracts, security, evaluation readiness, and portability.
-- **Five functional layers** (`functional_layer_review: on`) — Review each skill through Persona, Tools & Actions, Reasoning & Planning, Knowledge & Memory, and Evaluation & Feedback using the [functional-layer questions](skills/skill-responsibility-overlap-audit/references/functional-layer-review.md). Cross-check core findings without duplicating them or requiring every layer inside a skill. Off by default, independent of other reviews.
-- **Conference-based review lenses** (`review_lenses: relevant`) — Applies relevant AgentCon/MCPCon insights to identify deeper issues in context engineering, reliability, security, observability, and lifecycle practices.
-- **Industry-framework and engineering-practices review** (`industry_framework_review: relevant`) — Assess applicable specification compliance, portability, interfaces, coordination, degrees of freedom, enforcement gaps, compatibility and evaluation readiness through the [expanded industry reference](skills/skill-responsibility-overlap-audit/references/industry-framework-review-lenses.md). This is read-only investigation, not contract design.
+Choose review groups or individual IDs in a single list. Omit `reviews` or use `reviews: []` for the core audit, including Behavioral Expectations & Variability. Optional reviews add questions to the same investigation; they do not invoke other skills or run evaluations.
 
-**Industry review selection (Stages 2 and 3; off by default)**
-
-| Option | Behavior |
+| Value in `reviews` | Scope |
 | --- | --- |
-| `industry_framework_review: relevant` | Select only source-relevant frameworks, standards and practices. |
-| `industry_framework_review: on` | Consider the entire catalog proportionally; mark inapplicable entries. |
-| `industry_frameworks: [design-by-contract, runtime-guardrails]` | Review only named IDs; overrides `on` or `relevant`. |
+| `quality` | All ten Q-01–Q-10 quality questions. |
+| `functional-layers` | All five AAIA functional-layer perspectives, with capability ownership and applicability. |
+| `conference` | All five existing conference-derived lenses. |
+| `industry` | All fifteen industry-framework and engineering-practice entries, considered proportionately. |
+| `conference:relevant` or `industry:relevant` | Select applicable entries from that catalog and explain the choice. |
+| An individual ID, such as `Q-06`, `context-engineering` or `design-by-contract` | Include exactly that question, lens or framework/practice. |
 
-The original five frameworks remain available. Supplemental IDs: `agent-skills-spec`, `mcp`, `a2a`, `json-schema`, `design-by-contract`, `workflow-patterns`, `degrees-of-freedom`, `runtime-guardrails`, `evaluation-driven-development`, `contract-versioning`. Stage 2 identifies current gaps and applicability; Stage 3 evaluates proposed contracts. A lens does not mandate adopting a technology or imply certification. Q/CQ and conference options are independent.
+```text
+Use skill-responsibility-overlap-audit on skills/first-skill and skills/second-skill.
+reviews: [functional-layers, context-engineering, industry:relevant]
+```
+
+Selections combine and duplicates count once: `reviews: [quality, Q-06]` includes Q-06 once. Explicitly named entries remain selected when combined with `:relevant`. The report identifies the resolved review scope, preserves the six considerations and seven sections, and consolidates shared concerns into existing F-xx findings.
+
+See the [review catalog](skills/skill-responsibility-overlap-audit/references/review-catalog.md) for all selectors, focused examples and selection rules. Detailed questions and source readings load only for selected review families. Existing flags remain [compatibility aliases](skills/skill-responsibility-overlap-audit/references/review-catalog.md#compatibility-with-existing-prompts) when `reviews` is absent; use one syntax per request.
 
 #### Stage 3 — Contract design
 
@@ -169,6 +174,16 @@ These checks fit the existing SC/IC dimensions and evidence/decisions fields, no
 - **Contract quality review** (`contract_quality_review: on`, or `quality_review: on`) — CQ-01–CQ-06, applied to proposed SC/IC cards.
 - **Conference-based review lenses** (`review_lenses: relevant`) — Selected design perspectives from conference guidance.
 - **Industry-framework and engineering-practices review** (`industry_framework_review: relevant`, `industry_framework_review: on`, or `industry_frameworks: [...]`) — Review proposed SC/IC agreements using the [Stage 3 industry catalog](skills/skill-contract-design/references/industry-framework-review-lenses.md), linking material issues to existing SC/IC, D-xx decisions and V-xx candidates. Do not force MCP/A2A, orchestration, rigid schemas or versioning. These design-mode options do not run in `implementation_alignment_review: on`.
+
+**Stage 3 industry review selection**
+
+| Option | Behavior |
+| --- | --- |
+| `industry_framework_review: relevant` | Select only source-relevant frameworks, standards and practices. |
+| `industry_framework_review: on` | Consider the entire catalog proportionally; mark inapplicable entries. |
+| `industry_frameworks: [design-by-contract, runtime-guardrails]` | Review only named IDs; overrides `on` or `relevant`. |
+
+The original five frameworks remain available. Supplemental IDs: `agent-skills-spec`, `mcp`, `a2a`, `json-schema`, `design-by-contract`, `workflow-patterns`, `degrees-of-freedom`, `runtime-guardrails`, `evaluation-driven-development`, `contract-versioning`. Stage 3 reviews proposed contracts; a lens does not mandate adopting a technology or imply certification. Contract-quality and conference options remain independent.
 
 **Checkpoint — Approve the design before implementation**
 
