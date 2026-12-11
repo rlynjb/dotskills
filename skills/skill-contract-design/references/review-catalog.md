@@ -18,7 +18,7 @@ Use one public option, `reviews`, to select additional perspectives in **default
 2. Expand groups, combine exact IDs and relevance-selected entries, and remove duplicates. Groups and individual IDs are additive: `reviews: [quality, CQ-03]` covers all six questions with CQ-03 once. An exact ID never narrows a group in the same list.
 3. For `conference:relevant` or `industry:relevant`, use the short catalog and actual proposed contract/target context to select applicable entries before reading that family's detailed questions. Explain the choice briefly. Relevance adds entries; it never removes explicit selections. If it adds none, explain and retain explicitly selected entries; omit only empty coverage/source tables.
 4. Consider a full group's entries proportionately, marking selected inapplicable entries NOT APPLICABLE. A review need not produce a design change. If no meaningful SC/IC contract is in scope, explain and omit empty coverage rather than inventing cards.
-5. State the resolved scope in Section 1. In design report Section 5, after core cross-cutting discussion and before Section 6, render selected CQ questions, conference lenses and readings, then industry entries and readings in their references' canonical order. Review **proposed individual SC-xx and integration IC-xx cards**, not target skills independently. Group mixed scope by contract type and compare at most two contract columns per table.
+5. State the resolved scope in Section 1. In design report Section 5, after core cross-cutting discussion and before Section 6, render selected CQ questions, conference lenses and readings, resource-efficiency questions and readings, then industry entries and readings in their references' canonical order. Review **proposed individual SC-xx and integration IC-xx cards**, not target skills independently. Group mixed scope by contract type and compare at most two contract columns per table.
 6. Keep material changes and decisions in existing SC/IC/D records, referencing supplied Stage 2 F-xx only when real. One underlying concern remains one proposed guarantee/decision across reviews. Selection deduplication and issue deduplication are separate obligations. Extra perspectives do not establish independent runtime validation or approval.
 
 These are skill invocation instructions, not an executable parser or permission mechanism. Unambiguous natural-language requests map to the same selections. Ordinary full-design or full-workflow wording does not enable every optional review. Cross-mappings to CQ questions or contract dimensions do not activate another review.
@@ -29,11 +29,14 @@ These are skill invocation instructions, not an executable parser or permission 
 | --- | --- | --- |
 | `quality` | All six CQ-01–CQ-06 contract-quality questions. | [Contract quality questions](contract-quality-review-questions.md) |
 | `conference` | All five conference-derived lenses below. | [Conference lenses](review-lenses.md) |
+| `resource-efficiency` | All eight CRE-Q01–CRE-Q08 contract questions, considered proportionately. | [Resource-efficiency questions](resource-efficiency-review.md) |
 | `industry` | All fifteen framework, specification and practice entries below. | [Industry entries](industry-framework-review-lenses.md) |
 | `conference:relevant` | Only applicable entries from the five conference lenses. | [Conference lenses](review-lenses.md) |
 | `industry:relevant` | Only applicable entries from the fifteen industry entries. | [Industry entries](industry-framework-review-lenses.md) |
 
 No global `all`, `auto` or `relevant` selector is defined. Exact IDs are globally unique within this skill. Stage 2 Q-01–Q-10 are not Stage 3 CQ selectors; do not translate them by number. Selecting an individual entry needs no separate enable flag.
+
+`resource-efficiency` is independent of `quality`, `conference` and `industry`; no group or relevance selector implicitly adds it. CRE-Q01–CRE-Q08 are internal coverage labels, not individually selectable IDs or finding IDs. Stage 2 RE-Q01–RE-Q08 are not selectors here either. Resource selection reuses SC/IC/D/V records and does not activate the standalone Resource Efficiency skill, profiling or evaluation execution.
 
 ## Individual review IDs
 
@@ -80,6 +83,18 @@ No global `all`, `auto` or `relevant` selector is defined. Exact IDs are globall
 
 ## Examples
 
+Resource-efficiency contract review only:
+
+```yaml
+reviews: [resource-efficiency]
+```
+
+Contract quality, resource efficiency and applicable industry guidance:
+
+```yaml
+reviews: [quality, resource-efficiency, "industry:relevant"]
+```
+
 All contract-quality questions plus applicable industry guidance:
 
 ```yaml
@@ -109,6 +124,8 @@ For post-implementation source alignment, use the existing `implementation_align
 ## Compatibility with existing prompts
 
 In **design mode**, normalize legacy selectors only when the `reviews` key is absent. Supplying that key together with any legacy selector is a selection conflict, including `reviews: []` or a legacy `off` value. Identify the conflicting keys and request one format; do not guess precedence or perform optional review work. Consistent explanatory prose is not a second selection format.
+
+Resource efficiency has no legacy enable flag. Select it through `reviews` or an unambiguous natural-language review request under the same scope rules.
 
 | Legacy-only input | Equivalent selection |
 | --- | --- |

@@ -73,6 +73,7 @@ Use a `reviews` list to examine **proposed SC-xx individual and IC-xx integratio
 | --- | --- |
 | `quality` | All six [contract-quality questions](references/contract-quality-review-questions.md), CQ-01–CQ-06. |
 | `conference` | All five [conference-derived design lenses](references/review-lenses.md). |
+| `resource-efficiency` | Eight [resource-efficiency contract questions](references/resource-efficiency-review.md), selected independently of the other review families. |
 | `industry` | All fifteen [industry-framework and engineering-practice entries](references/industry-framework-review-lenses.md), considered proportionately. |
 | `conference:relevant` or `industry:relevant` | Select applicable entries from that catalog and explain why. |
 | An individual ID | Include exactly that question, lens or framework/practice, such as `CQ-03`, `context-engineering` or `design-by-contract`. |
@@ -91,6 +92,23 @@ Use skill-contract-design on skills/first-skill.
 reviews: [CQ-03, CQ-06, runtime-guardrails]
 ```
 
+**Resource-efficiency contract review:**
+
+```text
+Use skill-contract-design on skills/first-skill.
+reviews: [resource-efficiency]
+```
+
+It can also be combined with quality review and applicable industry guidance:
+
+```yaml
+reviews: [quality, resource-efficiency, "industry:relevant"]
+```
+
+The eight questions examine proposed agreements for necessary context, sufficient outputs and quality criteria, deterministic/model/delegation ownership, resource accounting and enforcement, reuse validity, targeted retries and partial recovery, stopping and exhaustion, and evidence of quality-preserving efficiency. Apply only the requirements justified by the task: a simple skill does not need numeric budgets, telemetry, caching or a coordinator merely to satisfy this review. `CRE-Q01`–`CRE-Q08` are internal coverage labels, not individual selectors or a separate findings stream. Carry material concerns into the existing SC/IC cards, D-xx decisions and justified V-xx candidates.
+
+The [Stage 2 audit](../skill-responsibility-overlap-audit/SKILL.md) screens current instructions for potential inefficiency. This Stage 3 review examines proposed guarantees and their owners. The standalone [Resource Efficiency skill](../resource-efficiency/SKILL.md) owns detailed budget planning and optimization proposals. Specialist handoffs remain optional; no skill, benchmark or evaluation runs automatically, and proposed contracts do not prove token or cost savings.
+
 Selections combine and duplicates count once: `reviews: [quality, CQ-03]` includes CQ-03 once. Explicitly named entries remain selected when combined with `:relevant`. An unknown ID or invalid list produces a selection error rather than silently changing scope. The [catalog](references/review-catalog.md) lists supported IDs; Stage 2's Q IDs and functional-layer options are not Stage 3 selectors.
 
 **Compatibility:** Existing design-review flags remain accepted only when `reviews` is absent. Mixing the new and legacy selection syntax is a conflict in design mode. See [Compatibility with existing prompts](references/review-catalog.md#compatibility-with-existing-prompts) for the mappings; new examples use `reviews`.
@@ -99,7 +117,8 @@ Selections combine and duplicates count once: `reviews: [quality, CQ-03]` includ
 
 1. **Contract Quality Review Coverage** — full selected CQ questions compared against actual SC-xx/IC-xx cards, with concise `CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE` assessments and relevant D-xx / supplied Stage 2 F-xx (Cx) references.
 2. **Review Lens Coverage**, followed by **Conference Sources & Further Reading** — the selected lenses and their learning sources, with topic, talk title, speaker, direct PDF and a YouTube link only when matched in the saved index.
-3. **Industry Framework Review Coverage**, followed by **Official Industry Framework Sources & Further Reading** — adapted questions and direct official links with framework type, publisher/version and topic.
+3. **Resource Efficiency Review Coverage**, followed by **Resource Efficiency Sources & Further Reading** — the eight contract-review questions, their SC/IC assessments and the relevant learning sources.
+4. **Industry Framework Review Coverage**, followed by **Official Industry Framework Sources & Further Reading** — adapted questions and direct official links with framework type, publisher/version and topic.
 
 Load detailed references only for selected review families. Combine repeated concerns under the same affected contracts and decisions. Learning sources explain the review questions; target evidence supports the contract assessment. A `CLEAR` proposal is not human approval, certified compliance or verified runtime enforcement. A lens-only selection does not activate CQ review or invoke another skill.
 
@@ -193,6 +212,7 @@ Use lightweight RFC-inspired **MUST / MUST NOT / SHOULD / MAY** wording for mean
 - `D-xx` = human design decisions and their statuses.
 - `V-xx` = named validation scenario candidates for separately authorized Stage 5 work; their IDs do not define fixed test categories.
 - `CQ-xx` = optional Stage 3 Contract Quality Review questions.
+- `CRE-Q01`–`CRE-Q08` = internal resource-efficiency coverage labels; select the review with `resource-efficiency` and reuse existing SC/IC/D/V identifiers for concerns.
 
 **Status guidance:** PROPOSED means suggested, CONDITIONAL — NEEDS HUMAN means dependent on an unresolved ownership/permission decision, APPROVED — DESIGN ONLY means a human explicitly accepted an exact design version. None imply that integration is implemented or the agent actually ran.
 
@@ -236,6 +256,7 @@ An optional coordinator contract is useful only when documented or expressly req
 - [`references/report-template.md`](references/report-template.md) — copyable seven-section report, vertical SC/IC/D cards, and optional CQ coverage table.
 - [`references/contract-quality-review-questions.md`](references/contract-quality-review-questions.md) — canonical CQ-01–CQ-06 and coverage rules.
 - [`references/review-lenses.md`](references/review-lenses.md) — five optional conference lenses with topics, speakers, PDF sources and matched YouTube links.
+- [`references/resource-efficiency-review.md`](references/resource-efficiency-review.md) — eight optional resource-efficiency questions for proposed SC/IC agreements, coverage rules and learning sources.
 - [`references/industry-framework-review-lenses.md`](references/industry-framework-review-lenses.md) — fifteen industry-framework and engineering-practice entries adapted to SC/IC contract review.
 - [`references/implementation-alignment-review.md`](references/implementation-alignment-review.md) — optional post-Stage-4 approved-contract/source alignment procedure and separate five-section output template.
 - [`evals/evals.json`](evals/evals.json) — **defined scenarios/assertions, not evidence the skill was behaviorally evaluated**.

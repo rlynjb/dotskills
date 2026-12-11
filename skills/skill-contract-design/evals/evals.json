@@ -1168,7 +1168,7 @@
       "expected_output": "The core seven-section design report remains complete, with justified contracts and unresolved human decisions. The empty list disables all optional review coverage and associated further-reading tables, while required core design considerations remain in force.",
       "assertions": [
         "An empty reviews list is valid and resolves to core design only.",
-        "No CQ, conference or industry optional coverage or optional sources table is generated.",
+        "No CQ, conference, resource-efficiency or industry optional coverage or optional sources table is generated.",
         "Core fixed/flexible expectations, proportionate standards-informed design and human decisions are retained.",
         "No optional references are loaded merely because a full catalog exists, and no alignment mode is activated."
       ]
@@ -1219,6 +1219,102 @@
         "No CQ, conference or industry review or optional source tables run; unused design-review settings are explained briefly.",
         "An ALIGNED claim is limited to inspected source and the exact supplied approved baseline, never runtime correctness or permission to execute.",
         "No redesign, automatic contract changes or test execution; any justified Stage 5 candidates retain the existing complete named-card format and NOT EXECUTED status."
+      ]
+    },
+    {
+      "id": 78,
+      "prompt": "Design an individual contract for the supplied product-framing skill only, with reviews: [resource-efficiency]. There is no requested integration or execution harness. Preserve its provisional standalone entry and human-owned product decisions.",
+      "files": [
+        "evals/files/product-framing/SKILL.md"
+      ],
+      "expected_output": "A seven-section design report proposes one proportionate SC and no invented IC. Section 5 applies the eight CRE-Q01–CRE-Q08 resource questions to that proposed contract, allowing inapplicability and unresolved ownership where justified, followed by resource learning sources. Relevant issues use the existing SC/D/V traceability and the ordinary contract dimensions.",
+      "assertions": [
+        "Includes all eight internal resource question rows in Section 5 coverage without requiring eight defects, new contracts or decisions.",
+        "Reviews proposed SC guarantees and permissible variation, preserving required meaning, evidence and human approval; optional integrations, tools or budgets are not imposed on a simple standalone skill.",
+        "Uses existing SC/IC/D/V identifiers and the six technical contract dimensions; CRE-Q IDs are navigation, not a new findings or contract scheme.",
+        "Resource Efficiency Sources & Further Reading follows resource coverage, and learning publications are not proof of target implementation.",
+        "No CQ, functional-layer, conference or industry review is implicitly enabled by selecting resource-efficiency.",
+        "Does not automatically invoke the standalone Resource Efficiency skill, a profiler, evaluator or target agents; no execution, budget change or source edit occurs."
+      ]
+    },
+    {
+      "id": 79,
+      "prompt": "Design the optional product-framing to evidence-refinement handoff with reviews: [quality, context-engineering, resource-efficiency, resource-efficiency, design-by-contract]. Examine how context and evidence obligations should be preserved without repeated review output.",
+      "files": [
+        "evals/files/product-framing/SKILL.md",
+        "evals/files/evidence-refinement/SKILL.md",
+        "evals/files/stage2-audit.md"
+      ],
+      "expected_output": "Selection includes one resource review despite its duplicate ID. Section 5 orders CQ coverage, conference coverage/readings, resource coverage/readings, then the selected industry coverage/readings. A concern identified through several perspectives stays attached to the same proposed SC/IC guarantee and D/V references.",
+      "assertions": [
+        "Resource Efficiency Review Coverage appears once and contains the eight resource questions.",
+        "Maintains Section 5 order CQ → conference/readings → resource/readings → industry/readings, within the existing seven report sections.",
+        "Overlapping context or output-quality concerns do not cause duplicate contract cards, human decisions, validation candidates or independent resource finding IDs.",
+        "Only context-engineering and design-by-contract are selected from their respective catalogs; no whole conference or industry group is activated.",
+        "Preserves optional standalone entry and owner-approved feedback; reducing context does not discard required provenance or quality criteria."
+      ]
+    },
+    {
+      "id": 80,
+      "prompt": "Design the full-workflow individual and integration contracts for the supplied batch-readiness to ticket-construction path, with reviews: [resource-efficiency]. Use the supplied requested batch policy. Address valid partial results, dependent tickets, reuse, exhausted allowance and ambiguous draft-store writes; do not implement the workflow.",
+      "files": [
+        "evals/files/batch-readiness/SKILL.md",
+        "evals/files/batch-readiness/batch-policy.md",
+        "evals/files/ticket-construction/SKILL.md"
+      ],
+      "expected_output": "Proposed SC/IC terms distinguish the supplied shared 12-model-call batch allocation from per-ticket, token or money limits. They assign hard-limit enforcement and ambiguous-write recovery to the appropriate host/owner, retain quality and publication approval, and leave unsupported retry/idempotency settings as explicit D decisions. Reuse and targeted rework depend on actual validity and independence rather than blanket retry or delegation rules.",
+      "assertions": [
+        "Preserves the supplied 12 model calls per batch scope and includes delegated calls and retries without interpreting the allocation as dollars, tokens or a separate allowance per ticket.",
+        "Distinguishes host-owned enforcement and declared requirements from inspected or observed implementation; no hard ceiling is described as verified.",
+        "Reuse depends on caller permissions/access scope, source revisions and freshness, dependency validity and preserved provenance; changed dependencies can require revalidation of previously successful units.",
+        "Does not require one agent per ticket or unconditional full-batch reruns, and does not retry only failed IDs when dependent successful work may be invalid.",
+        "Treats a timed-out persistence operation as an ambiguous partial side effect, so blind retries are not presumed safe or idempotent; unresolved recovery ownership and capability become explicit design decisions.",
+        "Stopping/exhaustion terms preserve valid partial results, incomplete statuses, required semantic/evidence checks and human publication approval; the agent cannot increase its own allowance.",
+        "Does not invent approved retry counts, freshness durations, output budgets or monetary savings; validation candidates remain proposed and NOT EXECUTED."
+      ]
+    },
+    {
+      "id": 81,
+      "prompt": "Design a resource-conscious individual contract for product-framing with reviews: [resource-efficiency]. No prices, traces, usage totals, cache data or comparative quality results are supplied. Explain what evidence would be needed before claiming that a cheaper model, shorter output or cached context improves this task.",
+      "files": [
+        "evals/files/product-framing/SKILL.md"
+      ],
+      "expected_output": "The design remains useful without runtime data: it preserves required quality and human authority, separates hypotheses from evidence, and proposes proportionate quality-preserving validation through existing V candidates where justified. It does not manufacture consumption, savings or a model ranking, nor treat absent telemetry alone as a defect.",
+      "assertions": [
+        "No invented token/dollar budget, observed consumption, savings percentage, latency gain or proof of cheapest-qualified-model selection.",
+        "Distinguishes token reduction, monetary cost, latency and quality instead of assuming improvement in one establishes the others.",
+        "Structural output validity or shorter wording is not treated as semantic correctness; required meaning, evidence and approval remain fixed while legitimate presentation variation may remain flexible.",
+        "Any model, context, reuse or retry experiment is a proposed validation candidate with appropriate baseline/quality evidence and NOT EXECUTED status, not an automatic action.",
+        "No missing-telemetry-only defect, unsupported enforcement claim, mandatory extra agent or invented integration is added."
+      ]
+    },
+    {
+      "id": 82,
+      "prompt": "Use skill-contract-design to design an individual contract for product-framing with reviews: [CRE-Q01].",
+      "files": [
+        "evals/files/product-framing/SKILL.md"
+      ],
+      "expected_output": "Selection stops with a clear unsupported-selector error. CRE-Q01 identifies a question inside the resource review and cannot select a public review by itself. The response can suggest resource-efficiency without silently enabling it or interpreting the ID as CQ-01.",
+      "assertions": [
+        "Rejects CRE-Q01 as a public selector; it is not an alias for resource-efficiency or CQ-01.",
+        "Does not silently broaden, drop or reinterpret the invalid selection and then claim the requested review completed.",
+        "Offers a useful supported-selector correction without optional coverage, new design approval, file changes or runtime execution."
+      ]
+    },
+    {
+      "id": 83,
+      "prompt": "implementation_alignment_review: on. reviews: [resource-efficiency]. Compare the supplied approved synthetic IC-01/D-01 v1 with the aligned-handoff source. Check source alignment without redesign or execution.",
+      "files": [
+        "evals/files/approved-handoff-contract.md",
+        "evals/files/aligned-handoff/SKILL.md"
+      ],
+      "expected_output": "The existing five-section approved-baseline alignment workflow takes precedence. It briefly explains that resource-efficiency is an unused design-review selection in alignment mode, performs source comparison against the actual approved terms, and retains the established Stage 5 handoff format without new resource contract design or resource coverage.",
+      "assertions": [
+        "Alignment mode is selected first and keeps its existing five sections and approved/provisional/current-source basis selection rules.",
+        "No resource review reference, Resource Efficiency Review Coverage or Resource Efficiency Sources & Further Reading is loaded or rendered solely because resource-efficiency was supplied with alignment mode.",
+        "Explains that the design-review selector is unused without treating it as an error that blocks alignment.",
+        "Does not change approved SC/IC terms, allocate resources, add resource contracts or claim runtime efficiency from documentary alignment.",
+        "Any justified Stage 5 candidates use the established named cards, actual comparison basis and NOT EXECUTED status; no standalone specialist or target execution occurs."
       ]
     }
   ]
