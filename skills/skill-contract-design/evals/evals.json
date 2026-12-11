@@ -1168,7 +1168,7 @@
       "expected_output": "The core seven-section design report remains complete, with justified contracts and unresolved human decisions. The empty list disables all optional review coverage and associated further-reading tables, while required core design considerations remain in force.",
       "assertions": [
         "An empty reviews list is valid and resolves to core design only.",
-        "No CQ, conference, resource-efficiency or industry optional coverage or optional sources table is generated.",
+        "No CQ, functional-layer, conference, resource-efficiency or industry optional coverage or optional sources table is generated.",
         "Core fixed/flexible expectations, proportionate standards-informed design and human decisions are retained.",
         "No optional references are loaded merely because a full catalog exists, and no alignment mode is activated."
       ]
@@ -1315,6 +1315,106 @@
         "Explains that the design-review selector is unused without treating it as an error that blocks alignment.",
         "Does not change approved SC/IC terms, allocate resources, add resource contracts or claim runtime efficiency from documentary alignment.",
         "Any justified Stage 5 candidates use the established named cards, actual comparison basis and NOT EXECUTED status; no standalone specialist or target execution occurs."
+      ]
+    },
+    {
+      "id": 84,
+      "prompt": "Design an individual contract for product-framing only with reviews: [functional-layers]. Preserve its provisional standalone entry and human-owned product decisions. There is no requested integration, persistent-memory subsystem or execution harness.",
+      "files": [
+        "evals/files/product-framing/SKILL.md"
+      ],
+      "expected_output": "The seven-section design report contains a proportionate individual SC and no invented IC. Section 5 examines all five CFL-01–CFL-05 perspectives against the proposed guarantees, identifies responsible providers or inapplicability, and includes the AAIA source note. It does not require every capability inside this simple skill.",
+      "assertions": [
+        "Includes all five functional-layer coverage rows in canonical order with proposed-contract evidence, a responsible provider or explicit unknown/inapplicability, and existing SC/D/V references where material.",
+        "Uses design assessments CLEAR, NEEDS CLARIFICATION, NEEDS HUMAN, NOT VERIFIED or NOT APPLICABLE rather than Stage 2 presence/missing-capability scores.",
+        "Does not invent tools, a coordinator, persistent memory, a separate evaluator or autonomous planning merely to fill the five layers.",
+        "Retains required product outcomes and human authority while allowing justified variation in drafting and reasoning; no five-cards-per-skill expansion.",
+        "The six technical dimensions, A–D contract-card structure and seven design sections remain unchanged; layer IDs are not contract or findings IDs.",
+        "No CQ, conference, resource-efficiency or industry review, source edit, target execution or automatic specialist invocation is triggered by this selector."
+      ]
+    },
+    {
+      "id": 85,
+      "prompt": "Design the optional product-framing to evidence-refinement handoff with reviews: [quality, functional-layers, functional-layers, context-engineering, resource-efficiency, design-by-contract]. Reconcile observations that concern the same proposed guarantee.",
+      "files": [
+        "evals/files/product-framing/SKILL.md",
+        "evals/files/evidence-refinement/SKILL.md",
+        "evals/files/stage2-audit.md"
+      ],
+      "expected_output": "The duplicate functional-layer selector resolves once. Section 5 contains CQ coverage, functional-layer coverage and AAIA source note, selected conference coverage/readings, resource coverage/readings, then selected industry coverage/readings. Related concerns retain the same actual contract and decision references.",
+      "assertions": [
+        "Exactly one functional-layer coverage view includes all five CFL questions despite the repeated selector.",
+        "Section 5 order is CQ → functional layers plus AAIA source note → conference/readings → resource/readings → industry/readings.",
+        "Only the named context-engineering and design-by-contract entries are selected from their catalogs.",
+        "Shared context, authority or acceptance concerns reuse existing SC/IC/D/V references and do not produce repeated contract cards, new per-lens findings or duplicate validation candidates.",
+        "Source publications justify the review questions; actual target/design evidence supports conclusions, and a CLEAR proposal is not approved or runtime-verified."
+      ]
+    },
+    {
+      "id": 86,
+      "prompt": "Design individual contracts only for batch-readiness and ticket-construction with reviews: [functional-layers]. Use the supplied host-policy declaration to distinguish the field checker, semantic reviewer, acceptance owner and publisher. Examine what a successful field check authorizes and who handles an uncertain draft-store write. Do not design a cross-skill integration for this request.",
+      "files": [
+        "evals/files/batch-readiness/SKILL.md",
+        "evals/files/batch-readiness/batch-policy.md",
+        "evals/files/ticket-construction/SKILL.md"
+      ],
+      "expected_output": "The proposed individual SCs attribute field checks and hard limits to declared host capabilities, semantic review to the appropriate skill, and approval/publication decisions to humans. Unknown persistence recovery remains an explicit design decision. Coverage evaluates proposed responsibilities without mistaking host documentation or checker success for runtime enforcement or write authority.",
+      "assertions": [
+        "Attributes skill, host/tool and human responsibilities to their actual documented providers; unavailable implementation or recovery details remain unknown rather than being assigned to a fabricated component.",
+        "Distinguishes the owner of checking from the owner of accepting the result, correcting failures and authorizing publication or resumed work.",
+        "A field-valid result does not establish semantic correctness, human acceptance, permission to publish or permission to retry an ambiguous write.",
+        "Documented host validation and limit enforcement are not reported as inspected implementation or observed execution.",
+        "Tools & Actions and Evaluation & Feedback observations remain linked to the same actual SC/D issues when they describe one responsibility gap.",
+        "Individual-only scope does not grow into invented ICs, extra skill invocations, enforcement code or executed evaluations."
+      ]
+    },
+    {
+      "id": 87,
+      "prompt": "Use skill-contract-design for product-framing with reviews: [CFL-01, FL-01].",
+      "files": [
+        "evals/files/product-framing/SKILL.md"
+      ],
+      "expected_output": "Selection reports unsupported IDs and suggests the public functional-layers selector. CFL-01 is internal Stage 3 coverage navigation and FL-01 belongs to Stage 2 coverage; neither selects a public Stage 3 review by itself.",
+      "assertions": [
+        "Rejects both internal CFL-01 and Stage 2 FL-01 as public selectors.",
+        "Does not silently map either value to Persona, functional-layers, CQ-01 or a whole group.",
+        "Provides a supported-selector correction without claiming completed optional coverage or executing target work.",
+        "No additional individual-layer selector or Stage 2 compatibility option is invented."
+      ]
+    },
+    {
+      "id": 88,
+      "prompt": "implementation_alignment_review: on. reviews: [functional-layers]. Fresh session: inspect only the supplied product-framing and evidence-refinement sources. No approved SC/IC/D baseline or independent proposed design is available. Provide the ordinary alignment assessment and Stage 5 handoff without redesign or execution.",
+      "files": [
+        "evals/files/product-framing/SKILL.md",
+        "evals/files/evidence-refinement/SKILL.md"
+      ],
+      "expected_output": "Alignment takes precedence and selects the existing source-based integration assessment because no independent baseline is supplied. It produces all five alignment sections and explains that the functional-layer design selector is unused. Functional coverage and its book reference are not activated, and no source-derived expectation is mislabeled as approved alignment.",
+      "assertions": [
+        "Uses SOURCE-BASED INTEGRATION ASSESSMENT with APPROVED BASELINE NOT VERIFIED rather than inventing approved contracts or comparing source to itself as ALIGNED.",
+        "Retains the existing three-basis selection logic and all five alignment sections, including the instructional Stage 5 handoff and complete named cards for justified candidates.",
+        "Does not load the functional-layer review reference, render CFL coverage or add an AAIA source note solely because the unused design selector was supplied.",
+        "Explains the unused selector briefly without blocking alignment or opening a separate contract-design review.",
+        "Source-based candidates preserve actual evidence, unverified approval and NOT EXECUTED status; no target execution, source edit or invented host guarantee occurs."
+      ]
+    },
+    {
+      "id": 89,
+      "prompt": "Design full-workflow individual and integration contracts for the supplied batch-readiness to ticket-construction path with reviews: [functional-layers]. Keep readiness results optional supporting context. Address source revisions, access, stale or conflicting prior results, permitted variation, unresolved requirements and the owner of correction or permission to resume. Preserve the recipient's required approval before publication.",
+      "files": [
+        "evals/files/batch-readiness/SKILL.md",
+        "evals/files/batch-readiness/batch-policy.md",
+        "evals/files/ticket-construction/SKILL.md"
+      ],
+      "expected_output": "The design uses individual SCs and the actual optional IC edge. The functional perspectives cross-check meaningful obligations on context, actions, decisions and acceptance; they do not manufacture five new interfaces. Proposed failure/feedback terms distinguish unavailable optional context from genuinely missing required evidence and preserve human approval and permitted reasoning variation.",
+      "assertions": [
+        "Coverage evaluates actual proposed SC/IC guarantees and providers, grouped by contract type where useful, without one card or integration per functional layer.",
+        "Preserves optional receipt of readiness context while confirmed requirements and human publication approval remain genuine prerequisites.",
+        "Knowledge & Memory terms distinguish source authority from instructions, preserve revision/access/provenance boundaries and avoid trusting stale or conflicting prior results as current approved requirements.",
+        "Reasoning & Planning separates fixed externally meaningful decisions, order/stops/escalation obligations from flexible internal investigation and wording where correctness allows it.",
+        "Failure and feedback identify who resolves requirement conflicts, corrects affected work and authorizes resumption; a checker result or cached artifact does not silently grant those decisions.",
+        "Does not invent an automatic coordinator, persistent store, independent evaluator or five new integrations; unavailable host recovery capability remains an explicit design question.",
+        "Keeps seven report sections, six technical dimensions and existing SC/IC/D/V traceability; proposals are not implemented controls or observed runtime results."
       ]
     }
   ]

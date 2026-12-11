@@ -1,6 +1,6 @@
 # Resource Efficiency Review — Stage 3
 
-Load only in **design mode** when the resolved `reviews` selection includes `resource-efficiency`. Use the [review catalog](review-catalog.md) for selection rules. This is an independent optional review; `quality`, `conference`, `industry` and their relevance selectors do not activate it. Choose the operating mode first: implementation alignment ignores design-review selections and does not load this reference.
+Load only in **design mode** when the resolved `reviews` selection includes `resource-efficiency`. Use the [review catalog](review-catalog.md) for selection rules. This is an independent optional review; `quality`, `functional-layers`, `conference`, `industry` and the available relevance selectors do not activate it. Choose the operating mode first: implementation alignment ignores design-review selections and does not load this reference.
 
 Review whether **proposed individual SC-xx and integration IC-xx contracts** define proportionate resource obligations, execution choices, ownership and failure behavior while preserving required quality and authority. Apply the Resource Efficiency skill's COST model—Constrain, Optimize, Select, Track—to externally meaningful agreements. Do not prescribe an agent's private reasoning process or turn every optimization idea into a mandatory contract term.
 
@@ -48,12 +48,12 @@ Consider all eight questions in order. **CRE-Q01–CRE-Q08 are coverage identifi
 ## Coverage and report placement
 
 1. Identify `resource-efficiency` in Section 1's resolved optional-review scope. Preserve the four design steps, six contract dimensions, A–D card structure and seven design-report sections.
-2. In **Section 5 — Cross-Cutting Guarantees & Trade-offs**, after core discussion and any selected CQ and conference coverage/readings, and before industry coverage/readings, include **Resource Efficiency Review Coverage (optional)**.
+2. In **Section 5 — Cross-Cutting Guarantees & Trade-offs**, after core discussion and any selected CQ coverage, functional-layer coverage/AAIA source note and conference coverage/readings, and before industry coverage/readings, include **Resource Efficiency Review Coverage (optional)**.
 3. Use `Contract question & dimension mapping | [SC-xx or IC-xx — actual contract]`. Include the full eight canonical questions in the first column with IDs and dimension mappings. Compare one or two actual contract columns at a time; group SC and IC coverage separately and repeat rows in pairs for larger scopes. Do not create cards, obligations or artificial issues to fill the table.
 4. Each cell contains a concise **CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE** design assessment, a specific reason, inspected target evidence or its limitation, and actual SC/IC/D references when material. Keep explanations and proposed revisions in the existing cards. Use one physical Markdown line per row and no HTML breaks or lists inside cells. Mark an irrelevant mechanism NOT APPLICABLE with a reason; absence of measured savings alone does not make an otherwise clear proposal defective.
 5. Immediately below, include **Resource Efficiency Sources & Further Reading (optional)** using `Question / topic | Source and section | Publisher link`. Choose 1–3 relevant sources from the table below, consolidating repeated chapters and including an AAIA reference. Learning sources support the questions; target source supports the assessment. Do not fetch whole books or load unrelated skills simply to reproduce these links.
 
-Omit both resource subsections when unselected. If no meaningful contract can be proposed from the available scope/evidence, explain and omit empty coverage; do not invent cards. Selection alone does not activate CQ, conference or industry review, a separate optimization report, implementation alignment or runtime validation.
+Omit both resource subsections when unselected. If no meaningful contract can be proposed from the available scope/evidence, explain and omit empty coverage; do not invent cards. Selection alone does not activate CQ, functional-layer, conference or industry review, a separate optimization report, implementation alignment or runtime validation.
 
 ## Sources and further reading
 

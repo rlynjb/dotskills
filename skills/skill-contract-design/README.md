@@ -72,6 +72,7 @@ Use a `reviews` list to examine **proposed SC-xx individual and IC-xx integratio
 | Value in `reviews` | What it adds |
 | --- | --- |
 | `quality` | All six [contract-quality questions](references/contract-quality-review-questions.md), CQ-01–CQ-06. |
+| `functional-layers` | All five [AAIA functional-layer perspectives](references/functional-layer-review.md), applied to proposed SC/IC guarantees and their providers. |
 | `conference` | All five [conference-derived design lenses](references/review-lenses.md). |
 | `resource-efficiency` | Eight [resource-efficiency contract questions](references/resource-efficiency-review.md), selected independently of the other review families. |
 | `industry` | All fifteen [industry-framework and engineering-practice entries](references/industry-framework-review-lenses.md), considered proportionately. |
@@ -92,6 +93,31 @@ Use skill-contract-design on skills/first-skill.
 reviews: [CQ-03, CQ-06, runtime-guardrails]
 ```
 
+**Functional-layer contract review:**
+
+```text
+Use skill-contract-design on skills/first-skill.
+reviews: [functional-layers]
+```
+
+Combine it with resource-efficiency review when both are useful:
+
+```yaml
+reviews: [functional-layers, resource-efficiency]
+```
+
+| Internal coverage label | Functional layer |
+| --- | --- |
+| `CFL-01` | Persona |
+| `CFL-02` | Tools & Actions |
+| `CFL-03` | Reasoning & Planning |
+| `CFL-04` | Knowledge & Memory |
+| `CFL-05` | Evaluation & Feedback |
+
+These perspectives examine proposed SC/IC guarantees: who provides the capability and holds authority; required input, context and state validity; permitted variation; failure and stopping behavior; and acceptance/correction ownership. A provider may be a skill, script, tool, host, another component, a human, shared or unknown. These are functional perspectives, not execution steps or another engineering stage; every skill need not implement all five internally. `CFL-01`–`CFL-05` label coverage only, not public selectors or findings. Carry material concerns into existing SC/IC cards, D-xx decisions and justified V-xx candidates.
+
+The layer names come from Micheal Lanham's [*AI Agents in Action, Second Edition* (Manning)](https://livebook.manning.com/book/ai-agents-in-action-second-edition/chapter-1/72); the contract questions are DotSkills adaptations. Functional-layer review stays off unless selected, loads its own reference only when selected and does not activate other reviews or invoke another skill.
+
 **Resource-efficiency contract review:**
 
 ```text
@@ -109,16 +135,17 @@ The eight questions examine proposed agreements for necessary context, sufficien
 
 The [Stage 2 audit](../skill-responsibility-overlap-audit/SKILL.md) screens current instructions for potential inefficiency. This Stage 3 review examines proposed guarantees and their owners. The standalone [Resource Efficiency skill](../resource-efficiency/SKILL.md) owns detailed budget planning and optimization proposals. Specialist handoffs remain optional; no skill, benchmark or evaluation runs automatically, and proposed contracts do not prove token or cost savings.
 
-Selections combine and duplicates count once: `reviews: [quality, CQ-03]` includes CQ-03 once. Explicitly named entries remain selected when combined with `:relevant`. An unknown ID or invalid list produces a selection error rather than silently changing scope. The [catalog](references/review-catalog.md) lists supported IDs; Stage 2's Q IDs and functional-layer options are not Stage 3 selectors.
+Selections combine and duplicates count once: `reviews: [quality, CQ-03]` includes CQ-03 once. Explicitly named entries remain selected when combined with `:relevant`. An unknown ID or invalid list produces a selection error rather than silently changing scope. The [catalog](references/review-catalog.md) lists supported IDs. Stage 2's `Q-01`–`Q-10` and `FL-01`–`FL-05` IDs are not Stage 3 selectors; select the full functional-layer review with `functional-layers`.
 
 **Compatibility:** Existing design-review flags remain accepted only when `reviews` is absent. Mixing the new and legacy selection syntax is a conflict in design mode. See [Compatibility with existing prompts](references/review-catalog.md#compatibility-with-existing-prompts) for the mappings; new examples use `reviews`.
 
 **Report output:** Keep the same six contract dimensions, A–D card structure, four-step design workflow and seven report sections. Inside **Section 5 — Cross-Cutting Guarantees & Trade-offs**, show only selected coverage in this order:
 
 1. **Contract Quality Review Coverage** — full selected CQ questions compared against actual SC-xx/IC-xx cards, with concise `CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE` assessments and relevant D-xx / supplied Stage 2 F-xx (Cx) references.
-2. **Review Lens Coverage**, followed by **Conference Sources & Further Reading** — the selected lenses and their learning sources, with topic, talk title, speaker, direct PDF and a YouTube link only when matched in the saved index.
-3. **Resource Efficiency Review Coverage**, followed by **Resource Efficiency Sources & Further Reading** — the eight contract-review questions, their SC/IC assessments and the relevant learning sources.
-4. **Industry Framework Review Coverage**, followed by **Official Industry Framework Sources & Further Reading** — adapted questions and direct official links with framework type, publisher/version and topic.
+2. **Functional Layer Review Coverage** — the five perspectives assessed against proposed SC/IC guarantees and providers, followed by a brief AAIA source note with publisher attribution; no separate source table is required.
+3. **Review Lens Coverage**, followed by **Conference Sources & Further Reading** — the selected lenses and their learning sources, with topic, talk title, speaker, direct PDF and a YouTube link only when matched in the saved index.
+4. **Resource Efficiency Review Coverage**, followed by **Resource Efficiency Sources & Further Reading** — the eight contract-review questions, their SC/IC assessments and the relevant learning sources.
+5. **Industry Framework Review Coverage**, followed by **Official Industry Framework Sources & Further Reading** — adapted questions and direct official links with framework type, publisher/version and topic.
 
 Load detailed references only for selected review families. Combine repeated concerns under the same affected contracts and decisions. Learning sources explain the review questions; target evidence supports the contract assessment. A `CLEAR` proposal is not human approval, certified compliance or verified runtime enforcement. A lens-only selection does not activate CQ review or invoke another skill.
 
@@ -212,6 +239,7 @@ Use lightweight RFC-inspired **MUST / MUST NOT / SHOULD / MAY** wording for mean
 - `D-xx` = human design decisions and their statuses.
 - `V-xx` = named validation scenario candidates for separately authorized Stage 5 work; their IDs do not define fixed test categories.
 - `CQ-xx` = optional Stage 3 Contract Quality Review questions.
+- `CFL-01`–`CFL-05` = internal functional-layer coverage labels; select the review with `functional-layers` and reuse existing SC/IC/D/V identifiers for concerns.
 - `CRE-Q01`–`CRE-Q08` = internal resource-efficiency coverage labels; select the review with `resource-efficiency` and reuse existing SC/IC/D/V identifiers for concerns.
 
 **Status guidance:** PROPOSED means suggested, CONDITIONAL — NEEDS HUMAN means dependent on an unresolved ownership/permission decision, APPROVED — DESIGN ONLY means a human explicitly accepted an exact design version. None imply that integration is implemented or the agent actually ran.
@@ -255,6 +283,7 @@ An optional coordinator contract is useful only when documented or expressly req
 - [`references/contract-design-guide.md`](references/contract-design-guide.md) — six relevant contract dimensions, explanations and trade-off questions.
 - [`references/report-template.md`](references/report-template.md) — copyable seven-section report, vertical SC/IC/D cards, and optional CQ coverage table.
 - [`references/contract-quality-review-questions.md`](references/contract-quality-review-questions.md) — canonical CQ-01–CQ-06 and coverage rules.
+- [`references/functional-layer-review.md`](references/functional-layer-review.md) — five optional AAIA functional-layer perspectives for proposed SC/IC guarantees, provider ownership and coverage rules.
 - [`references/review-lenses.md`](references/review-lenses.md) — five optional conference lenses with topics, speakers, PDF sources and matched YouTube links.
 - [`references/resource-efficiency-review.md`](references/resource-efficiency-review.md) — eight optional resource-efficiency questions for proposed SC/IC agreements, coverage rules and learning sources.
 - [`references/industry-framework-review-lenses.md`](references/industry-framework-review-lenses.md) — fifteen industry-framework and engineering-practice entries adapted to SC/IC contract review.

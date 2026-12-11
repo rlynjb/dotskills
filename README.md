@@ -186,6 +186,7 @@ Select review groups or exact question, lens and framework IDs for the proposed 
 | Value in `reviews` | Scope |
 | --- | --- |
 | `quality` | All six contract-quality questions, CQ-01–CQ-06. |
+| `functional-layers` | All five [AAIA functional-layer perspectives](skills/skill-contract-design/references/functional-layer-review.md), applied to proposed SC/IC guarantees and their providers. |
 | `conference` | All five conference-derived design lenses. |
 | `resource-efficiency` | Eight [resource-efficiency contract questions](skills/skill-contract-design/references/resource-efficiency-review.md), applied to proposed SC/IC agreements. |
 | `industry` | All fifteen industry-framework and engineering-practice entries, considered proportionately. |
@@ -194,14 +195,16 @@ Select review groups or exact question, lens and framework IDs for the proposed 
 
 ```text
 Use skill-contract-design on skills/first-skill and skills/second-skill.
-reviews: [quality, resource-efficiency, "industry:relevant"]
+reviews: [quality, functional-layers, "industry:relevant"]
 ```
 
-Use `reviews: [resource-efficiency]` to select only that optional review. It examines proportionate context, outputs, execution ownership, resource limits, reuse, recovery, stopping and quality evidence. The review is independent of the quality, conference and industry groups; its reference loads only when selected. Simple skills do not acquire mandatory numeric budgets, telemetry, caching or coordinators.
+Use `reviews: [functional-layers]` for functional-layer review alone, or `reviews: [functional-layers, resource-efficiency]` to combine both. The five perspectives examine proposed guarantees, provider/authority, context and state validity, allowed variation, failure/stopping and acceptance/correction ownership. Providers may sit inside or outside the skill; the layers are neither execution stages nor five components every skill must implement. Only the selected review references load.
+
+Use `reviews: [resource-efficiency]` to select only that optional review. It examines proportionate context, outputs, execution ownership, resource limits, reuse, recovery, stopping and quality evidence. The review is independent of the other review families; its reference loads only when selected. Simple skills do not acquire mandatory numeric budgets, telemetry, caching or coordinators.
 
 The Stage 2 audit screens current instructions; this Stage 3 review examines proposed agreements. The separate [Resource Efficiency skill](skills/resource-efficiency/SKILL.md) owns detailed budgeting and optimization. No specialist is invoked automatically, and proposed agreements do not establish measured savings.
 
-Selections combine and duplicates count once; `reviews: [quality, CQ-03]` includes CQ-03 once. Explicitly named entries stay selected alongside `:relevant`. Section 5 retains contract-quality coverage, conference coverage and sources, resource-efficiency coverage and sources, then industry coverage and sources; concerns remain linked to the actual SC/IC cards, D-xx decisions and justified V-xx candidates. The six contract dimensions, A–D card structure and seven design-report sections remain intact.
+Selections combine and duplicates count once; `reviews: [quality, CQ-03]` includes CQ-03 once. Explicitly named entries stay selected alongside `:relevant`. Section 5 retains contract-quality coverage, functional-layer coverage with a brief AAIA source note, conference coverage and sources, resource-efficiency coverage and sources, then industry coverage and sources; concerns remain linked to the actual SC/IC cards, D-xx decisions and justified V-xx candidates. The six contract dimensions, A–D card structure and seven design-report sections remain intact.
 
 See the [Stage 3 review catalog](skills/skill-contract-design/references/review-catalog.md) for selectors and focused examples. Existing flags remain [compatibility aliases](skills/skill-contract-design/references/review-catalog.md#compatibility-with-existing-prompts) when `reviews` is absent; use one design-selection syntax per request. Unambiguous review requests in prose use the same selection rules.
 
