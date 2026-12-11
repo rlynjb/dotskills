@@ -179,21 +179,28 @@ See the [contract design guide](skills/skill-contract-design/references/contract
 
 These checks fit the existing SC/IC dimensions and evidence/decisions fields, not new mandatory sections. Choose risk-proportionate controls, preserve independent entry paths, distinguish design from demonstrated behavior, and use supplied baseline evidence or propose separately authorized early evaluations. Stage 2 and Stage 3 remain read-only and run no tests.
 
-**Optional Stage 3 design reviews** (independent; off by default):
+**Optional Stage 3 design reviews — one `reviews` list**
 
-- **Contract quality review** (`contract_quality_review: on`, or `quality_review: on`) — CQ-01–CQ-06, applied to proposed SC/IC cards.
-- **Conference-based review lenses** (`review_lenses: relevant`) — Selected design perspectives from conference guidance.
-- **Industry-framework and engineering-practices review** (`industry_framework_review: relevant`, `industry_framework_review: on`, or `industry_frameworks: [...]`) — Review proposed SC/IC agreements using the [Stage 3 industry catalog](skills/skill-contract-design/references/industry-framework-review-lenses.md), linking material issues to existing SC/IC, D-xx decisions and V-xx candidates. Do not force MCP/A2A, orchestration, rigid schemas or versioning. These design-mode options do not run in `implementation_alignment_review: on`.
+Select review groups or exact question, lens and framework IDs for the proposed **SC-xx individual and IC-xx integration contracts**. Use `reviews: []` for core contract design only; with no optional-review request, omission has the same default.
 
-**Stage 3 industry review selection**
-
-| Option | Behavior |
+| Value in `reviews` | Scope |
 | --- | --- |
-| `industry_framework_review: relevant` | Select only source-relevant frameworks, standards and practices. |
-| `industry_framework_review: on` | Consider the entire catalog proportionally; mark inapplicable entries. |
-| `industry_frameworks: [design-by-contract, runtime-guardrails]` | Review only named IDs; overrides `on` or `relevant`. |
+| `quality` | All six contract-quality questions, CQ-01–CQ-06. |
+| `conference` | All five conference-derived design lenses. |
+| `industry` | All fifteen industry-framework and engineering-practice entries, considered proportionately. |
+| `conference:relevant` or `industry:relevant` | Select applicable entries from that catalog and explain the choice. |
+| An individual ID, such as `CQ-03`, `context-engineering` or `design-by-contract` | Include exactly that contract-quality question, lens or framework/practice. |
 
-The original five frameworks remain available. Supplemental IDs: `agent-skills-spec`, `mcp`, `a2a`, `json-schema`, `design-by-contract`, `workflow-patterns`, `degrees-of-freedom`, `runtime-guardrails`, `evaluation-driven-development`, `contract-versioning`. Stage 3 reviews proposed contracts; a lens does not mandate adopting a technology or imply certification. Contract-quality and conference options remain independent.
+```text
+Use skill-contract-design on skills/first-skill and skills/second-skill.
+reviews: [quality, context-engineering, industry:relevant]
+```
+
+Selections combine and duplicates count once; `reviews: [quality, CQ-03]` includes CQ-03 once. Explicitly named entries stay selected alongside `:relevant`. Section 5 retains contract-quality coverage, conference coverage and sources, then industry coverage and sources; findings remain linked to the actual SC/IC cards and D-xx decisions. The six contract dimensions, A–D card structure and seven design-report sections remain intact.
+
+See the [Stage 3 review catalog](skills/skill-contract-design/references/review-catalog.md) for selectors and focused examples. Existing flags remain [compatibility aliases](skills/skill-contract-design/references/review-catalog.md#compatibility-with-existing-prompts) when `reviews` is absent; use one design-selection syntax per request. Unambiguous review requests in prose use the same selection rules.
+
+**Implementation alignment is a separate operating mode.** `implementation_alignment_review: on` takes precedence and uses only its five-section alignment report. Requested `reviews` or legacy design-review options are disclosed as unused in that mode. Design review and source alignment remain read-only and do not establish runtime correctness.
 
 **Checkpoint — Approve the design before implementation**
 

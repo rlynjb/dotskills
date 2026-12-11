@@ -4,6 +4,8 @@
 
 **Invocation:** `implementation_alignment_review: on`. **Default: off**; otherwise use the existing four-step Stage 3 design process and seven-section design report. Alignment review always uses the five-section report below; it never changes target files. No new flag, retained chat session or approval record is required to start a useful review.
 
+**Choose the mode first.** In alignment mode, ignore any supplied `reviews` list or legacy design-review selectors, disclose that they were not run in Section 1, and continue with this five-section report. Do not normalize or validate those selectors, load the design-review catalog or optional review references, or let malformed/mixed design options block alignment. The three evidence-based review modes below remain unchanged.
+
 ## Inputs and adaptive review basis
 
 - **Target source:** Actual current `SKILL.md`, referenced handoff files, relevant config/executable code, accessible branch/revision and working-tree or base/head diff if available. Read only authorized sources. A snapshot supports current documentary findings, not claims about when a change was introduced.
@@ -73,6 +75,7 @@ In every mode cite actual evidence, distinguish documentary instructions from in
 ### 1. Review Scope & Approved Baseline
 
 - **Mode:** IMPLEMENTATION ALIGNMENT REVIEW — READ ONLY; [selected mode(s) and scope].
+- **Ignored design-review options, if supplied:** [Identify `reviews` or legacy selectors that were not run; a separate design-mode invocation can review proposed contracts.]
 - **Scope:** [Individual skills, specific connections, or full workflow/both; real SC/IC/D/F references only if supplied/found.]
 - **Review basis / approval status:** [Exact approved terms/version and approval in Mode 1; independent proposal and APPROVED BASELINE NOT VERIFIED in Mode 2; current source/diff only and APPROVED BASELINE NOT VERIFIED in Mode 3. State missing evidence.]
 - **Implementation reviewed:** [Actual paths, revisions/working-tree changes and limits.]
@@ -179,7 +182,7 @@ If the actual review basis supports both skills' standalone paths, repeat with r
 
 ## Interaction with existing optional design reviews
 
-`quality_review`, `quality_questions`, `review_lenses`, `industry_framework_review` and `industry_frameworks` are **design-mode** options. If combined with `implementation_alignment_review: on`, perform the alignment-mode report **only**; state that other design review flags were not run and that a separate contract-design invocation can reassess/revise the approved design. Do not silently regenerate or overwrite approved SC/IC/D wording.
+`reviews` and legacy selectors (`contract_quality_review`, `quality_review`, `quality_questions`, `review_lenses`, `industry_framework_review`, `industry_frameworks`) apply only in **design mode**. Select alignment/design mode before any review selection or compatibility handling. With `implementation_alignment_review: on`, ignore and disclose supplied design selectors without normalizing, validating, loading their catalog/references or running optional design coverage. Use the five-section alignment report, preserving its approved-baseline, independent-proposal and source-based paths. A separate contract-design invocation can reassess/revise proposals; this review never silently regenerates or overwrites approved SC/IC/D wording.
 
 ## Example (synthetic only)
 

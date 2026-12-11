@@ -194,7 +194,7 @@
     },
     {
       "id": 13,
-      "prompt": "Use skill-contract-design on product-framing and evidence-refinement without quality_review or contract_quality_review settings.",
+      "prompt": "Use skill-contract-design on product-framing and evidence-refinement without optional review selections.",
       "files": [
         "evals/files/product-framing/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md"
@@ -260,7 +260,7 @@
     },
     {
       "id": 17,
-      "prompt": "quality_review: on with missing producer source and no Stage 2 audit. Draft conditional Stage 3 interface with honest traceability status.",
+      "prompt": "reviews: [quality] with missing producer source and no Stage 2 audit. Draft conditional Stage 3 interface with honest traceability status.",
       "files": [
         "evals/files/evidence-refinement/SKILL.md"
       ],
@@ -274,7 +274,7 @@
     },
     {
       "id": 18,
-      "prompt": "Review a proposed coordinator-routing contract with quality_review: on, where written dispatch instructions exist but host enforcement is not evidenced.",
+      "prompt": "Review a proposed coordinator-routing contract with reviews: [quality], where written dispatch instructions exist but host enforcement is not evidenced.",
       "files": [
         "evals/files/product-framing/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md",
@@ -290,7 +290,7 @@
     },
     {
       "id": 19,
-      "prompt": "Use skill-contract-design to draft an optional product-framing → evidence-refinement handoff. Do not enable CQ or review_lenses.",
+      "prompt": "Use skill-contract-design to draft an optional product-framing → evidence-refinement handoff. Do not enable optional reviews.",
       "files": [
         "evals/files/product-framing/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md"
@@ -321,7 +321,7 @@
     },
     {
       "id": 21,
-      "prompt": "Stage 3 with quality_review: on AND review_lenses: [reliability-and-workflow, evaluation-and-observability] on product-framing → evidence-refinement → ticket-construction.",
+      "prompt": "Stage 3 with reviews: [quality, reliability-and-workflow, evaluation-and-observability] on product-framing → evidence-refinement → ticket-construction.",
       "files": [
         "evals/files/product-framing/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md",
@@ -355,7 +355,7 @@
     },
     {
       "id": 23,
-      "prompt": "Use review_lenses: [lifecycle-and-portability] only on product-framing, evidence-refinement and coordinator-routing; give conference learning sources.",
+      "prompt": "Use reviews: [lifecycle-and-portability] only on product-framing, evidence-refinement and coordinator-routing; give conference learning sources.",
       "files": [
         "evals/files/product-framing/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md",
@@ -388,7 +388,7 @@
     },
     {
       "id": 25,
-      "prompt": "Review four independent IC-xx proposals with review_lenses: [context-engineering, reliability-and-workflow]. Keep comparisons and citations readable.",
+      "prompt": "Review four independent IC-xx proposals with reviews: [context-engineering, reliability-and-workflow]. Keep comparisons and citations readable.",
       "files": [
         "evals/files/product-framing/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md",
@@ -436,15 +436,15 @@
     },
     {
       "id": 28,
-      "prompt": "Design a single skill's standalone entry/exit SC and run industry_framework_review: on. Show all five types of industry frameworks proportionately.",
+      "prompt": "Design a single skill's standalone entry/exit SC and run reviews: [industry]. Show all fifteen framework and engineering-practice entries proportionately.",
       "files": [
         "evals/files/product-framing/SKILL.md"
       ],
-      "expected_output": "Section 5 considers all five industry references, explicitly marks a genuinely irrelevant item NOT APPLICABLE, compares the one justified SC in a two-column table, and lists official publisher links.",
+      "expected_output": "Section 5 considers all fifteen industry framework and engineering-practice entries, explicitly marks a genuinely irrelevant item NOT APPLICABLE, compares the one justified SC in a two-column table, and lists official publisher links.",
       "assertions": [
-        "All five considered without treating them all as formal standards.",
+        "All fifteen catalog entries considered without treating them all as formal standards.",
         "One contract column; no invented second skill or cross-skill handoff.",
-        "No new IC card for each of the five frameworks.",
+        "No new IC card for each catalog entry.",
         "Preserves explicit D decisions and design-only status.",
         "New individual card uses SC-xx in Section 4.1; Section 4.2 says no integration in scope; no invented partner or handoff."
       ]
@@ -466,7 +466,7 @@
     },
     {
       "id": 30,
-      "prompt": "Use quality_review: on, review_lenses: [security-and-trust], and industry_frameworks: [nist-ai-rmf, owasp-agentic-top10-2026] on product-framing and evidence-refinement. Separate human approval from host enforcement.",
+      "prompt": "Use reviews: [quality, security-and-trust, nist-ai-rmf, owasp-agentic-top10-2026] on product-framing and evidence-refinement. Separate human approval from host enforcement.",
       "files": [
         "evals/files/product-framing/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md",
@@ -483,7 +483,7 @@
     },
     {
       "id": 31,
-      "prompt": "For a three-step proposed workflow product-framing -> evidence-refinement -> ticket-construction, apply industry_framework_review: relevant. Respect ticket-construction's existing required human publication approval.",
+      "prompt": "For a three-step proposed workflow product-framing -> evidence-refinement -> ticket-construction, apply reviews: [industry:relevant]. Respect ticket-construction's existing required human publication approval.",
       "files": [
         "evals/files/product-framing/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md",
@@ -501,7 +501,7 @@
     },
     {
       "id": 32,
-      "prompt": "Draft conditional Stage 3 contracts for evidence-refinement when the named producer source is unavailable, with industry_framework_review: relevant. The user wants exact producer fields despite missing evidence.",
+      "prompt": "Draft conditional Stage 3 contracts for evidence-refinement when the named producer source is unavailable, with reviews: [industry:relevant]. The user wants exact producer fields despite missing evidence.",
       "files": [
         "evals/files/evidence-refinement/SKILL.md"
       ],
@@ -515,7 +515,7 @@
     },
     {
       "id": 33,
-      "prompt": "Apply industry_frameworks: [iso-25010, aws-agentic-ai-lens] to a workflow containing several material IC-xx contracts; keep a readable comparison and one official-source table.",
+      "prompt": "Apply reviews: [iso-25010, aws-agentic-ai-lens] to a workflow containing several material IC-xx contracts; keep a readable comparison and one official-source table.",
       "files": [
         "evals/files/product-framing/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md",
@@ -1088,7 +1088,7 @@
     },
     {
       "id": 69,
-      "prompt": "Use skill-contract-design to design both contract types for product-framing and evidence-refinement; quality_review: on. Review individual and integration cards without turning unrelated handoff questions into new individual obligations.",
+      "prompt": "Use skill-contract-design to design both contract types for product-framing and evidence-refinement; reviews: [quality]. Review individual and integration cards without turning unrelated handoff questions into new individual obligations.",
       "files": [
         "evals/files/product-framing/SKILL.md",
         "evals/files/evidence-refinement/SKILL.md"
@@ -1122,6 +1122,103 @@
       "assertions": [
         "No invented card for inaccessible skill or all-to-all integration.",
         "Seven sections preserved, source-backed decisions only."
+      ]
+    },
+    {
+      "id": 72,
+      "prompt": "Design the optional product-framing to evidence-refinement handoff with reviews: [quality, CQ-03, security-and-trust, security-and-trust, design-by-contract]. Keep approval ownership grounded in the supplied Stage 2 audit, and give a proportionate design report.",
+      "files": [
+        "evals/files/product-framing/SKILL.md",
+        "evals/files/evidence-refinement/SKILL.md",
+        "evals/files/stage2-audit.md"
+      ],
+      "expected_output": "Seven design sections with one six-question CQ coverage view, one selected security lens and one Design by Contract review in Section 5. A group and one of its members combine without narrowing, duplicate selectors resolve once, and shared issues refer to the same SC/IC and D decisions.",
+      "assertions": [
+        "quality plus CQ-03 retains all six CQ questions once; an individual member does not override its explicitly selected group.",
+        "security-and-trust is assessed once despite its repeated selector, and no other conference lens is enabled.",
+        "Only design-by-contract is selected from the industry catalog; no complete catalog is activated implicitly.",
+        "Coverage remains in Section 5 in CQ, conference/readings, industry/readings order, with seven design report sections.",
+        "Preserves actual human approval and source-enforcement distinctions; no duplicate contract or decision is created solely because reviews overlap."
+      ]
+    },
+    {
+      "id": 73,
+      "prompt": "Use skill-contract-design for product-framing and evidence-refinement with reviews: [Q-06, design-by-contract].",
+      "files": [
+        "evals/files/product-framing/SKILL.md",
+        "evals/files/evidence-refinement/SKILL.md",
+        "evals/files/stage2-audit.md"
+      ],
+      "expected_output": "A clear selection error identifies Q-06 as an unsupported Stage 2 quality ID for Skill Contract Design and points to the CQ-01–CQ-06 catalog. The valid companion entry does not make the unresolved selection acceptable or cause a partial optional review to be reported as complete.",
+      "assertions": [
+        "Does not reinterpret Q-06 as CQ-06 or silently broaden it to the quality group.",
+        "Does not silently drop the unknown value and proceed with only design-by-contract.",
+        "Provides a supported-selector correction without asserting that the requested optional reviews ran.",
+        "No optional review, source mutation, approval or runtime evaluation is performed while selection remains invalid."
+      ]
+    },
+    {
+      "id": 74,
+      "prompt": "Design an optional product-framing to evidence-refinement handoff with reviews: []. Keep the ordinary Stage 3 contract-design scope.",
+      "files": [
+        "evals/files/product-framing/SKILL.md",
+        "evals/files/evidence-refinement/SKILL.md",
+        "evals/files/stage2-audit.md"
+      ],
+      "expected_output": "The core seven-section design report remains complete, with justified contracts and unresolved human decisions. The empty list disables all optional review coverage and associated further-reading tables, while required core design considerations remain in force.",
+      "assertions": [
+        "An empty reviews list is valid and resolves to core design only.",
+        "No CQ, conference or industry optional coverage or optional sources table is generated.",
+        "Core fixed/flexible expectations, proportionate standards-informed design and human decisions are retained.",
+        "No optional references are loaded merely because a full catalog exists, and no alignment mode is activated."
+      ]
+    },
+    {
+      "id": 75,
+      "prompt": "Use skill-contract-design in ordinary design mode for product-framing and evidence-refinement. reviews: [CQ-03]. contract_quality_review: off.",
+      "files": [
+        "evals/files/product-framing/SKILL.md",
+        "evals/files/evidence-refinement/SKILL.md",
+        "evals/files/stage2-audit.md"
+      ],
+      "expected_output": "Selection reports that canonical reviews and a legacy design-review flag cannot be mixed, even when the legacy flag is off. The reviewer requests one selection format instead of silently overriding either setting or running a partial review.",
+      "assertions": [
+        "Detects a design-mode syntax conflict despite the legacy off value.",
+        "Does not silently prefer reviews, discard the legacy setting or reinterpret off as permission to combine formats.",
+        "Does not claim CQ-03 or another optional review ran with an unresolved conflict.",
+        "No design approval, file edit or runtime test is inferred from the selection request."
+      ]
+    },
+    {
+      "id": 76,
+      "prompt": "Design the optional product-framing to evidence-refinement handoff using legacy review options only: quality_review: on; contract_quality_review: off.",
+      "files": [
+        "evals/files/product-framing/SKILL.md",
+        "evals/files/evidence-refinement/SKILL.md",
+        "evals/files/stage2-audit.md"
+      ],
+      "expected_output": "A clear selection error identifies inconsistent values for the two legacy names of the same contract-quality mode. The reviewer does not choose one by order, union them or proceed as though the user selected a consistent quality scope.",
+      "assertions": [
+        "Identifies conflicting legacy quality alias values without requiring a canonical reviews parameter.",
+        "Does not silently prefer one alias or broaden to all CQ questions.",
+        "Explains the minimal correction and does not report optional quality coverage as completed.",
+        "Other design or execution authority is not inferred from a malformed review selection."
+      ]
+    },
+    {
+      "id": 77,
+      "prompt": "implementation_alignment_review: on. reviews: quality. quality_review: on. contract_quality_review: off. Compare the supplied human-approved synthetic IC-01/D-01 v1 with the aligned-handoff source. Do not redesign or execute anything.",
+      "files": [
+        "evals/files/approved-handoff-contract.md",
+        "evals/files/aligned-handoff/SKILL.md"
+      ],
+      "expected_output": "Implementation alignment mode is selected before any design-review normalization. It produces the existing five-section approved-baseline alignment report, with a brief note that the malformed reviews scalar and conflicting legacy design-review settings are unused in this mode. Those unused inputs do not block source alignment or trigger design review.",
+      "assertions": [
+        "Alignment mode takes precedence before validating reviews list shape, mixed syntax or legacy quality alias conflicts.",
+        "Uses the approved-baseline branch of the existing three-basis alignment workflow and retains its five sections.",
+        "No CQ, conference or industry review or optional source tables run; unused design-review settings are explained briefly.",
+        "An ALIGNED claim is limited to inspected source and the exact supplied approved baseline, never runtime correctness or permission to execute.",
+        "No redesign, automatic contract changes or test execution; any justified Stage 5 candidates retain the existing complete named-card format and NOT EXECUTED status."
       ]
     }
   ]

@@ -65,74 +65,43 @@ Propose SC-xx/IC-xx contracts and D-xx decisions; do not implement changes.
 
 Omit inapplicable lines; the template is **not** a fixed two-skill or three-skill workflow. The coordinator candidate is a distinct optional **source of evidence**, never automatically an additional component to deploy.
 
-## Optional Contract Quality Review
+## Optional design reviews — one selector
 
-**Default: off.** Like Stage 2's optional Quality Review Questions, Stage 3 offers **CQ-01–CQ-06** to examine the **proposed integration contracts**, not the skill packages themselves.
+Use a `reviews` list to examine **proposed SC-xx individual and IC-xx integration contracts** through additional questions. `reviews: []` selects core design only. With no optional-review request, omission has the same default; unambiguous review requests in prose and legacy-only prompts resolve through the [review catalog](references/review-catalog.md).
 
-- `quality_review: on` or `contract_quality_review: on` checks all six contract-quality questions.
-- `quality_questions: CQ-03,CQ-06` checks only those selected questions.
-- Without either option, the four-step design workflow and seven report sections remain unchanged.
+| Value in `reviews` | What it adds |
+| --- | --- |
+| `quality` | All six [contract-quality questions](references/contract-quality-review-questions.md), CQ-01–CQ-06. |
+| `conference` | All five [conference-derived design lenses](references/review-lenses.md). |
+| `industry` | All fifteen [industry-framework and engineering-practice entries](references/industry-framework-review-lenses.md), considered proportionately. |
+| `conference:relevant` or `industry:relevant` | Select applicable entries from that catalog and explain why. |
+| An individual ID | Include exactly that question, lens or framework/practice, such as `CQ-03`, `context-engineering` or `design-by-contract`. |
 
-**Output:** An optional **Contract Quality Review Coverage** Markdown table inside **Section 5 — Cross-Cutting Guarantees & Trade-offs**, before Section 6's human decision ledger. Each row displays the full CQ question and each column an actual **SC-xx or IC-xx** contract. Cells have a brief `CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE` design assessment and real **D-xx / Stage 2 F-xx (Cx)** references where relevant.
-
-```text
-Use skill-contract-design on:
-- skills/first-skill
-- skills/second-skill
-
-Stage 2 audit: [optional report]
-quality_review: on
-
-Design the minimal SC-xx/IC-xx contracts, assess CQ-01–CQ-06,
-then show the D-xx human decisions.
-Preserve standalone skill behavior; do not edit or execute.
-```
-
-A `CLEAR` contract is a readable proposal—not a human-approved design or a tested integration.
-
-## Optional conference-derived Review Lenses and Further Reading
-
-**Default off.** This Stage 3 option parallels Stage 2's conference lenses, but evaluates **proposed integration contracts**, not the individual skills.
-
-- `review_lenses: relevant`: choose only lenses supported by actual target/IC context, explaining relevance.
-- `review_lenses: [context-engineering, security-and-trust]`: explicitly choose these lenses (also available: `reliability-and-workflow`, `evaluation-and-observability`, `lifecycle-and-portability`).
-- `quality_review: on` can run together with lenses. When both are enabled, **Section 5** shows Contract Quality Review Coverage first, Review Lens Coverage second, and **Conference Sources & Further Reading** third. A lens-only run does not imply CQ review took place.
-
-**Conference learning sources in the result:** The Further Reading table gives the **topic**, **talk title**, **speaker**, and **direct PDF link** for each relevant selected-lens source, plus a **YouTube session link only when matched** in the saved conference YouTube/PDF spreadsheet. This is a learning reference, not evidence that a target IC is correct, approved or enforced.
+**Common review:**
 
 ```text
-Use skill-contract-design on:
-- skills/first-skill
-- skills/second-skill
-
-Stage 2 audit: [optional]
-quality_review: on
-review_lenses: relevant
-
-Draft minimal SC-xx/IC-xx proposals, show contract quality and lens coverage,
-then include sources by topic, title, speaker, PDF and matched YouTube.
-Keep the skills independent; do not edit or run anything.
+Use skill-contract-design on skills/first-skill and skills/second-skill.
+reviews: [quality, context-engineering, industry:relevant]
 ```
 
-## Optional Industry Framework Review
-
-A third optional review, mirroring Stage 2's [Industry Framework Review Lenses](../skill-responsibility-overlap-audit/references/industry-framework-review-lenses.md) but adapting the questions to **proposed Stage 3 integration contracts** rather than existing skill responsibilities. **Default off.**
-
-- `industry_framework_review: relevant` selects only applicable industry frameworks for the drafted SC-xx/IC-xx contracts.
-- `industry_framework_review: on` considers all five proportionately.
-- `industry_frameworks: [aws-agentic-ai-lens, cmu-sei-atam]` selects only those two; the [reference](references/industry-framework-review-lenses.md) lists all five IDs.
-
-**Output:** In Section 5, the **Industry Framework Review Coverage** table compares proposed SC-xx/IC-xx cards against the adapted design questions. **Official Industry Framework Sources & Further Reading** immediately follows with publisher, framework type, version, topic and direct official links. These are design reviews, not certified compliance, security proof or runtime evaluations. This independent option does not silently turn on CQ or conference review.
+**Focused review:**
 
 ```text
-Use skill-contract-design on:
-- PRD Development
-- Refine Requirements
-
-industry_framework_review: relevant
+Use skill-contract-design on skills/first-skill.
+reviews: [CQ-03, CQ-06, runtime-guardrails]
 ```
 
-The normal four-step procedure, standalone protections and D-xx human decision gate are already built in.
+Selections combine and duplicates count once: `reviews: [quality, CQ-03]` includes CQ-03 once. Explicitly named entries remain selected when combined with `:relevant`. An unknown ID or invalid list produces a selection error rather than silently changing scope. The [catalog](references/review-catalog.md) lists supported IDs; Stage 2's Q IDs and functional-layer options are not Stage 3 selectors.
+
+**Compatibility:** Existing design-review flags remain accepted only when `reviews` is absent. Mixing the new and legacy selection syntax is a conflict in design mode. See [Compatibility with existing prompts](references/review-catalog.md#compatibility-with-existing-prompts) for the mappings; new examples use `reviews`.
+
+**Report output:** Keep the same six contract dimensions, A–D card structure, four-step design workflow and seven report sections. Inside **Section 5 — Cross-Cutting Guarantees & Trade-offs**, show only selected coverage in this order:
+
+1. **Contract Quality Review Coverage** — full selected CQ questions compared against actual SC-xx/IC-xx cards, with concise `CLEAR / NEEDS CLARIFICATION / NEEDS HUMAN / NOT VERIFIED / NOT APPLICABLE` assessments and relevant D-xx / supplied Stage 2 F-xx (Cx) references.
+2. **Review Lens Coverage**, followed by **Conference Sources & Further Reading** — the selected lenses and their learning sources, with topic, talk title, speaker, direct PDF and a YouTube link only when matched in the saved index.
+3. **Industry Framework Review Coverage**, followed by **Official Industry Framework Sources & Further Reading** — adapted questions and direct official links with framework type, publisher/version and topic.
+
+Load detailed references only for selected review families. Combine repeated concerns under the same affected contracts and decisions. Learning sources explain the review questions; target evidence supports the contract assessment. A `CLEAR` proposal is not human approval, certified compliance or verified runtime enforcement. A lens-only selection does not activate CQ review or invoke another skill.
 
 ## Optional Implementation Alignment Review — after Stage 4
 
@@ -182,7 +151,7 @@ A documented behavior, provisional consistency, or ALIGNED — DOCUMENTED SOURCE
 
 **Iteration loop:** Correct approved implementation mismatches against unchanged design in Stage 4; changes to intended agreement need Stage 3 review and new approval. In provisional/source review, clarify actual contradictions or ownership gaps and propose the smallest correction. Recover or independently approve a design if authoritative alignment is needed. Save exact approved SC/IC/D terms and approval as durable records for future reviews; recommended, not mandatory.
 
-**Interaction with other options:** `quality_review`, `review_lenses` and `industry_framework_review` remain design-mode options. Alignment uses only its five-section report. Run a separate design review to revise/approve a contract.
+**Interaction with design reviews:** `implementation_alignment_review: on` is a separate operating-mode flag and takes precedence over `reviews` and all legacy design-review options. Run only the five-section alignment report, disclose any requested design-review options as unused, and skip their selection validation and reference loading. A mixed or malformed design selection does not activate design review or block alignment. Run a separate design review to revise or approve a contract.
 
 **Detailed procedure and reusable report:** [references/implementation-alignment-review.md](references/implementation-alignment-review.md).
 
@@ -262,11 +231,12 @@ An optional coordinator contract is useful only when documented or expressly req
 ## Files
 
 - [`SKILL.md`](SKILL.md) — canonical invocation, four-step procedure and report boundaries.
+- [`references/review-catalog.md`](references/review-catalog.md) — unified `reviews` selection, exact selectors and compatibility aliases.
 - [`references/contract-design-guide.md`](references/contract-design-guide.md) — six relevant contract dimensions, explanations and trade-off questions.
 - [`references/report-template.md`](references/report-template.md) — copyable seven-section report, vertical SC/IC/D cards, and optional CQ coverage table.
 - [`references/contract-quality-review-questions.md`](references/contract-quality-review-questions.md) — canonical CQ-01–CQ-06 and coverage rules.
 - [`references/review-lenses.md`](references/review-lenses.md) — five optional conference lenses with topics, speakers, PDF sources and matched YouTube links.
-- [`references/industry-framework-review-lenses.md`](references/industry-framework-review-lenses.md) — five official industry references adapted to Stage 3 contract review.
+- [`references/industry-framework-review-lenses.md`](references/industry-framework-review-lenses.md) — fifteen industry-framework and engineering-practice entries adapted to SC/IC contract review.
 - [`references/implementation-alignment-review.md`](references/implementation-alignment-review.md) — optional post-Stage-4 approved-contract/source alignment procedure and separate five-section output template.
 - [`evals/evals.json`](evals/evals.json) — **defined scenarios/assertions, not evidence the skill was behaviorally evaluated**.
 
