@@ -4,14 +4,12 @@
 
 This diagram describes how four Agent Arcade skills may support work from product framing through sprint selection. The six phases represent **responsibilities and handoffs**, not a mandatory step-by-step execution script. Teams may tailor the sequence to a ticket's scope and available evidence, while keeping ownership, decision records, and human authorization clear.
 
-## Engineering workflow — six phases with multilevel feedback
+## Engineering workflow — six phases with integrated feedback
 
-The original six phases and human checkpoints are preserved. The feedback-routing panel distinguishes **workflow-level (macro)** return paths from a **skill-level (micro)** example. Macro routes identify where an issue belongs; local integration contracts specify how participating skills handle it. Both levels coexist without implying automatic dispatch.
+The workflow and feedback routes are consolidated into a single diagram. Forward handoffs and conditional return paths connect the actual participating phases and skills. Workflow-level (macro) feedback identifies where an issue belongs; the proposed skill-level (micro) loop illustrates how participating skills may handle a material product-scope change. Neither feedback level implies automatic dispatch.
 
 ```mermaid
-flowchart LR
-    subgraph MAIN["SIX-PHASE ENGINEERING WORKFLOW"]
-    direction TB
+flowchart TD
     subgraph P1["PHASE 1 — PRODUCT FRAMING"]
         A["SKILL: PRD Development<br/>Define goals, scope, and success measures<br/>Output: Product context / PRD"]
     end
@@ -35,89 +33,43 @@ flowchart LR
     subgraph P6["PHASE 6 — SPRINT PLANNING"]
         F["SKILL: Sprint Assessment<br/>Assess estimates, dependencies, and readiness"]
         G["HUMAN DECISION: Sprint Selection<br/>Confirm priorities against team capacity"]
-        F --> G
     end
 
+    H["HUMAN REVIEW<br/>Responsible product decision owner"]
+
+    %% Forward handoffs (edges 0–6)
     A -->|"Optional product context, when supplied"| B
     B -->|"Broader technical context needed"| C
     B -->|"Requirements sufficiently defined"| D
     C -->|"Technical findings, where applicable"| D
     D -->|"Ticket drafts for review"| E
     E -->|"Authorized tickets"| F
-    end
+    F --> G
 
-    subgraph ROUTING["FEEDBACK LOOP ROUTING"]
-        direction TB
-        subgraph MACRO["WORKFLOW-LEVEL (MACRO) — REFERENCE ROUTES"]
-            direction TB
-            M1["Phase 4 → Phase 3<br/>Unresolved technical choice"]
-            M2["Phase 5 → Phase 4<br/>Ticket revisions required"]
-            M3["Phase 6 → Phase 2<br/>Unclear requirements"]
-            M4["Phase 6 → Phase 3<br/>Missing or changed contract"]
-            M5["Phase 6 → Phase 4<br/>Oversized or poorly divided tickets"]
-            M1 ~~~ M2 ~~~ M3 ~~~ M4 ~~~ M5
-        end
+    %% Workflow-level (macro) feedback (edges 7–11)
+    D -.->|"MACRO: Unresolved technical choice"| C
+    E -.->|"MACRO: Ticket revisions required"| D
+    F -.->|"MACRO: Unclear requirements"| B
+    F -.->|"MACRO: Missing or changed contract"| C
+    F -.->|"MACRO: Oversized or poorly divided tickets"| D
 
-        subgraph MICRO["SKILL-LEVEL (MICRO) — PROPOSED LOCAL LOOP"]
-            direction TB
-            LP["Phase 1 skill: PRD Development"]
-            LR["Phase 2 skill: Refine Requirements"]
-            LH["HUMAN REVIEW<br/>Responsible product decision owner"]
-            LP -->|"Optional context, when supplied"| LR
-            LR -.->|"Material product scope change proposed"| LH
-            LH -.->|"If approved: revisit affected product work"| LP
-        end
-        MACRO ~~~ MICRO
-    end
-
-    MAIN ~~~ ROUTING
+    %% Skill-level (micro) feedback — proposed local loop (edges 12–13)
+    B -.->|"MICRO: Material product scope change proposed"| H
+    H -.->|"MICRO: If approved, revisit affected product work"| A
 
     classDef skill fill:#dbeafe,stroke:#4478b5,color:#16385d
     classDef activity fill:#fef3c7,stroke:#b78b34,color:#594316
     classDef human fill:#dcfce7,stroke:#38865b,color:#154b30
     class A,B,D,F skill
     class C activity
-    class E,G,LH human
-    classDef macro fill:#ffedd5,stroke:#c27725,color:#713f12
-    classDef micro fill:#ede9fe,stroke:#7861b5,color:#422b76
-    class M1,M2,M3,M4,M5 macro
-    class LP,LR micro
+    class E,G,H human
+    linkStyle 7,8,9,10,11 stroke:#c27725,stroke-width:2px
+    linkStyle 12,13 stroke:#7861b5,stroke-width:2px
 ```
 
-**Legend:** Blue = agent skill; yellow = collaborative activity; green = human approval or decision; orange = workflow-level (macro) feedback routing; purple = skill-level (micro) feedback participants. Solid arrows = common or optional forward handoffs as labeled; dashed arrows = conditional feedback, not automatic invocation. The branch around Technical Design remains a requirements-only shortcut. The macro panel maps the existing reference routes using phase numbers; the micro panel is a **proposed illustrative local loop**, not an approved integration or observed execution.
+**Legend:** Blue nodes = agent skills; yellow nodes = collaborative activity; green nodes = human approval or decision. Solid arrows = common or optional forward handoffs as labeled; orange dashed arrows = workflow-level (macro) feedback; purple dashed arrows = proposed skill-level (micro) feedback. Dashed arrows are conditional return paths, not automatic invocation. The branch around Technical Design remains a requirements-only shortcut. The five macro routes are reference routes; the micro loop is an illustrative proposal, not an approved integration or observed execution.
 
 **Standalone behavior:** The optional product-context handoff does not require Refine Requirements to wait for a PRD when its normal starting inputs are available. A material proposed change to product scope goes to the responsible human owner. If approved, revisit only the affected product work and use revised context when needed; otherwise follow the applicable stop, defer, or continuation rule. Genuine prerequisites remain mandatory.
-
-## Workflow-level (macro) feedback — detailed routing map
-
-```mermaid
-flowchart LR
-    subgraph FROM["FINDING / SOURCE"]
-        direction TB
-        A["Phase 4: Delivery Planning<br/>Unresolved technical choice"]
-        B["Phase 5: Governance & Review<br/>Ticket revisions required"]
-        C["Phase 6: Sprint Planning<br/>Unclear requirements"]
-        D["Phase 6: Sprint Planning<br/>Missing or changed contract"]
-        E["Phase 6: Sprint Planning<br/>Oversized or poorly divided tickets"]
-    end
-    subgraph TO["REVISIT RESPONSIBLE PHASE"]
-        direction TB
-        P2["Phase 2<br/>Requirements Refinement"]
-        P3["Phase 3<br/>Technical Readiness"]
-        P4["Phase 4<br/>Delivery Planning"]
-    end
-    A -.-> P3
-    B -.-> P4
-    C -.-> P2
-    D -.-> P3
-    E -.-> P4
-    classDef finding fill:#fef3c7,stroke:#b78b34,color:#594316
-    classDef phase fill:#dbeafe,stroke:#4478b5,color:#16385d
-    class A,B,C,D,E finding
-    class P2,P3,P4 phase
-```
-
-**Legend:** Yellow = a finding that may require rework; blue = a phase that may own its resolution; dashed arrows = suggested feedback routes, not automatic dispatch rules. These are the same five macro paths in the combined architecture above, retained here for detailed review.
 
 ## How macro and micro feedback work together
 
@@ -125,28 +77,7 @@ flowchart LR
 
 **Micro feedback — how should the participating skills handle the issue?** A local integration contract governs the exchange, trigger, required versus optional context, ownership, failure/stop behavior, and human approval boundary. For example, Refine Requirements may propose a product-scope change for human review and a possible return to PRD Development.
 
-```text
-[Sprint Assessment - Phase 6]
-       |
-       | Unclear requirements (MACRO)
-       v
-[Refine Requirements - Phase 2]
-       |
-       | Material product scope change? (MICRO)
-       v
-[Responsible human review]
-       |
-       | If approved
-       v
-[PRD Development - Phase 1]
-       |
-       | Revised context, when needed
-       v
-[Refine Requirements]
-       |
-       v
-[Revisit affected downstream work]
-```
+For example, Sprint Assessment may return an unclear requirement to Refine Requirements (macro). If refinement reveals a proposed material product-scope change, the responsible human owner reviews it (micro). If approved, PRD Development revisits the affected product work, revised context flows back to Refine Requirements when needed, and only affected downstream work is revisited.
 
 This is an illustrative proposed scenario, not a required sequence. If the issue can be resolved within Phase 2, the local return is unnecessary. If a revision is declined or deferred, follow the applicable approved continuation or stop rule. Revisit only affected work and re-obtain approvals where changes invalidate them.
 
