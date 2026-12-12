@@ -4,54 +4,103 @@
 
 This diagram describes how four Agent Arcade skills may support work from product framing through sprint selection. The six phases represent **responsibilities and handoffs**, not a mandatory step-by-step execution script. Teams may tailor the sequence to a ticket's scope and available evidence, while keeping ownership, decision records, and human authorization clear.
 
-## Engineering workflow — primary phases with secondary feedback routing
+## Engineering workflow — primary phases with local feedback loops
 
-The six phases form the primary visual path. Feedback is consolidated into a secondary reference panel below the workflow, using phase-number references rather than crossing return arrows. Macro feedback identifies where to revisit work; the proposed micro loop illustrates a local exchange subject to human approval. Neither panel defines automatic dispatch.
+The six phases remain the primary path on the left. On the right, compact, conditional micro loops show how an originating phase can exchange a scoped finding with the responsible role and resume only affected work. The five macro routes remain a muted reference panel below. The technical-design bypass is a forward shortcut, not a feedback loop. Local loop cards use phase numbers to avoid long return arrows crossing the primary path.
 
 ```mermaid
 flowchart TB
-    subgraph MAIN["PRIMARY ENGINEERING WORKFLOW"]
-        direction TB
-        A["01 · Product Framing<br/>PRD Development"]
-        B["02 · Requirements Refinement<br/>Refine Requirements"]
-        C["03 · Technical Readiness<br/>Technical Design — optional"]
-        D["04 · Delivery Planning<br/>Jira Ticket Decomposition"]
-        E["05 · Governance & Review<br/>Human Approval"]
-        F["06 · Sprint Planning<br/>Sprint Assessment"]
-        G["Sprint Selection<br/>Human Decision"]
+    subgraph BODY[" "]
+        direction LR
+        subgraph MAIN["PRIMARY ENGINEERING WORKFLOW"]
+            direction TB
+            A["01 · Product Framing<br/>PRD Development"]
+            B["02 · Requirements Refinement<br/>Refine Requirements"]
+            C["03 · Technical Readiness<br/>Technical Design — optional"]
+            D["04 · Delivery Planning<br/>Jira Ticket Decomposition"]
+            E["05 · Governance & Review<br/>Human Approval"]
+            F["06 · Sprint Planning<br/>Sprint Assessment"]
+            G["Sprint Selection<br/>Human Decision"]
 
-        A -->|"Optional product context"| B
-        B -->|"Broader technical context needed"| C
-        B -->|"Design not needed"| D
-        C -->|"Technical findings"| D
-        D -->|"Ticket drafts for review"| E
-        E -->|"Authorized tickets"| F
-        F --> G
+            A -->|"Optional product context"| B
+            B -->|"Design needed"| C
+            B -->|"Skip design"| D
+            C -->|"Technical findings"| D
+            D -->|"Ticket drafts for review"| E
+            E -->|"Authorized tickets"| F
+            F --> G
+        end
+
+        subgraph LOCAL["SECONDARY — LOCAL FEEDBACK (PROPOSED)"]
+            direction TB
+            subgraph L2["02 · Product scope"]
+                direction LR
+                S2["02 · Refine Requirements"]
+                T2["Product owner review<br/>If approved: 01 revises affected PRD"]
+                S2 -.->|"Scope change proposed"| T2
+                T2 -.->|"Revised context, if approved"| S2
+            end
+
+            subgraph L4["04 · Technical decision"]
+                direction LR
+                S4["04 · Jira Ticket Decomposition"]
+                T4["03 · Technical Design<br/>Responsible owner confirms decision"]
+                S4 -.->|"Unresolved choice + evidence"| T4
+                T4 -.->|"Decision or open issue"| S4
+            end
+
+            subgraph L5["05 · Ticket revision"]
+                direction LR
+                S5["05 · Human review"]
+                T5["04 · Revise affected ticket drafts"]
+                S5 -.->|"Review findings"| T5
+                T5 -.->|"Submit revisions for approval"| S5
+            end
+
+            subgraph L6["06 · Sprint readiness"]
+                direction LR
+                S6["06 · Sprint Assessment"]
+                T6["02 · Clarify requirements<br/>03 · Confirm missing/changed contract<br/>04 · Revise oversized or poorly divided tickets"]
+                S6 -.->|"Finding + scoped ticket evidence"| T6
+                T6 -.->|"Clarification or revision; reassess if needed"| S6
+            end
+
+            %% Invisible links order local cards, not executions.
+            L2 ~~~ L4
+            L4 ~~~ L5
+            L5 ~~~ L6
+        end
+
+        %% Keep the primary workflow and the local-loop panel in separate columns.
+        MAIN ~~~ LOCAL
     end
 
-    subgraph SECONDARY["SECONDARY — FEEDBACK ROUTING"]
+    subgraph ROUTES["SECONDARY — MACRO ROUTING REFERENCE"]
         direction TB
-        M["MACRO · Workflow level<br/>04 → 03: Unresolved technical choice<br/>05 → 04: Ticket revisions required<br/>06 → 02: Unclear requirements<br/>06 → 03: Missing or changed contract<br/>06 → 04: Oversized or poorly divided tickets"]
-        N["MICRO · Skill level (proposed)<br/>02 → Responsible product owner review → 01<br/>Material product scope change<br/>Return only if approved"]
-        M ~~~ N
+        M["04 → 03: Unresolved technical choice<br/>05 → 04: Ticket revisions required<br/>06 → 02: Unclear requirements<br/>06 → 03: Missing or changed contract<br/>06 → 04: Oversized or poorly divided tickets"]
     end
-
-    %% Invisible layout link; this is not a workflow handoff.
-    G ~~~ M
+    BODY ~~~ ROUTES
 
     classDef skill fill:#dbeafe,stroke:#4478b5,color:#16385d,stroke-width:2px
     classDef activity fill:#fef3c7,stroke:#b78b34,color:#594316
     classDef human fill:#dcfce7,stroke:#38865b,color:#154b30,stroke-width:2px
-    classDef secondary fill:#f3f4f6,stroke:#9ca3af,color:#374151,stroke-dasharray:4 4
+    classDef local fill:#f3f4f6,stroke:#9ca3af,color:#374151,stroke-dasharray:4 4
     class A,B,D,F skill
     class C activity
     class E,G human
-    class M,N secondary
+    class S2,T2,S4,T4,S5,T5,S6,T6,M local
     linkStyle 0,1,3,4,5,6 stroke-width:2px
-    style SECONDARY fill:none,stroke:#9ca3af,stroke-dasharray:4 4
+    linkStyle 7,8,9,10,11,12,13,14 stroke:#7861b5,stroke-width:1px
+    style BODY fill:none,stroke:none
+    style LOCAL fill:none,stroke:#9ca3af,stroke-dasharray:4 4
+    style ROUTES fill:none,stroke:#9ca3af,stroke-dasharray:4 4
 ```
 
-**Legend:** Blue = agent skill; yellow = collaborative activity; green = human approval or decision. Solid arrows show forward handoffs as labeled; the branch around Technical Design is a requirements-only shortcut. The muted secondary panel lists conditional return paths by phase number, not automatic invocation. The five macro routes are reference routes; the micro loop is an illustrative proposal, not an approved integration or observed execution.
+**Legend:** Blue = agent skill; yellow = collaborative activity; green = human approval or decision. Solid arrows represent forward handoffs, including the optional Technical Design bypass. Muted local cards use dashed arrows for conditional exchanges and selective re-entry; repeated phase references identify the same roles, not additional skills or agents. The macro panel lists the five workflow-level return routes. The local exchanges are proposed, not automatic invocation, approved integration contracts, or observed execution.
+
+**Local-loop design basis:** Product-scope review (02 → human review → 01 → 02) is the existing illustrative micro loop. Requirements clarification and reassessment (06 → 02 → 06 as needed) is already described in the [coworker discussion notes, integration-level architecture](prd-to-sprint-coworker-discussion-next-steps.md#architecture-at-different-levels). The technical-choice, ticket-revision, contract-clarification, and ticket-decomposition exchanges are additional proposed local mechanics for the existing macro routes, not new workflow-level routes. The three Sprint Assessment branches are alternatives selected by the finding, not mandatory parallel or sequential work.
+
+All local returns are conditional: if a finding cannot be resolved, retain the open decision and follow the applicable stop, defer, or escalation rule. Material scope or technical decisions require the appropriate human owner; any revised ticket requiring publication must return through the applicable approval process before reassessment or sprint selection. The initiator and handoff authority, payload, stop conditions, and invalidated approvals remain subject to Stage 3 contract design.
 
 **Phase responsibilities and outputs:**
 
