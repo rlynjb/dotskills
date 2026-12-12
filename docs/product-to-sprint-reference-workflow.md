@@ -4,70 +4,65 @@
 
 This diagram describes how four Agent Arcade skills may support work from product framing through sprint selection. The six phases represent **responsibilities and handoffs**, not a mandatory step-by-step execution script. Teams may tailor the sequence to a ticket's scope and available evidence, while keeping ownership, decision records, and human authorization clear.
 
-## Engineering workflow — six phases with integrated feedback
+## Engineering workflow — primary phases with secondary feedback routing
 
-The workflow and feedback routes are consolidated into a single diagram. Forward handoffs and conditional return paths connect the actual participating phases and skills. Workflow-level (macro) feedback identifies where an issue belongs; the proposed skill-level (micro) loop illustrates how participating skills may handle a material product-scope change. Neither feedback level implies automatic dispatch.
+The six phases form the primary visual path. Feedback is consolidated into a secondary reference panel below the workflow, using phase-number references rather than crossing return arrows. Macro feedback identifies where to revisit work; the proposed micro loop illustrates a local exchange subject to human approval. Neither panel defines automatic dispatch.
 
 ```mermaid
-flowchart TD
-    subgraph P1["PHASE 1 — PRODUCT FRAMING"]
-        A["SKILL: PRD Development<br/>Define goals, scope, and success measures<br/>Output: Product context / PRD"]
+flowchart TB
+    subgraph MAIN["PRIMARY ENGINEERING WORKFLOW"]
+        direction TB
+        A["01 · Product Framing<br/>PRD Development"]
+        B["02 · Requirements Refinement<br/>Refine Requirements"]
+        C["03 · Technical Readiness<br/>Technical Design — optional"]
+        D["04 · Delivery Planning<br/>Jira Ticket Decomposition"]
+        E["05 · Governance & Review<br/>Human Approval"]
+        F["06 · Sprint Planning<br/>Sprint Assessment"]
+        G["Sprint Selection<br/>Human Decision"]
+
+        A -->|"Optional product context"| B
+        B -->|"Broader technical context needed"| C
+        B -->|"Design not needed"| D
+        C -->|"Technical findings"| D
+        D -->|"Ticket drafts for review"| E
+        E -->|"Authorized tickets"| F
+        F --> G
     end
 
-    subgraph P2["PHASE 2 — REQUIREMENTS REFINEMENT"]
-        B["SKILL: Refine Requirements<br/>Clarify requirements, evidence, and open questions<br/>Output: Requirements brief"]
+    subgraph SECONDARY["SECONDARY — FEEDBACK ROUTING"]
+        direction TB
+        M["MACRO · Workflow level<br/>04 → 03: Unresolved technical choice<br/>05 → 04: Ticket revisions required<br/>06 → 02: Unclear requirements<br/>06 → 03: Missing or changed contract<br/>06 → 04: Oversized or poorly divided tickets"]
+        N["MICRO · Skill level (proposed)<br/>02 → Responsible product owner review → 01<br/>Material product scope change<br/>Return only if approved"]
+        M ~~~ N
     end
 
-    subgraph P3["PHASE 3 — TECHNICAL READINESS"]
-        C["ACTIVITY: Technical Design — as needed<br/>Explore approach, contracts, risks, and decisions<br/>Human owners confirm material decisions"]
-    end
+    %% Invisible layout link; this is not a workflow handoff.
+    G ~~~ M
 
-    subgraph P4["PHASE 4 — DELIVERY PLANNING"]
-        D["SKILL: Jira Ticket Decomposition<br/>Organize stories, tasks, and acceptance criteria<br/>Output: Ticket drafts and open decisions"]
-    end
-
-    subgraph P5["PHASE 5 — GOVERNANCE & REVIEW"]
-        E["HUMAN APPROVAL REQUIRED<br/>Review and authorize ticket publication"]
-    end
-
-    subgraph P6["PHASE 6 — SPRINT PLANNING"]
-        F["SKILL: Sprint Assessment<br/>Assess estimates, dependencies, and readiness"]
-        G["HUMAN DECISION: Sprint Selection<br/>Confirm priorities against team capacity"]
-    end
-
-    H["HUMAN REVIEW<br/>Responsible product decision owner"]
-
-    %% Forward handoffs (edges 0–6)
-    A -->|"Optional product context, when supplied"| B
-    B -->|"Broader technical context needed"| C
-    B -->|"Requirements sufficiently defined"| D
-    C -->|"Technical findings, where applicable"| D
-    D -->|"Ticket drafts for review"| E
-    E -->|"Authorized tickets"| F
-    F --> G
-
-    %% Workflow-level (macro) feedback (edges 7–11)
-    D -.->|"MACRO: Unresolved technical choice"| C
-    E -.->|"MACRO: Ticket revisions required"| D
-    F -.->|"MACRO: Unclear requirements"| B
-    F -.->|"MACRO: Missing or changed contract"| C
-    F -.->|"MACRO: Oversized or poorly divided tickets"| D
-
-    %% Skill-level (micro) feedback — proposed local loop (edges 12–13)
-    B -.->|"MICRO: Material product scope change proposed"| H
-    H -.->|"MICRO: If approved, revisit affected product work"| A
-
-    classDef skill fill:#dbeafe,stroke:#4478b5,color:#16385d
+    classDef skill fill:#dbeafe,stroke:#4478b5,color:#16385d,stroke-width:2px
     classDef activity fill:#fef3c7,stroke:#b78b34,color:#594316
-    classDef human fill:#dcfce7,stroke:#38865b,color:#154b30
+    classDef human fill:#dcfce7,stroke:#38865b,color:#154b30,stroke-width:2px
+    classDef secondary fill:#f3f4f6,stroke:#9ca3af,color:#374151,stroke-dasharray:4 4
     class A,B,D,F skill
     class C activity
-    class E,G,H human
-    linkStyle 7,8,9,10,11 stroke:#c27725,stroke-width:2px
-    linkStyle 12,13 stroke:#7861b5,stroke-width:2px
+    class E,G human
+    class M,N secondary
+    linkStyle 0,1,3,4,5,6 stroke-width:2px
+    style SECONDARY fill:none,stroke:#9ca3af,stroke-dasharray:4 4
 ```
 
-**Legend:** Blue nodes = agent skills; yellow nodes = collaborative activity; green nodes = human approval or decision. Solid arrows = common or optional forward handoffs as labeled; orange dashed arrows = workflow-level (macro) feedback; purple dashed arrows = proposed skill-level (micro) feedback. Dashed arrows are conditional return paths, not automatic invocation. The branch around Technical Design remains a requirements-only shortcut. The five macro routes are reference routes; the micro loop is an illustrative proposal, not an approved integration or observed execution.
+**Legend:** Blue = agent skill; yellow = collaborative activity; green = human approval or decision. Solid arrows show forward handoffs as labeled; the branch around Technical Design is a requirements-only shortcut. The muted secondary panel lists conditional return paths by phase number, not automatic invocation. The five macro routes are reference routes; the micro loop is an illustrative proposal, not an approved integration or observed execution.
+
+**Phase responsibilities and outputs:**
+
+| Phase | Responsibility and expected output or decision |
+| --- | --- |
+| 01 — Product Framing | Define goals, scope, and success measures; produce product context or a PRD. |
+| 02 — Requirements Refinement | Clarify requirements, evidence, and open questions; produce a requirements brief. |
+| 03 — Technical Readiness | Explore approach, contracts, risks, and decisions as needed; human owners confirm material decisions. |
+| 04 — Delivery Planning | Organize stories, tasks, and acceptance criteria; produce ticket drafts and open decisions. |
+| 05 — Governance & Review | Review and authorize ticket publication. |
+| 06 — Sprint Planning | Assess estimates, dependencies, and readiness; humans confirm sprint priorities against team capacity. |
 
 **Standalone behavior:** The optional product-context handoff does not require Refine Requirements to wait for a PRD when its normal starting inputs are available. A material proposed change to product scope goes to the responsible human owner. If approved, revisit only the affected product work and use revised context when needed; otherwise follow the applicable stop, defer, or continuation rule. Genuine prerequisites remain mandatory.
 
