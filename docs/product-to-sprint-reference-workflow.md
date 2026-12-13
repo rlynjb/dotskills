@@ -73,6 +73,23 @@ flowchart TB
 
 **Legend:** Blue rounded rectangles = agent skills; yellow rectangle = collaborative technical activity; green diamonds = human decision gates; purple hexagons = conditional feedback. Solid gray arrows = forward workflow; dashed purple arrows = conditional feedback and return path. The five macro routes remain reference routes, and the product-scope return is a proposed local loop. The diagram does not authorize automatic invocation or imply that local integration contracts have been implemented.
 
+<details>
+<summary>Graphviz alternative — aligned columns with rank-independent feedback</summary>
+
+![Graphviz product-to-sprint workflow](product-to-sprint-workflow-graphviz.svg)
+
+[Graphviz DOT source](product-to-sprint-workflow.dot). Rendered with Graphviz 2.42.4 using `rankdir=TB`, `splines=ortho`, same-rank constraints and separate node groups. Conditional feedback edges use `constraint=false` so they do not affect rank assignment. Invisible spacer nodes and edges control layout only; they do not represent workflow steps. The visible graph preserves the seven forward paths and twelve conditional edges in the Mermaid source.
+
+To regenerate from the `docs/` directory:
+
+```sh
+dot -Tsvg product-to-sprint-workflow.dot -o product-to-sprint-workflow-graphviz.svg
+```
+
+This is an alternative presentation, not a new execution model. If adopted, keep the source and exported SVG synchronized with the workflow architecture.
+
+</details>
+
 **Local-loop design basis:** Product-scope review (02 → human review → 01 → 02) is the existing illustrative micro loop. Requirements clarification and reassessment (06 → 02 → 06 as needed) is already described in the [coworker discussion notes, integration-level architecture](prd-to-sprint-coworker-discussion-next-steps.md#architecture-at-different-levels). The technical-choice, ticket-revision, contract-clarification, and ticket-decomposition exchanges are additional proposed local mechanics for the existing macro routes, not new workflow-level routes. The three Sprint Assessment branches are alternatives selected by the finding, not mandatory parallel or sequential work.
 
 All local returns are conditional: if a finding cannot be resolved, retain the open decision and follow the applicable stop, defer, or escalation rule. Material scope or technical decisions require the appropriate human owner; any revised ticket requiring publication must return through the applicable approval process before reassessment or sprint selection. The initiator and handoff authority, payload, stop conditions, and invalidated approvals remain subject to Stage 3 contract design.
