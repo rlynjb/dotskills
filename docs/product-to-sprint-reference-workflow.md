@@ -2,88 +2,25 @@
 
 ## Purpose
 
-This diagram describes how four Agent Arcade skills may support work from product framing through sprint selection. The six phases represent **responsibilities and handoffs**, not a mandatory step-by-step execution script. Teams may tailor the sequence to a ticket's scope and available evidence, while keeping ownership, decision records, and human authorization clear.
+Provide a high-level reference for how four Agent Arcade skills support the six engineering phases from product framing and requirements refinement through sprint selection. The workflow clarifies responsibilities, handoffs, human approval gates, and conditional feedback routes.
 
-## Engineering workflow — primary phases with explicit conditional feedback
+This is a flexible reference architecture, not a mandatory execution sequence. Skills remain independently usable, human authorization is preserved, and proposed feedback loops do not imply automatic invocation or approved integration contracts.
 
-The six numbered phases are the primary workflow. Purple feedback nodes identify each condition; dashed purple arrows connect its origin to the responsible earlier phase. Solid arrows show forward handoffs, including the optional Technical Design bypass. The three Sprint Assessment returns are alternatives selected by the finding.
+## Workflow diagram
 
 ![Aligned product-to-sprint workflow and conditional feedback](https://raw.githubusercontent.com/rlynjb/dotskills/795005fadb68294033255dcf3c7080cdbfe57e3c/docs/product-to-sprint-workflow-aligned.svg)
 
-<!-- The SVG URL is revision-pinned to avoid a stale cached rendering. Update the revision in this image URL whenever the SVG changes. -->
+<!-- The SVG is a temporary fixed-layout representation, not a Mermaid export. Keep it synchronized with the canonical Grid source and update this revision-pinned image URL when the SVG changes. -->
 
-[Mermaid Grid Layout source](product-to-sprint-workflow-grid.mmd) — the canonical editable diagram. The SVG above is the temporary, fixed-layout GitHub display; it is independently drawn, not exported from Mermaid. Keep the SVG synchronized with the Mermaid source whenever workflow relationships, labels, or styling change, and refresh the revision-pinned image link.
-
-GitHub's renderer last displayed Mermaid v12.3.0. Use a Grid-capable Mermaid renderer (the Grid feature is listed in the v12.4.0 release notes) to test the source. Once GitHub supports Grid and the actual rendering is visually verified, replace the temporary SVG with the native Mermaid diagram.
+[Mermaid Grid source](product-to-sprint-workflow-grid.mmd) · [Engineering discussion and next steps](prd-to-sprint-coworker-discussion-next-steps.md)
 
 <details>
-<summary>Mermaid renderer version — GitHub compatibility check</summary>
+<summary>Mermaid renderer compatibility check</summary>
 
 ```mermaid
 info
 ```
 
-This diagnostic reports GitHub's active Mermaid version; it does not by itself establish Grid support.
+The SVG is displayed temporarily until native Mermaid Grid support and rendering are verified on GitHub.
 
 </details>
-
-**Legend**
-
-| Visual element | Meaning |
-| --- | --- |
-| Blue rounded rectangle | Agent skill — specialized work within the workflow. |
-| Yellow rectangle | Collaborative technical activity — performed when deeper technical design is needed. |
-| Green diamond | Human approval or decision gate — a human authorizes progression or makes a decision. |
-| Purple hexagon | Conditional feedback — a finding that may require returning to an earlier phase. |
-| Solid gray arrow | Forward handoff, including the optional technical design bypass. |
-| Dashed purple arrow | Conditional feedback and return path, not automatic invocation. |
-
-The five macro routes remain reference routes, and the product-scope return is a proposed local loop. The diagram does not authorize automatic invocation or imply that local integration contracts have been implemented.
-
-**Local-loop design basis:** Product-scope review (02 → human review → 01 → 02) is the existing illustrative micro loop. Requirements clarification and reassessment (06 → 02 → 06 as needed) is already described in the [coworker discussion notes, integration-level architecture](prd-to-sprint-coworker-discussion-next-steps.md#architecture-at-different-levels). The technical-choice, ticket-revision, contract-clarification, and ticket-decomposition exchanges are additional proposed local mechanics for the existing macro routes, not new workflow-level routes. The three Sprint Assessment branches are alternatives selected by the finding, not mandatory parallel or sequential work.
-
-All local returns are conditional: if a finding cannot be resolved, retain the open decision and follow the applicable stop, defer, or escalation rule. Material scope or technical decisions require the appropriate human owner; any revised ticket requiring publication must return through the applicable approval process before reassessment or sprint selection. The initiator and handoff authority, payload, stop conditions, and invalidated approvals remain subject to Stage 3 contract design.
-
-**Phase responsibilities and outputs:**
-
-| Phase | Responsibility and expected output or decision |
-| --- | --- |
-| 01 — Product Framing | Define goals, scope, and success measures; produce product context or a PRD. |
-| 02 — Requirements Refinement | Clarify requirements, evidence, and open questions; produce a requirements brief. |
-| 03 — Technical Readiness | Explore approach, contracts, risks, and decisions as needed; human owners confirm material decisions. |
-| 04 — Delivery Planning | Organize stories, tasks, and acceptance criteria; produce ticket drafts and open decisions. |
-| 05 — Governance & Review | Review and authorize ticket publication. |
-| 06 — Sprint Planning | Assess estimates, dependencies, and readiness; humans confirm sprint priorities against team capacity. |
-
-**Standalone behavior:** The optional product-context handoff does not require Refine Requirements to wait for a PRD when its normal starting inputs are available. A material proposed change to product scope goes to the responsible human owner. If approved, revisit only the affected product work and use revised context when needed; otherwise follow the applicable stop, defer, or continuation rule. Genuine prerequisites remain mandatory.
-
-## How macro and micro feedback work together
-
-**Macro feedback — where should the issue be resolved?** A workflow-level finding routes back to the responsible phase. For example, unclear requirements discovered during Sprint Assessment return from Phase 6 to Phase 2.
-
-**Micro feedback — how should the participating skills handle the issue?** A local integration contract governs the exchange, trigger, required versus optional context, ownership, failure/stop behavior, and human approval boundary. For example, Refine Requirements may propose a product-scope change for human review and a possible return to PRD Development.
-
-For example, Sprint Assessment may return an unclear requirement to Refine Requirements (macro). If refinement reveals a proposed material product-scope change, the responsible human owner reviews it (micro). If approved, PRD Development revisits the affected product work, revised context flows back to Refine Requirements when needed, and only affected downstream work is revisited.
-
-This is an illustrative proposed scenario, not a required sequence. If the issue can be resolved within Phase 2, the local return is unnecessary. If a revision is declined or deferred, follow the applicable approved continuation or stop rule. Revisit only affected work and re-obtain approvals where changes invalidate them.
-
-The two feedback levels describe scope and responsibility, not merely the number of phases crossed. A workflow-level route may connect two skills directly; a local contract may define the mechanics supporting that route. Not every skill pair needs a feedback loop, and a local loop must not override the broader workflow's governance.
-
-## Why this is a reference workflow, not a rigid script
-
-Different Jira tickets need different levels of refinement and technical design. Requiring every decision and feedback condition to be encoded in the diagram would create unnecessary coupling and imply that the team has agreed to exhaustive routing rules. Instead, the diagram establishes stable **responsibilities, expected handoffs, and human authorization boundaries**, leaving each phase free to adapt its methods, evidence gathering, and depth of analysis.
-
-## Design decisions
-
-- **Six phases, four skills.** Phases describe responsibilities; not every phase needs a standalone skill.
-- **Technical Design is conditional.** Requirements can move directly to ticket decomposition when deeper design is not needed.
-- **Feedback is normal and multilevel.** Preserve the five workflow-level reference routes. Define local feedback agreements only when evidence or intended design warrants them, keeping independently useful skills loosely coupled. The shown routes are examples, not a complete decision tree.
-- **Selective re-entry.** Resolve issues within the smallest appropriate ownership boundary, then revisit affected downstream artifacts and approvals; do not rerun the entire workflow by default.
-- **Human control stays explicit.** Ticket publication requires authorization, and sprint selection is a team decision. Material technical decisions are confirmed with their owners as appropriate.
-- **Contracts remain important.** Each skill should identify its responsibility, the information it needs, and the findings or artifacts it provides. The detailed execution rules belong in the skill instructions and associated contracts, not in this high-level diagram. Stage 1 establishes macro routing; Stage 2 investigates current responsibilities and feedback evidence; Stage 3 defines individual skill guarantees and justified local handoffs using [Skill Contract Design](../skills/skill-contract-design/SKILL.md); Stage 4 implements explicitly approved agreements; Stage 5 evaluates standalone, integration, and end-to-end feedback behavior.
-
-**Implementation note:** This is a proposed reference presentation based on the existing Agent Arcade product-to-sprint diagram. It does not establish that every handoff or feedback route has already been implemented or evaluated in Codex. Changes to published tickets should pass through the applicable review and authorization process again.
-
-## Short team presentation description
-
-> This is a reference workflow, not a fixed execution script. We use six phases to clarify who owns each type of work, four existing agent skills to support the process, and explicit human checkpoints for publishing and sprint selection. Teams can skip unnecessary technical design and revisit earlier phases when new information appears. We distinguish broader workflow-level feedback (where to return) from local skill-level feedback (how to handle the return), preserving human authority and revisiting only affected work. The goal is flexibility within clear responsibilities and boundaries.
