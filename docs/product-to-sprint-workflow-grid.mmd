@@ -1,0 +1,74 @@
+---
+config:
+  layout: grid
+  theme: default
+  look: classic
+  grid:
+    rowGap: 48
+    columnGap: 95
+    cellGap: 18
+    lineHops: arc
+    placements:
+      A: { row: 1, column: 1 }
+      B: { row: 2, column: 1 }
+      C: { row: 3, column: 1 }
+      D: { row: 4, column: 1 }
+      E: { row: 5, column: 1 }
+      F: { row: 6, column: 1 }
+      G: { row: 7, column: 1 }
+      R1: { row: 2, column: 2 }
+      R2: { row: 4, column: 2 }
+      R3: { row: 5, column: 2 }
+      R4: { row: 6, column: 2 }
+      R5: { row: 6, column: 2 }
+      R6: { row: 6, column: 2 }
+---
+flowchart TB
+    A("01 · Product Framing<br/>PRD Development")
+    B("02 · Requirements Refinement<br/>Refine Requirements")
+    C["03 · Technical Readiness<br/>Technical Design — optional"]
+    D("04 · Delivery Planning<br/>Jira Ticket Decomposition")
+    E{"05 · Governance & Review<br/>Human approval"}
+    F("06 · Sprint Planning<br/>Sprint Assessment")
+    G{"Sprint Selection<br/>Human decision"}
+
+    R1{{"02 → 01<br/>Product scope change<br/>Product owner review"}}
+    R2{{"04 → 03<br/>Unresolved technical choice"}}
+    R3{{"05 → 04<br/>Ticket revisions required"}}
+    R4{{"06 → 02<br/>Unclear requirements"}}
+    R5{{"06 → 03<br/>Missing or changed contract"}}
+    R6{{"06 → 04<br/>Oversized or poorly divided tickets"}}
+
+    %% Primary workflow (edges 0–6)
+    A -->|"Optional context"| B
+    B -->|"Design needed"| C
+    B -->|"Skip design"| D
+    C --> D
+    D --> E
+    E -->|"Authorized tickets"| F
+    F --> G
+
+    %% Conditional feedback (edges 7–18)
+    B -.-> R1
+    R1 -.->|"If approved"| A
+    D -.-> R2
+    R2 -.-> C
+    E -.-> R3
+    R3 -.-> D
+    F -.-> R4
+    R4 -.-> B
+    F -.-> R5
+    R5 -.-> C
+    F -.-> R6
+    R6 -.-> D
+
+    classDef skill fill:#dbeafe,stroke:#4478b5,color:#16385d,stroke-width:2px
+    classDef activity fill:#fef3c7,stroke:#b78b34,color:#594316,stroke-width:2px
+    classDef gate fill:#dcfce7,stroke:#38865b,color:#154b30,stroke-width:2px
+    classDef feedback fill:#ede9fe,stroke:#8b5bbd,color:#4c2879,stroke-width:1.5px
+    class A,B,D,F skill
+    class C activity
+    class E,G gate
+    class R1,R2,R3,R4,R5,R6 feedback
+    linkStyle 0,1,2,3,4,5,6 stroke:#64748b,stroke-width:2px
+    linkStyle 7,8,9,10,11,12,13,14,15,16,17,18 stroke:#8b5bbd,stroke-width:1.5px,stroke-dasharray:6 4,color:#8b5bbd
