@@ -8,9 +8,11 @@ This diagram describes how four Agent Arcade skills may support work from produc
 
 The six numbered phases are the primary workflow. Purple feedback nodes identify each condition; dashed purple arrows connect its origin to the responsible earlier phase. Solid arrows show forward handoffs, including the optional Technical Design bypass. The three Sprint Assessment returns are alternatives selected by the finding.
 
-![Aligned product-to-sprint workflow and conditional feedback](product-to-sprint-workflow-aligned.svg)
+![Aligned product-to-sprint workflow and conditional feedback](https://raw.githubusercontent.com/rlynjb/dotskills/795005fadb68294033255dcf3c7080cdbfe57e3c/docs/product-to-sprint-workflow-aligned.svg)
 
-[Mermaid Grid Layout source](product-to-sprint-workflow-grid.mmd) — the canonical editable diagram. The SVG above is the temporary, fixed-layout GitHub display; it is independently drawn, not exported from Mermaid. Keep the SVG synchronized with the Mermaid source whenever workflow relationships, labels, or styling change.
+<!-- The SVG URL is revision-pinned to avoid a stale cached rendering. Update the revision in this image URL whenever the SVG changes. -->
+
+[Mermaid Grid Layout source](product-to-sprint-workflow-grid.mmd) — the canonical editable diagram. The SVG above is the temporary, fixed-layout GitHub display; it is independently drawn, not exported from Mermaid. Keep the SVG synchronized with the Mermaid source whenever workflow relationships, labels, or styling change, and refresh the revision-pinned image link.
 
 GitHub's renderer last displayed Mermaid v12.3.0. Use a Grid-capable Mermaid renderer (the Grid feature is listed in the v12.4.0 release notes) to test the source. Once GitHub supports Grid and the actual rendering is visually verified, replace the temporary SVG with the native Mermaid diagram.
 
@@ -36,7 +38,7 @@ This diagnostic reports GitHub's active Mermaid version; it does not by itself e
 | Solid gray arrow | Forward handoff, including the optional technical design bypass. |
 | Dashed purple arrow | Conditional feedback and return path, not automatic invocation. |
 
- The five macro routes remain reference routes, and the product-scope return is a proposed local loop. The diagram does not authorize automatic invocation or imply that local integration contracts have been implemented.
+The five macro routes remain reference routes, and the product-scope return is a proposed local loop. The diagram does not authorize automatic invocation or imply that local integration contracts have been implemented.
 
 **Local-loop design basis:** Product-scope review (02 → human review → 01 → 02) is the existing illustrative micro loop. Requirements clarification and reassessment (06 → 02 → 06 as needed) is already described in the [coworker discussion notes, integration-level architecture](prd-to-sprint-coworker-discussion-next-steps.md#architecture-at-different-levels). The technical-choice, ticket-revision, contract-clarification, and ticket-decomposition exchanges are additional proposed local mechanics for the existing macro routes, not new workflow-level routes. The three Sprint Assessment branches are alternatives selected by the finding, not mandatory parallel or sequential work.
 
