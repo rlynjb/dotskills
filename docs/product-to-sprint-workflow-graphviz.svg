@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Drawing commands from Graphviz 2.42.4 dot render; metadata compacted. Regenerate with dot -Tsvg product-to-sprint-workflow.dot. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="712pt" height="921pt" viewBox="0 0 711.5 921" role="img" aria-labelledby="title"><title id="title">Product-to-Sprint Graphviz workflow</title><g transform="translate(18 903)">
+<polygon fill="#ffffff" stroke="transparent" points="-18,18 -18,-903 693.5,-903 693.5,18 -18,18"/>
+<g><title>A-&gt;B</title>
+<path fill="none" stroke="#64748b" stroke-width="1.8" d="M183.5,-760.94C183.5,-760.94 183.5,-724.3 183.5,-724.3"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.8" points="186.13,-724.3 183.5,-716.8 180.88,-724.3 186.13,-724.3"/>
+<text text-anchor="middle" x="147.5" y="-745.62" font-family="Arial" font-size="10" fill="#475569">Optional context</text>
+</g>
+<g><title>B-&gt;C</title>
+<path fill="none" stroke="#64748b" stroke-width="1.8" d="M183.5,-669.44C183.5,-669.44 183.5,-632.8 183.5,-632.8"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.8" points="186.13,-632.8 183.5,-625.3 180.88,-632.8 186.13,-632.8"/>
+<text text-anchor="middle" x="150.5" y="-654.12" font-family="Arial" font-size="10" fill="#475569">Design needed</text>
+</g>
+<g><title>B-&gt;D</title>
+<path fill="none" stroke="#64748b" stroke-width="1.8" d="M69.73,-693C58.98,-693 52,-693 52,-693 52,-693 52,-519 52,-519 52,-519 62.23,-519 62.23,-519"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.8" points="62.23,-521.63 69.73,-519 62.23,-516.38 62.23,-521.63"/>
+<text text-anchor="middle" x="26" y="-612.75" font-family="Arial" font-size="10" fill="#475569">Skip design</text>
+</g>
+<g><title>B-&gt;R1</title>
+<path fill="none" stroke="#8b5bbd" stroke-width="1.5" stroke-dasharray="5,2" d="M297.17,-684C297.17,-684 426.87,-684 426.87,-684"/>
+<polygon fill="#8b5bbd" stroke="#8b5bbd" stroke-width="1.5" points="426.87,-686.63 434.37,-684 426.87,-681.38 426.87,-686.63"/>
+</g>
+<g><title>C-&gt;D</title>
+<path fill="none" stroke="#64748b" stroke-width="1.8" d="M183.5,-577.64C183.5,-577.64 183.5,-550.02 183.5,-550.02"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.8" points="186.13,-550.02 183.5,-542.52 180.88,-550.02 186.13,-550.02"/>
+</g>
+<g><title>D-&gt;E</title>
+<path fill="none" stroke="#64748b" stroke-width="1.8" d="M183.5,-495.02C183.5,-495.02 183.5,-467.55 183.5,-467.55"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.8" points="186.13,-467.55 183.5,-460.05 180.88,-467.55 186.13,-467.55"/>
+</g>
+<g><title>D-&gt;R2</title>
+<path fill="none" stroke="#8b5bbd" stroke-width="1.5" stroke-dasharray="5,2" d="M297.17,-512C297.17,-512 427.19,-512 427.19,-512"/>
+<polygon fill="#8b5bbd" stroke="#8b5bbd" stroke-width="1.5" points="427.19,-514.63 434.69,-512 427.19,-509.38 427.19,-514.63"/>
+</g>
+<g><title>E-&gt;F</title>
+<path fill="none" stroke="#64748b" stroke-width="1.8" d="M183.5,-383.94C183.5,-383.94 183.5,-356.18 183.5,-356.18"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.8" points="186.13,-356.18 183.5,-348.68 180.88,-356.18 186.13,-356.18"/>
+<text text-anchor="middle" x="144" y="-373.06" font-family="Arial" font-size="10" fill="#475569">Authorized tickets</text>
+</g>
+<g><title>E-&gt;R3</title>
+<path fill="none" stroke="#8b5bbd" stroke-width="1.5" stroke-dasharray="5,2" d="M252.39,-407C252.39,-407 444.93,-407 444.93,-407"/>
+<polygon fill="#8b5bbd" stroke="#8b5bbd" stroke-width="1.5" points="444.93,-409.63 452.43,-407 444.93,-404.38 444.93,-409.63"/>
+</g>
+<g><title>F-&gt;G</title>
+<path fill="none" stroke="#64748b" stroke-width="1.8" d="M115.4,-301.02C115.4,-301.02 115.4,-60.74 115.4,-60.74"/>
+<polygon fill="#64748b" stroke="#64748b" stroke-width="1.8" points="118.03,-60.74 115.4,-53.24 112.78,-60.74 118.03,-60.74"/>
+</g>
+<g><title>F-&gt;R4</title>
+<path fill="none" stroke="#8b5bbd" stroke-width="1.5" stroke-dasharray="5,2" d="M297.17,-333C297.17,-333 429.37,-333 429.37,-333"/>
+<polygon fill="#8b5bbd" stroke="#8b5bbd" stroke-width="1.5" points="429.37,-335.63 436.87,-333 429.37,-330.38 429.37,-335.63"/>
+</g>
+<g><title>F-&gt;R5</title>
+<path fill="none" stroke="#8b5bbd" stroke-width="1.5" stroke-dasharray="5,2" d="M251.6,-301.28C251.6,-272.27 251.6,-227 251.6,-227 251.6,-227 434.01,-227 434.01,-227"/>
+<polygon fill="#8b5bbd" stroke="#8b5bbd" stroke-width="1.5" points="434.01,-229.63 441.51,-227 434.01,-224.38 434.01,-229.63"/>
+</g>
+<g><title>F-&gt;R6</title>
+<path fill="none" stroke="#8b5bbd" stroke-width="1.5" stroke-dasharray="5,2" d="M160.8,-301.45C160.8,-252.03 160.8,-142 160.8,-142 160.8,-142 411.77,-142 411.77,-142"/>
+<polygon fill="#8b5bbd" stroke="#8b5bbd" stroke-width="1.5" points="411.77,-144.63 419.27,-142 411.77,-139.38 411.77,-144.63"/>
+</g>
+<g><title>R1-&gt;A</title>
+<path fill="none" stroke="#8b5bbd" stroke-width="1.5" stroke-dasharray="5,2" d="M426.75,-697.39C426.75,-715.57 426.75,-784 426.75,-784 426.75,-784 304.79,-784 304.79,-784"/>
+<polygon fill="#8b5bbd" stroke="#8b5bbd" stroke-width="1.5" points="304.79,-781.38 297.29,-784 304.79,-786.63 304.79,-781.38"/>
+<text text-anchor="middle" x="384.58" y="-787" font-family="Arial" font-size="10" fill="#71449f">If approved</text>
+</g>
+<g><title>R2-&gt;C</title>
+<path fill="none" stroke="#8b5bbd" stroke-width="1.5" stroke-dasharray="5,2" d="M504.83,-548.47C504.83,-574.72 504.83,-609 504.83,-609 504.83,-609 304.74,-609 304.74,-609"/>
+<polygon fill="#8b5bbd" stroke="#8b5bbd" stroke-width="1.5" points="304.74,-606.38 297.24,-609 304.74,-611.63 304.74,-606.38"/>
+</g>
+<g><title>R3-&gt;D</title>
+<path fill="none" stroke="#8b5bbd" stroke-width="1.5" stroke-dasharray="5,2" d="M452.37,-437C428.19,-437 408.9,-437 408.9,-437 408.9,-437 408.9,-506 408.9,-506 408.9,-506 304.69,-506 304.69,-506"/>
+<polygon fill="#8b5bbd" stroke="#8b5bbd" stroke-width="1.5" points="304.69,-503.38 297.19,-506 304.69,-508.63 304.69,-503.38"/>
+</g>
+<g><title>R4-&gt;B</title>
+<path fill="none" stroke="#8b5bbd" stroke-width="1.5" stroke-dasharray="5,2" d="M454.71,-341C424.36,-341 398.3,-341 398.3,-341 398.3,-341 398.3,-677 398.3,-677 398.3,-677 304.69,-677 304.69,-677"/>
+<polygon fill="#8b5bbd" stroke="#8b5bbd" stroke-width="1.5" points="304.69,-674.38 297.19,-677 304.69,-679.63 304.69,-674.38"/>
+</g>
+<g><title>R5-&gt;C</title>
+<path fill="none" stroke="#8b5bbd" stroke-width="1.5" stroke-dasharray="5,2" d="M439.14,-246C410.64,-246 387.7,-246 387.7,-246 387.7,-246 387.7,-593 387.7,-593 387.7,-593 304.74,-593 304.74,-593"/>
+<polygon fill="#8b5bbd" stroke="#8b5bbd" stroke-width="1.5" points="304.74,-590.38 297.24,-593 304.74,-595.63 304.74,-590.38"/>
+</g>
+<g><title>R6-&gt;D</title>
+<path fill="none" stroke="#8b5bbd" stroke-width="1.5" stroke-dasharray="5,2" d="M451.34,-160C412.69,-160 377.1,-160 377.1,-160 377.1,-160 377.1,-501 377.1,-501 377.1,-501 304.74,-501 304.74,-501"/>
+<polygon fill="#8b5bbd" stroke="#8b5bbd" stroke-width="1.5" points="304.74,-498.38 297.24,-501 304.74,-503.63 304.74,-498.38"/>
+</g>
+<text text-anchor="middle" x="183.5" y="-857.8" font-family="Arial" font-size="14" fill="#24364a">PRIMARY WORKFLOW</text>
+<text text-anchor="middle" x="547.5" y="-857.8" font-family="Arial" font-size="14" fill="#71449f">CONDITIONAL FEEDBACK</text>
+<g><title>A</title>
+<path fill="#dbeafe" stroke="#4478b5" stroke-width="1.5" d="M285,-808C285,-808 82,-808 82,-808 76,-808 70,-802 70,-796 70,-796 70,-773 70,-773 70,-767 76,-761 82,-761 82,-761 285,-761 285,-761 291,-761 297,-767 297,-773 297,-773 297,-796 297,-796 297,-802 291,-808 285,-808"/>
+<text text-anchor="middle" x="183.5" y="-787.9" font-family="Arial" font-size="12" fill="#16385d">01 · Product Framing</text>
+<text text-anchor="middle" x="183.5" y="-774.9" font-family="Arial" font-size="12" fill="#16385d">PRD Development</text>
+</g>
+<g><title>B</title>
+<path fill="#dbeafe" stroke="#4478b5" stroke-width="1.5" d="M285,-716.5C285,-716.5 82,-716.5 82,-716.5 76,-716.5 70,-710.5 70,-704.5 70,-704.5 70,-681.5 70,-681.5 70,-675.5 76,-669.5 82,-669.5 82,-669.5 285,-669.5 285,-669.5 291,-669.5 297,-675.5 297,-681.5 297,-681.5 297,-704.5 297,-704.5 297,-710.5 291,-716.5 285,-716.5"/>
+<text text-anchor="middle" x="183.5" y="-696.4" font-family="Arial" font-size="12" fill="#16385d">02 · Requirements Refinement</text>
+<text text-anchor="middle" x="183.5" y="-683.4" font-family="Arial" font-size="12" fill="#16385d">Refine Requirements</text>
+</g>
+<g><title>C</title>
+<polygon fill="#fef3c7" stroke="#b78b34" stroke-width="1.5" points="297,-625 70,-625 70,-578 297,-578 297,-625"/>
+<text text-anchor="middle" x="183.5" y="-604.9" font-family="Arial" font-size="12" fill="#594316">03 · Technical Readiness</text>
+<text text-anchor="middle" x="183.5" y="-591.9" font-family="Arial" font-size="12" fill="#594316">Technical Design — optional</text>
+</g>
+<g><title>D</title>
+<path fill="#dbeafe" stroke="#4478b5" stroke-width="1.5" d="M285,-542.5C285,-542.5 82,-542.5 82,-542.5 76,-542.5 70,-536.5 70,-530.5 70,-530.5 70,-507.5 70,-507.5 70,-501.5 76,-495.5 82,-495.5 82,-495.5 285,-495.5 285,-495.5 291,-495.5 297,-501.5 297,-507.5 297,-507.5 297,-530.5 297,-530.5 297,-536.5 291,-542.5 285,-542.5"/>
+<text text-anchor="middle" x="183.5" y="-522.4" font-family="Arial" font-size="12" fill="#16385d">04 · Delivery Planning</text>
+<text text-anchor="middle" x="183.5" y="-509.4" font-family="Arial" font-size="12" fill="#16385d">Jira Ticket Decomposition</text>
+</g>
+<g><title>E</title>
+<polygon fill="#dcfce7" stroke="#38865b" stroke-width="1.5" points="183.5,-460 70,-422 183.5,-384 297,-422 183.5,-460"/>
+<text text-anchor="middle" x="183.5" y="-425.4" font-family="Arial" font-size="12" fill="#154b30">05 · Governance &amp; Review</text>
+<text text-anchor="middle" x="183.5" y="-412.4" font-family="Arial" font-size="12" fill="#154b30">Human approval</text>
+</g>
+<g><title>F</title>
+<path fill="#dbeafe" stroke="#4478b5" stroke-width="1.5" d="M285,-348.5C285,-348.5 82,-348.5 82,-348.5 76,-348.5 70,-342.5 70,-336.5 70,-336.5 70,-313.5 70,-313.5 70,-307.5 76,-301.5 82,-301.5 82,-301.5 285,-301.5 285,-301.5 291,-301.5 297,-307.5 297,-313.5 297,-313.5 297,-336.5 297,-336.5 297,-342.5 291,-348.5 285,-348.5"/>
+<text text-anchor="middle" x="183.5" y="-328.4" font-family="Arial" font-size="12" fill="#16385d">06 · Sprint Planning</text>
+<text text-anchor="middle" x="183.5" y="-315.4" font-family="Arial" font-size="12" fill="#16385d">Sprint Assessment</text>
+</g>
+<g><title>G</title>
+<polygon fill="#dcfce7" stroke="#38865b" stroke-width="1.5" points="183.5,-76 70,-38 183.5,0 297,-38 183.5,-76"/>
+<text text-anchor="middle" x="183.5" y="-41.4" font-family="Arial" font-size="12" fill="#154b30">Sprint Selection</text>
+<text text-anchor="middle" x="183.5" y="-28.4" font-family="Arial" font-size="12" fill="#154b30">Human decision</text>
+</g>
+<g><title>R1</title>
+<polygon fill="#ede9fe" stroke="#8b5bbd" stroke-width="1.5" points="675.5,-693 611.5,-731 483.5,-731 419.5,-693 483.5,-655 611.5,-655 675.5,-693"/>
+<text text-anchor="middle" x="547.5" y="-702.9" font-family="Arial" font-size="12" fill="#4c2879">02 → 01</text>
+<text text-anchor="middle" x="547.5" y="-689.9" font-family="Arial" font-size="12" fill="#4c2879">Product scope change</text>
+<text text-anchor="middle" x="547.5" y="-676.9" font-family="Arial" font-size="12" fill="#4c2879">Product owner review</text>
+</g>
+<g><title>R2</title>
+<polygon fill="#ede9fe" stroke="#8b5bbd" stroke-width="1.5" points="675.5,-519 611.5,-548 483.5,-548 419.5,-519 483.5,-490 611.5,-490 675.5,-519"/>
+<text text-anchor="middle" x="547.5" y="-522.4" font-family="Arial" font-size="12" fill="#4c2879">04 → 03</text>
+<text text-anchor="middle" x="547.5" y="-509.4" font-family="Arial" font-size="12" fill="#4c2879">Unresolved technical choice</text>
+</g>
+<g><title>R3</title>
+<polygon fill="#ede9fe" stroke="#8b5bbd" stroke-width="1.5" points="675.5,-422 611.5,-451 483.5,-451 419.5,-422 483.5,-393 611.5,-393 675.5,-422"/>
+<text text-anchor="middle" x="547.5" y="-425.4" font-family="Arial" font-size="12" fill="#4c2879">05 → 04</text>
+<text text-anchor="middle" x="547.5" y="-412.4" font-family="Arial" font-size="12" fill="#4c2879">Ticket revisions required</text>
+</g>
+<g><title>R4</title>
+<polygon fill="#ede9fe" stroke="#8b5bbd" stroke-width="1.5" points="675.5,-325 611.5,-354 483.5,-354 419.5,-325 483.5,-296 611.5,-296 675.5,-325"/>
+<text text-anchor="middle" x="547.5" y="-328.4" font-family="Arial" font-size="12" fill="#4c2879">06 → 02</text>
+<text text-anchor="middle" x="547.5" y="-315.4" font-family="Arial" font-size="12" fill="#4c2879">Unclear requirements</text>
+</g>
+<g><title>R5</title>
+<polygon fill="#ede9fe" stroke="#8b5bbd" stroke-width="1.5" points="675.5,-237 611.5,-266 483.5,-266 419.5,-237 483.5,-208 611.5,-208 675.5,-237"/>
+<text text-anchor="middle" x="547.5" y="-240.4" font-family="Arial" font-size="12" fill="#4c2879">06 → 03</text>
+<text text-anchor="middle" x="547.5" y="-227.4" font-family="Arial" font-size="12" fill="#4c2879">Missing or changed contract</text>
+</g>
+<g><title>R6</title>
+<polygon fill="#ede9fe" stroke="#8b5bbd" stroke-width="1.5" points="675.5,-142 611.5,-178 483.5,-178 419.5,-142 483.5,-106 611.5,-106 675.5,-142"/>
+<text text-anchor="middle" x="547.5" y="-151.9" font-family="Arial" font-size="12" fill="#4c2879">06 → 04</text>
+<text text-anchor="middle" x="547.5" y="-138.9" font-family="Arial" font-size="12" fill="#4c2879">Oversized or poorly</text>
+<text text-anchor="middle" x="547.5" y="-125.9" font-family="Arial" font-size="12" fill="#4c2879">divided tickets</text>
+</g>
+</g></svg>
