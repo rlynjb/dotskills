@@ -6,97 +6,26 @@ This diagram describes how four Agent Arcade skills may support work from produc
 
 ## Engineering workflow — primary phases with explicit conditional feedback
 
-### Mermaid renderer version (GitHub compatibility check)
+The six numbered phases are the primary workflow. Purple feedback nodes identify each condition; dashed purple arrows connect its origin to the responsible earlier phase. Solid arrows show forward handoffs, including the optional Technical Design bypass. The three Sprint Assessment returns are alternatives selected by the finding.
 
-GitHub renders this diagnostic using its active Mermaid version. Check the displayed version before testing the Grid Layout source. This checks the version only, not whether Grid Layout is enabled.
+![Aligned product-to-sprint workflow and conditional feedback](product-to-sprint-workflow-aligned.svg)
+
+[Mermaid Grid Layout source](product-to-sprint-workflow-grid.mmd) — the canonical editable diagram. The SVG above is the temporary, fixed-layout GitHub display; it is independently drawn, not exported from Mermaid. Keep the SVG synchronized with the Mermaid source whenever workflow relationships, labels, or styling change.
+
+GitHub's renderer last displayed Mermaid v12.3.0. Use a Grid-capable Mermaid renderer (the Grid feature is listed in the v12.4.0 release notes) to test the source. Once GitHub supports Grid and the actual rendering is visually verified, replace the temporary SVG with the native Mermaid diagram.
+
+<details>
+<summary>Mermaid renderer version — GitHub compatibility check</summary>
 
 ```mermaid
 info
 ```
 
-The six numbered phases are the primary workflow. Purple feedback nodes identify each condition; dashed purple arrows connect its origin to the responsible earlier phase. Solid arrows show forward handoffs, including the optional Technical Design bypass. The three Sprint Assessment returns are alternatives selected by the finding.
-
-![Aligned product-to-sprint workflow and conditional feedback](product-to-sprint-workflow-aligned.svg)
-
-The SVG above is a fixed-layout representation of the workflow, not a Mermaid export. It keeps the phases on the left and the feedback conditions on the right in GitHub regardless of its Mermaid renderer.
-
-The [Mermaid Grid Layout source](product-to-sprint-workflow-grid.mmd) assigns every node an explicit row and column, using a unique cell for each node. Use Mermaid 12.4.0 or later (the Grid feature is listed in the 12.4.0 release notes). Its exact edge routing depends on the renderer. The Grid rendering has not yet been visually verified. The standard Mermaid version below remains available as a compatibility fallback; its automatic layout may scatter nodes. When changing the architecture, synchronize the SVG, Grid source, and compatibility diagram.
-
-<details>
-<summary>Standard Mermaid fallback (automatic layout)</summary>
-
-```mermaid
-flowchart TB
-    A("01 · Product Framing<br/>PRD Development")
-    B("02 · Requirements Refinement<br/>Refine Requirements")
-    C["03 · Technical Readiness<br/>Technical Design — optional"]
-    D("04 · Delivery Planning<br/>Jira Ticket Decomposition")
-    E{"05 · Governance & Review<br/>Human approval"}
-    F("06 · Sprint Planning<br/>Sprint Assessment")
-    G{"Sprint Selection<br/>Human decision"}
-
-    R1{{"02 → 01<br/>Product scope change<br/>Product owner review"}}
-    R2{{"04 → 03<br/>Unresolved technical choice"}}
-    R3{{"05 → 04<br/>Ticket revisions required"}}
-    R4{{"06 → 02<br/>Unclear requirements"}}
-    R5{{"06 → 03<br/>Missing or changed contract"}}
-    R6{{"06 → 04<br/>Oversized or poorly divided tickets"}}
-
-    %% Primary workflow (edges 0–6)
-    A -->|"Optional context"| B
-    B -->|"Design needed"| C
-    B -->|"Skip design"| D
-    C --> D
-    D --> E
-    E -->|"Authorized tickets"| F
-    F --> G
-
-    %% Conditional feedback (edges 7–18)
-    B -.-> R1
-    R1 -.->|"If approved"| A
-    D -.-> R2
-    R2 -.-> C
-    E -.-> R3
-    R3 -.-> D
-    F -.-> R4
-    R4 -.-> B
-    F -.-> R5
-    R5 -.-> C
-    F -.-> R6
-    R6 -.-> D
-
-    classDef skill fill:#dbeafe,stroke:#4478b5,color:#16385d,stroke-width:2px
-    classDef activity fill:#fef3c7,stroke:#b78b34,color:#594316,stroke-width:2px
-    classDef gate fill:#dcfce7,stroke:#38865b,color:#154b30,stroke-width:2px
-    classDef feedback fill:#ede9fe,stroke:#8b5bbd,color:#4c2879,stroke-width:1.5px
-    class A,B,D,F skill
-    class C activity
-    class E,G gate
-    class R1,R2,R3,R4,R5,R6 feedback
-    linkStyle 0,1,2,3,4,5,6 stroke:#64748b,stroke-width:2px
-    linkStyle 7,8,9,10,11,12,13,14,15,16,17,18 stroke:#8b5bbd,stroke-width:1.5px,stroke-dasharray:6 4,color:#8b5bbd
-```
+This diagnostic reports GitHub's active Mermaid version; it does not by itself establish Grid support.
 
 </details>
 
 **Legend:** Blue rounded rectangles = agent skills; yellow rectangle = collaborative technical activity; green diamonds = human decision gates; purple hexagons = conditional feedback. Solid gray arrows = forward workflow; dashed purple arrows = conditional feedback and return path. The five macro routes remain reference routes, and the product-scope return is a proposed local loop. The diagram does not authorize automatic invocation or imply that local integration contracts have been implemented.
-
-<details>
-<summary>Graphviz alternative — aligned columns with rank-independent feedback</summary>
-
-![Graphviz product-to-sprint workflow](product-to-sprint-workflow-graphviz.svg)
-
-[Graphviz DOT source](product-to-sprint-workflow.dot). Rendered with Graphviz 2.42.4 using `rankdir=TB`, `splines=ortho`, same-rank constraints and separate node groups. Conditional feedback edges use `constraint=false` so they do not affect rank assignment. Invisible spacer nodes and edges control layout only; they do not represent workflow steps. The visible graph preserves the seven forward paths and twelve conditional edges in the Mermaid source.
-
-To regenerate from the `docs/` directory:
-
-```sh
-dot -Tsvg product-to-sprint-workflow.dot -o product-to-sprint-workflow-graphviz.svg
-```
-
-This is an alternative presentation, not a new execution model. If adopted, keep the source and exported SVG synchronized with the workflow architecture.
-
-</details>
 
 **Local-loop design basis:** Product-scope review (02 → human review → 01 → 02) is the existing illustrative micro loop. Requirements clarification and reassessment (06 → 02 → 06 as needed) is already described in the [coworker discussion notes, integration-level architecture](prd-to-sprint-coworker-discussion-next-steps.md#architecture-at-different-levels). The technical-choice, ticket-revision, contract-clarification, and ticket-decomposition exchanges are additional proposed local mechanics for the existing macro routes, not new workflow-level routes. The three Sprint Assessment branches are alternatives selected by the finding, not mandatory parallel or sequential work.
 
