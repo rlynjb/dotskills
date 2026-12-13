@@ -8,7 +8,9 @@ This is a flexible reference architecture, not a mandatory execution sequence. S
 
 ## Workflow diagram
 
-![Aligned product-to-sprint workflow and conditional feedback](https://raw.githubusercontent.com/rlynjb/dotskills/795005fadb68294033255dcf3c7080cdbfe57e3c/docs/product-to-sprint-workflow-aligned.svg)
+Human roles and responsibilities are proposed for team review.
+
+![Aligned product-to-sprint workflow and conditional feedback](https://raw.githubusercontent.com/rlynjb/dotskills/f252f1105391f9eb788a1096f1d49e1d30c90177/docs/product-to-sprint-workflow-aligned.svg)
 
 <!-- The SVG is a temporary fixed-layout representation, not a Mermaid export. Keep it synchronized with the canonical Grid source and update this revision-pinned image URL when the SVG changes. -->
 
