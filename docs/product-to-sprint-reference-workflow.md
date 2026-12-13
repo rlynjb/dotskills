@@ -8,7 +8,14 @@ This diagram describes how four Agent Arcade skills may support work from produc
 
 The six numbered phases are the primary workflow. Purple feedback nodes identify each condition; dashed purple arrows connect its origin to the responsible earlier phase. Solid arrows show forward handoffs, including the optional Technical Design bypass. The three Sprint Assessment returns are alternatives selected by the finding.
 
-The [experimental Grid Layout source](product-to-sprint-workflow-grid.mmd) uses explicit two-column placement in Mermaid v12.3.0+. The diagram below uses standard Mermaid syntax for compatibility with GitHub and older renderers. Both encode the same nodes and edges; only layout configuration differs. When editing the architecture, keep the two representations synchronized.
+![Aligned product-to-sprint workflow and conditional feedback](product-to-sprint-workflow-aligned.svg)
+
+The SVG above is a fixed-layout representation of the workflow, not a Mermaid export. It keeps the phases on the left and the feedback conditions on the right in GitHub regardless of its Mermaid renderer.
+
+The [Mermaid Grid Layout source](product-to-sprint-workflow-grid.mmd) assigns every node an explicit row and column, using a unique cell for each node. Use Mermaid 12.4.0 or later (the Grid feature is listed in the 12.4.0 release notes). Its exact edge routing depends on the renderer. The Grid rendering has not yet been visually verified. The standard Mermaid version below remains available as a compatibility fallback; its automatic layout may scatter nodes. When changing the architecture, synchronize the SVG, Grid source, and compatibility diagram.
+
+<details>
+<summary>Standard Mermaid fallback (automatic layout)</summary>
 
 ```mermaid
 flowchart TB
@@ -61,6 +68,8 @@ flowchart TB
     linkStyle 0,1,2,3,4,5,6 stroke:#64748b,stroke-width:2px
     linkStyle 7,8,9,10,11,12,13,14,15,16,17,18 stroke:#8b5bbd,stroke-width:1.5px,stroke-dasharray:6 4,color:#8b5bbd
 ```
+
+</details>
 
 **Legend:** Blue rounded rectangles = agent skills; yellow rectangle = collaborative technical activity; green diamonds = human decision gates; purple hexagons = conditional feedback. Solid gray arrows = forward workflow; dashed purple arrows = conditional feedback and return path. The five macro routes remain reference routes, and the product-scope return is a proposed local loop. The diagram does not authorize automatic invocation or imply that local integration contracts have been implemented.
 
