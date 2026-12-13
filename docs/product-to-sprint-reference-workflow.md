@@ -6,6 +6,14 @@ This diagram describes how four Agent Arcade skills may support work from produc
 
 ## Engineering workflow — primary phases with explicit conditional feedback
 
+### Mermaid renderer version (GitHub compatibility check)
+
+GitHub renders this diagnostic using its active Mermaid version. Check the displayed version before testing the Grid Layout source. This checks the version only, not whether Grid Layout is enabled.
+
+```mermaid
+info
+```
+
 The six numbered phases are the primary workflow. Purple feedback nodes identify each condition; dashed purple arrows connect its origin to the responsible earlier phase. Solid arrows show forward handoffs, including the optional Technical Design bypass. The three Sprint Assessment returns are alternatives selected by the finding.
 
 ![Aligned product-to-sprint workflow and conditional feedback](product-to-sprint-workflow-aligned.svg)
