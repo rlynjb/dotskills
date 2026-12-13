@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1080" width="880" height="1080" role="img" aria-labelledby="title desc">
+<title id="title">Product-to-Sprint — primary workflow and conditional feedback</title>
+<desc id="desc">Six engineering phases and sprint selection on the left. Six feedback conditions on the right. Solid gray arrows progress forward; dashed purple arrows connect sources to conditions and return to earlier phases.</desc>
+<defs>
+  <marker id="forward" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/></marker>
+  <marker id="feedback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8052b1"/></marker>
+</defs>
+<rect width="880" height="1080" rx="12" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="200" y="30" fill="#24364a" font-size="19" font-weight="700" text-anchor="middle">PRIMARY WORKFLOW</text>
+<text x="705" y="30" fill="#71449f" font-size="19" font-weight="700" text-anchor="middle">CONDITIONAL FEEDBACK</text>
+<path d="M200 136 V184" fill="none" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M200 136 V184" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#forward)"/>
+<path d="M200 256 V314" fill="none" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M200 256 V314" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#forward)"/>
+<path d="M200 386 V444" fill="none" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M200 386 V444" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#forward)"/>
+<path d="M200 516 V552" fill="none" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M200 516 V552" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#forward)"/>
+<path d="M200 668 V774" fill="none" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M200 668 V774" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#forward)"/>
+<path d="M200 846 V942" fill="none" stroke="#fff" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M200 846 V942" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#forward)"/>
+<path d="M50 220 H22 V480 H50" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M50 220 H22 V480 H50" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="round" marker-end="url(#forward)"/>
+<path d="M553 200 H408 V94 H350" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M553 200 H408 V94 H350" fill="none" stroke="#8052b1" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<path d="M553 460 H430 V337 H350" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M553 460 H430 V337 H350" fill="none" stroke="#8052b1" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<path d="M553 590 H452 V465 H350" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M553 590 H452 V465 H350" fill="none" stroke="#8052b1" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<path d="M553 710 H474 V205 H350" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M553 710 H474 V205 H350" fill="none" stroke="#8052b1" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<path d="M553 790 H496 V363 H350" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M553 790 H496 V363 H350" fill="none" stroke="#8052b1" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<path d="M553 870 H518 V494 H350" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M553 870 H518 V494 H350" fill="none" stroke="#8052b1" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<path d="M350 220 H540" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M350 220 H540" fill="none" stroke="#8052b1" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<path d="M350 480 H540" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M350 480 H540" fill="none" stroke="#8052b1" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<path d="M350 610 H540" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M350 610 H540" fill="none" stroke="#8052b1" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<path d="M350 792 H372 V730 H540" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M350 792 H372 V730 H540" fill="none" stroke="#8052b1" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<path d="M350 810 H540" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M350 810 H540" fill="none" stroke="#8052b1" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<path d="M350 828 H386 V890 H540" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M350 828 H386 V890 H540" fill="none" stroke="#8052b1" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#feedback)"/>
+<rect x="50" y="64" width="300" height="72" rx="10" fill="#dbeafe" stroke="#4478b5" stroke-width="2"/>
+<text x="200" y="97" fill="#16385d" font-size="16" text-anchor="middle" font-weight="700">01 · Product Framing</text>
+<text x="200" y="119" fill="#16385d" font-size="15" text-anchor="middle">PRD Development</text>
+<rect x="50" y="184" width="300" height="72" rx="10" fill="#dbeafe" stroke="#4478b5" stroke-width="2"/>
+<text x="200" y="217" fill="#16385d" font-size="16" text-anchor="middle" font-weight="700">02 · Requirements Refinement</text>
+<text x="200" y="239" fill="#16385d" font-size="15" text-anchor="middle">Refine Requirements</text>
+<rect x="50" y="314" width="300" height="72" rx="3" fill="#fef3c7" stroke="#b78b34" stroke-width="2"/>
+<text x="200" y="347" fill="#594316" font-size="16" text-anchor="middle" font-weight="700">03 · Technical Readiness</text>
+<text x="200" y="369" fill="#594316" font-size="15" text-anchor="middle">Technical Design — optional</text>
+<rect x="50" y="444" width="300" height="72" rx="10" fill="#dbeafe" stroke="#4478b5" stroke-width="2"/>
+<text x="200" y="477" fill="#16385d" font-size="16" text-anchor="middle" font-weight="700">04 · Delivery Planning</text>
+<text x="200" y="499" fill="#16385d" font-size="15" text-anchor="middle">Jira Ticket Decomposition</text>
+<path d="M200 552 L350 610 L200 668 L50 610 Z" fill="#dcfce7" stroke="#38865b" stroke-width="2"/>
+<text x="200" y="607" fill="#154b30" font-size="16" text-anchor="middle" font-weight="700">05 · Governance &amp; Review</text>
+<text x="200" y="629" fill="#154b30" font-size="15" text-anchor="middle">Human approval</text>
+<rect x="50" y="774" width="300" height="72" rx="10" fill="#dbeafe" stroke="#4478b5" stroke-width="2"/>
+<text x="200" y="807" fill="#16385d" font-size="16" text-anchor="middle" font-weight="700">06 · Sprint Planning</text>
+<text x="200" y="829" fill="#16385d" font-size="15" text-anchor="middle">Sprint Assessment</text>
+<path d="M200 942 L350 1000 L200 1058 L50 1000 Z" fill="#dcfce7" stroke="#38865b" stroke-width="2"/>
+<text x="200" y="997" fill="#154b30" font-size="16" text-anchor="middle" font-weight="700">Sprint Selection</text>
+<text x="200" y="1019" fill="#154b30" font-size="15" text-anchor="middle">Human decision</text>
+<path d="M564 184 H846 L870 220 L846 256 H564 L540 220 Z" fill="#ede9fe" stroke="#8052b1" stroke-width="2"/>
+<text x="705" y="208" fill="#4c2879" font-size="15" text-anchor="middle" font-weight="700">02 → 01</text>
+<text x="705" y="226" fill="#4c2879" font-size="15" text-anchor="middle">Product scope change</text>
+<text x="705" y="244" fill="#4c2879" font-size="12.5" text-anchor="middle">Product owner review · if approved</text>
+<path d="M564 444 H846 L870 480 L846 516 H564 L540 480 Z" fill="#ede9fe" stroke="#8052b1" stroke-width="2"/>
+<text x="705" y="476" fill="#4c2879" font-size="15" text-anchor="middle" font-weight="700">04 → 03</text>
+<text x="705" y="497" fill="#4c2879" font-size="14" text-anchor="middle">Unresolved technical choice</text>
+<path d="M564 574 H846 L870 610 L846 646 H564 L540 610 Z" fill="#ede9fe" stroke="#8052b1" stroke-width="2"/>
+<text x="705" y="606" fill="#4c2879" font-size="15" text-anchor="middle" font-weight="700">05 → 04</text>
+<text x="705" y="627" fill="#4c2879" font-size="14" text-anchor="middle">Ticket revisions required</text>
+<path d="M564 694 H846 L870 730 L846 766 H564 L540 730 Z" fill="#ede9fe" stroke="#8052b1" stroke-width="2"/>
+<text x="705" y="726" fill="#4c2879" font-size="15" text-anchor="middle" font-weight="700">06 → 02</text>
+<text x="705" y="747" fill="#4c2879" font-size="14" text-anchor="middle">Unclear requirements</text>
+<path d="M564 774 H846 L870 810 L846 846 H564 L540 810 Z" fill="#ede9fe" stroke="#8052b1" stroke-width="2"/>
+<text x="705" y="806" fill="#4c2879" font-size="15" text-anchor="middle" font-weight="700">06 → 03</text>
+<text x="705" y="827" fill="#4c2879" font-size="14" text-anchor="middle">Missing or changed contract</text>
+<path d="M564 854 H846 L870 890 L846 926 H564 L540 890 Z" fill="#ede9fe" stroke="#8052b1" stroke-width="2"/>
+<text x="705" y="886" fill="#4c2879" font-size="15" text-anchor="middle" font-weight="700">06 → 04</text>
+<text x="705" y="907" fill="#4c2879" font-size="14" text-anchor="middle">Oversized or poorly divided tickets</text>
+<text x="211" y="161" fill="#475569" font-size="13" text-anchor="start">Optional context</text>
+<text x="211" y="291" fill="#475569" font-size="13" text-anchor="start">Design needed</text>
+<text x="211" y="720" fill="#475569" font-size="13" text-anchor="start">Authorized tickets</text>
+<text x="14" y="350" transform="rotate(-90 14 350)" font-size="12" text-anchor="middle" fill="#475569">Skip design</text>
+<path d="M555 986 H603" stroke="#64748b" stroke-width="2.6" marker-end="url(#forward)"/>
+<text x="617" y="991" fill="#475569" font-size="14" text-anchor="start">Forward handoff</text>
+<path d="M555 1016 H603" stroke="#8052b1" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#feedback)"/>
+<text x="617" y="1021" fill="#475569" font-size="14" text-anchor="start">Conditional return</text>
+</g></svg>
