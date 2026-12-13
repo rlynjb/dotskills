@@ -4,40 +4,30 @@ config:
   theme: default
   look: classic
   grid:
-    rowGap: 48
-    columnGap: 95
+    columns: 2
+    rowGap: 30
+    columnGap: 140
     cellGap: 18
+    horizontalAlign: center
+    verticalAlign: center
+    curve: rounded
     lineHops: arc
-    placements:
-      A: { row: 1, column: 1 }
-      B: { row: 2, column: 1 }
-      C: { row: 3, column: 1 }
-      D: { row: 4, column: 1 }
-      E: { row: 5, column: 1 }
-      F: { row: 6, column: 1 }
-      G: { row: 7, column: 1 }
-      R1: { row: 2, column: 2 }
-      R2: { row: 4, column: 2 }
-      R3: { row: 5, column: 2 }
-      R4: { row: 6, column: 2 }
-      R5: { row: 6, column: 2 }
-      R6: { row: 6, column: 2 }
 ---
 flowchart TB
-    A("01 · Product Framing<br/>PRD Development")
-    B("02 · Requirements Refinement<br/>Refine Requirements")
-    C["03 · Technical Readiness<br/>Technical Design — optional"]
-    D("04 · Delivery Planning<br/>Jira Ticket Decomposition")
-    E{"05 · Governance & Review<br/>Human approval"}
-    F("06 · Sprint Planning<br/>Sprint Assessment")
-    G{"Sprint Selection<br/>Human decision"}
+    A("01 · Product Framing<br/>PRD Development")@{ row: 1, column: 1, horizontalAlign: center }
+    B("02 · Requirements Refinement<br/>Refine Requirements")@{ row: 2, column: 1, horizontalAlign: center }
+    C["03 · Technical Readiness<br/>Technical Design — optional"]@{ row: 3, column: 1, horizontalAlign: center }
+    D("04 · Delivery Planning<br/>Jira Ticket Decomposition")@{ row: 4, column: 1, horizontalAlign: center }
+    E{"05 · Governance & Review<br/>Human approval"}@{ row: 5, column: 1, horizontalAlign: center }
+    F("06 · Sprint Planning<br/>Sprint Assessment")@{ row: 7, column: 1, horizontalAlign: center }
+    G{"Sprint Selection<br/>Human decision"}@{ row: 9, column: 1, horizontalAlign: center }
 
-    R1{{"02 → 01<br/>Product scope change<br/>Product owner review"}}
-    R2{{"04 → 03<br/>Unresolved technical choice"}}
-    R3{{"05 → 04<br/>Ticket revisions required"}}
-    R4{{"06 → 02<br/>Unclear requirements"}}
-    R5{{"06 → 03<br/>Missing or changed contract"}}
-    R6{{"06 → 04<br/>Oversized or poorly divided tickets"}}
+    R1{{"02 → 01<br/>Product scope change<br/>Product owner review"}}@{ row: 2, column: 2, horizontalAlign: center }
+    R2{{"04 → 03<br/>Unresolved technical choice"}}@{ row: 4, column: 2, horizontalAlign: center }
+    R3{{"05 → 04<br/>Ticket revisions required"}}@{ row: 5, column: 2, horizontalAlign: center }
+    R4{{"06 → 02<br/>Unclear requirements"}}@{ row: 6, column: 2, horizontalAlign: center }
+    R5{{"06 → 03<br/>Missing or changed contract"}}@{ row: 7, column: 2, horizontalAlign: center }
+    R6{{"06 → 04<br/>Oversized or poorly divided tickets"}}@{ row: 8, column: 2, horizontalAlign: center }
 
     %% Primary workflow (edges 0–6)
     A -->|"Optional context"| B
