@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1080" width="880" height="1080" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1260" width="880" height="1260" role="img" aria-labelledby="title desc">
 <title id="title">Product-to-Sprint — primary workflow and conditional feedback</title>
-<desc id="desc">Six engineering phases and sprint selection on the left. Six feedback conditions on the right. Solid gray arrows progress forward; dashed purple arrows connect sources to conditions and return to earlier phases.</desc>
+<desc id="desc">Six engineering phases and sprint selection on the left. Six feedback conditions on the right. Solid gray arrows progress forward; dashed purple arrows connect sources to conditions and return to earlier phases. The legend identifies blue rounded rectangles as agent skills, yellow rectangles as collaborative technical activities, green diamonds as human decision gates, and purple hexagons as conditional feedback.</desc>
 <defs>
   <marker id="forward" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#64748b"/></marker>
   <marker id="feedback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8052b1"/></marker>
 </defs>
-<rect width="880" height="1080" rx="12" fill="#ffffff"/>
+<rect width="880" height="1260" rx="12" fill="#ffffff"/>
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="200" y="30" fill="#24364a" font-size="19" font-weight="700" text-anchor="middle">PRIMARY WORKFLOW</text>
 <text x="705" y="30" fill="#71449f" font-size="19" font-weight="700" text-anchor="middle">CONDITIONAL FEEDBACK</text>
@@ -91,8 +91,20 @@
 <text x="211" y="291" fill="#475569" font-size="13" text-anchor="start">Design needed</text>
 <text x="211" y="720" fill="#475569" font-size="13" text-anchor="start">Authorized tickets</text>
 <text x="14" y="350" transform="rotate(-90 14 350)" font-size="12" text-anchor="middle" fill="#475569">Skip design</text>
-<path d="M555 986 H603" stroke="#64748b" stroke-width="2.6" marker-end="url(#forward)"/>
-<text x="617" y="991" fill="#475569" font-size="14" text-anchor="start">Forward handoff</text>
-<path d="M555 1016 H603" stroke="#8052b1" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#feedback)"/>
-<text x="617" y="1021" fill="#475569" font-size="14" text-anchor="start">Conditional return</text>
+<g id="legend">
+<path d="M50 1080 H830" stroke="#cbd5e1" stroke-width="1"/>
+<text x="50" y="1109" fill="#24364a" font-size="18" font-weight="700">LEGEND</text>
+<rect x="50" y="1127" width="48" height="26" rx="6" fill="#dbeafe" stroke="#4478b5" stroke-width="2"/>
+<text x="114" y="1145" font-size="16" fill="#24364a">Agent skill</text>
+<rect x="450" y="1127" width="48" height="26" rx="2" fill="#fef3c7" stroke="#b78b34" stroke-width="2"/>
+<text x="514" y="1145" font-size="16" fill="#24364a">Collaborative technical activity</text>
+<path d="M74 1164 L98 1180 L74 1196 L50 1180 Z" fill="#dcfce7" stroke="#38865b" stroke-width="2"/>
+<text x="114" y="1185" font-size="16" fill="#24364a">Human approval / decision gate</text>
+<path d="M458 1167 H490 L500 1180 L490 1193 H458 L448 1180 Z" fill="#ede9fe" stroke="#8052b1" stroke-width="2"/>
+<text x="514" y="1185" font-size="16" fill="#24364a">Conditional feedback</text>
+<path d="M50 1221 H98" stroke="#64748b" stroke-width="2.6" marker-end="url(#forward)"/>
+<text x="114" y="1226" font-size="16" fill="#24364a">Forward handoff</text>
+<path d="M450 1221 H498" stroke="#8052b1" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#feedback)"/>
+<text x="514" y="1226" font-size="16" fill="#24364a">Conditional feedback / return</text>
+</g>
 </g></svg>
