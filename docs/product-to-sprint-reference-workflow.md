@@ -25,7 +25,18 @@ This diagnostic reports GitHub's active Mermaid version; it does not by itself e
 
 </details>
 
-**Legend:** Blue rounded rectangles = agent skills; yellow rectangle = collaborative technical activity; green diamonds = human decision gates; purple hexagons = conditional feedback. Solid gray arrows = forward workflow; dashed purple arrows = conditional feedback and return path. The five macro routes remain reference routes, and the product-scope return is a proposed local loop. The diagram does not authorize automatic invocation or imply that local integration contracts have been implemented.
+**Legend**
+
+| Visual element | Meaning |
+| --- | --- |
+| Blue rounded rectangle | Agent skill — specialized work within the workflow. |
+| Yellow rectangle | Collaborative technical activity — performed when deeper technical design is needed. |
+| Green diamond | Human approval or decision gate — a human authorizes progression or makes a decision. |
+| Purple hexagon | Conditional feedback — a finding that may require returning to an earlier phase. |
+| Solid gray arrow | Forward handoff, including the optional technical design bypass. |
+| Dashed purple arrow | Conditional feedback and return path, not automatic invocation. |
+
+ The five macro routes remain reference routes, and the product-scope return is a proposed local loop. The diagram does not authorize automatic invocation or imply that local integration contracts have been implemented.
 
 **Local-loop design basis:** Product-scope review (02 → human review → 01 → 02) is the existing illustrative micro loop. Requirements clarification and reassessment (06 → 02 → 06 as needed) is already described in the [coworker discussion notes, integration-level architecture](prd-to-sprint-coworker-discussion-next-steps.md#architecture-at-different-levels). The technical-choice, ticket-revision, contract-clarification, and ticket-decomposition exchanges are additional proposed local mechanics for the existing macro routes, not new workflow-level routes. The three Sprint Assessment branches are alternatives selected by the finding, not mandatory parallel or sequential work.
 
