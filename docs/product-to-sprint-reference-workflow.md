@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Provide a high-level reference for how four Agent Arcade skills support the six engineering phases from product framing and requirements refinement through sprint selection. The workflow clarifies responsibilities, inputs and outputs, handoffs, human approval gates, and conditional feedback routes.
+Provide a high-level reference for how four Agent Arcade skills support the six engineering phases from product framing and requirements refinement through sprint selection. The workflow clarifies responsibilities, inputs and outputs, handoffs, human review and decision gates, and conditional feedback routes.
 
 This is a flexible reference architecture, not a mandatory execution sequence. Skills remain independently usable, human authorization is preserved, and proposed feedback loops do not imply automatic invocation or approved integration contracts.
 
@@ -10,7 +10,7 @@ This is a flexible reference architecture, not a mandatory execution sequence. S
 
 Human roles, responsibilities, and high-level inputs and outputs are proposed for team review.
 
-![Aligned product-to-sprint workflow and conditional feedback](https://raw.githubusercontent.com/rlynjb/dotskills/dd485ba9bcd1f9bbdc34d116c207b0ad4ce6b955/docs/product-to-sprint-workflow-aligned.svg)
+![Aligned product-to-sprint workflow and conditional feedback](https://raw.githubusercontent.com/rlynjb/dotskills/49b41edab98d76294f7a79a709a79b9b689c9786/docs/product-to-sprint-workflow-aligned.svg)
 
 <!-- The SVG is a temporary fixed-layout representation, not a Mermaid export. Keep it synchronized with the canonical Grid source and update this revision-pinned image URL when the SVG changes. -->
 
