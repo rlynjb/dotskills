@@ -10,7 +10,7 @@ This is a flexible reference architecture, not a mandatory execution sequence. S
 
 Human roles, responsibilities, and high-level inputs and outputs are proposed for team review.
 
-![Aligned product-to-sprint workflow and conditional feedback](https://raw.githubusercontent.com/rlynjb/dotskills/04324a49bd3a41d43813b946a4131cd4572a0b97/docs/product-to-sprint-workflow-aligned.svg)
+![Aligned product-to-sprint workflow and conditional feedback](https://raw.githubusercontent.com/rlynjb/dotskills/dd485ba9bcd1f9bbdc34d116c207b0ad4ce6b955/docs/product-to-sprint-workflow-aligned.svg)
 
 <!-- The SVG is a temporary fixed-layout representation, not a Mermaid export. Keep it synchronized with the canonical Grid source and update this revision-pinned image URL when the SVG changes. -->
 
