@@ -17,7 +17,7 @@ flowchart TB
     %% Human roles, responsibilities, and high-level inputs/outputs are proposed for team review, not approved ownership assignments or integration contracts.
     A("01 · Product Framing<br/>PRD Development<br/>Role (proposed): Product Owner / PM<br/><b>Responsibility:</b> Define goals, scope, and success criteria<br/><b>Inputs:</b> Business objectives, product needs<br/><b>Outputs:</b> PRD, scope, success criteria")@{ row: 1, column: 1, horizontalAlign: center }
     B("02 · Requirements Refinement<br/>Refine Requirements<br/>Role (proposed): Product Owner / Analyst<br/><b>Responsibility:</b> Clarify requirements, evidence, and open questions<br/><b>Inputs:</b> Feature requirements; product context (optional)<br/><b>Outputs:</b> Refined requirements brief, open questions")@{ row: 2, column: 1, horizontalAlign: center }
-    C["03 · Technical Readiness<br/>Technical Design — optional<br/>Role (proposed): Tech Lead / Architect<br/><b>Responsibility:</b> Assess feasibility, approach, contracts, and risks<br/><b>Inputs:</b> Refined requirements, system context<br/><b>Outputs:</b> Feasibility findings, technical decisions, risks, contracts"]@{ row: 3, column: 1, horizontalAlign: center }
+    C{"03 · Technical Readiness<br/>Technical review / design — optional<br/>Role (proposed): Tech Lead / Architect<br/><b>Responsibility:</b> Assess feasibility, approach, contracts, and risks<br/><b>Inputs:</b> Refined requirements, system context<br/><b>Outputs:</b> Feasibility findings, technical decisions, risks, contracts"}@{ row: 3, column: 1, horizontalAlign: center }
     D("04 · Delivery Planning<br/>Jira Ticket Decomposition<br/>Role (proposed): Engineering Lead / Team<br/><b>Responsibility:</b> Decompose work into tasks, acceptance criteria, and dependencies<br/><b>Inputs:</b> Refined requirements; technical findings (if applicable)<br/><b>Outputs:</b> Ticket drafts, acceptance criteria, dependencies")@{ row: 4, column: 1, horizontalAlign: center }
     E{"05 · Governance & Review<br/>Human approval<br/>Role (proposed): Approver / Decision Owner<br/><b>Responsibility:</b> Review and authorize ticket publication<br/><b>Inputs:</b> Ticket drafts, supporting evidence<br/><b>Outputs:</b> Authorized tickets or revision requests"}@{ row: 5, column: 1, horizontalAlign: center }
     F("06 · Sprint Planning<br/>Sprint Assessment<br/>Role (proposed): Sprint Planning Team<br/><b>Responsibility:</b> Assess estimates, dependencies, and readiness<br/><b>Inputs:</b> Authorized tickets; team capacity (if available)<br/><b>Outputs:</b> Estimates, dependencies, readiness assessment")@{ row: 7, column: 1, horizontalAlign: center }
@@ -55,19 +55,16 @@ flowchart TB
 
     %% Legend (visual key in the companion SVG and Markdown):
     %% Blue rounded rectangles = agent skills.
-    %% Yellow rectangles = collaborative technical activities.
-    %% Green diamonds = human approval / decision gates.
+    %% Green diamonds = human review / decision gates.
     %% Purple hexagons = conditional feedback.
     %% Solid gray arrows = forward handoffs.
     %% Dashed purple arrows = conditional feedback / returns.
 
     classDef skill fill:#dbeafe,stroke:#4478b5,color:#16385d,stroke-width:2px
-    classDef activity fill:#fef3c7,stroke:#b78b34,color:#594316,stroke-width:2px
     classDef gate fill:#dcfce7,stroke:#38865b,color:#154b30,stroke-width:2px
     classDef feedback fill:#ede9fe,stroke:#8b5bbd,color:#4c2879,stroke-width:1.5px
     class A,B,D,F skill
-    class C activity
-    class E,G gate
+    class C,E,G gate
     class R1,R2,R3,R4,R5,R6 feedback
     linkStyle 0,1,2,3,4,5,6 stroke:#64748b,stroke-width:2px
     linkStyle 7,8,9,10,11,12,13,14,15,16,17,18 stroke:#8b5bbd,stroke-width:1.5px,stroke-dasharray:6 4,color:#8b5bbd
