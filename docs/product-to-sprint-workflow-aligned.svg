@@ -36,11 +36,10 @@
 <text x="302" y="131" font-size="17.5">PRD Development</text>
 <path d="M62 143 H542" stroke="#4478b5" opacity=".42"/>
 <text x="302" y="165" font-size="16.5" font-weight="700">Role: Product Owner / PM</text>
-<text x="302" y="186" font-size="15.5">Responsibility: Define goals, scope, and success criteria</text>
+<text x="302" y="186" font-size="15.5"><tspan font-weight="700">Responsibility:</tspan> Define goals, scope, and success criteria</text>
 <path d="M62 216 H542" stroke="#4478b5" opacity=".42"/>
-<text x="302" y="236" font-size="13" font-weight="700">INPUTS / OUTPUTS</text>
-<text x="302" y="259" font-size="16">Inputs: Business objectives, product needs</text>
-<text x="302" y="282" font-size="16">Outputs: PRD, scope, success criteria</text>
+<text x="302" y="246" font-size="16"><tspan font-weight="700">Inputs:</tspan> Business objectives, product needs</text>
+<text x="302" y="269" font-size="16"><tspan font-weight="700">Outputs:</tspan> PRD, scope, success criteria</text>
 </g>
 <g id="phase-B" fill="#16385d">
 <rect x="42" y="350" width="520" height="218" rx="10" fill="#dbeafe" stroke="#4478b5" stroke-width="2.1"/>
@@ -48,12 +47,11 @@
 <text x="302" y="401" font-size="17.5">Refine Requirements</text>
 <path d="M62 413 H542" stroke="#4478b5" opacity=".42"/>
 <text x="302" y="435" font-size="16.5" font-weight="700">Role: Product Owner / Analyst</text>
-<text x="302" y="456" font-size="15.5">Responsibility: Clarify requirements, evidence, and</text>
+<text x="302" y="456" font-size="15.5"><tspan font-weight="700">Responsibility:</tspan> Clarify requirements, evidence, and</text>
 <text x="302" y="474" font-size="15.5">open questions</text>
 <path d="M62 486 H542" stroke="#4478b5" opacity=".42"/>
-<text x="302" y="506" font-size="13" font-weight="700">INPUTS / OUTPUTS</text>
-<text x="302" y="529" font-size="16">Inputs: Feature requirements; product context (optional)</text>
-<text x="302" y="552" font-size="16">Outputs: Refined requirements brief, open questions</text>
+<text x="302" y="516" font-size="16"><tspan font-weight="700">Inputs:</tspan> Feature requirements; product context (optional)</text>
+<text x="302" y="539" font-size="16"><tspan font-weight="700">Outputs:</tspan> Refined requirements brief, open questions</text>
 </g>
 <g id="phase-C" fill="#594316">
 <rect x="42" y="620" width="520" height="218" rx="3" fill="#fef3c7" stroke="#b78b34" stroke-width="2.1"/>
@@ -61,12 +59,11 @@
 <text x="302" y="671" font-size="17.5">Technical Design — optional</text>
 <path d="M62 683 H542" stroke="#b78b34" opacity=".42"/>
 <text x="302" y="705" font-size="16.5" font-weight="700">Role: Tech Lead / Architect</text>
-<text x="302" y="726" font-size="15.5">Responsibility: Assess feasibility, approach, contracts,</text>
+<text x="302" y="726" font-size="15.5"><tspan font-weight="700">Responsibility:</tspan> Assess feasibility, approach, contracts,</text>
 <text x="302" y="744" font-size="15.5">and risks</text>
 <path d="M62 756 H542" stroke="#b78b34" opacity=".42"/>
-<text x="302" y="776" font-size="13" font-weight="700">INPUTS / OUTPUTS</text>
-<text x="302" y="799" font-size="16">Inputs: Refined requirements, system context</text>
-<text x="302" y="822" font-size="16">Outputs: Feasibility findings, technical decisions, risks, contracts</text>
+<text x="302" y="786" font-size="16"><tspan font-weight="700">Inputs:</tspan> Refined requirements, system context</text>
+<text x="302" y="809" font-size="16"><tspan font-weight="700">Outputs:</tspan> Feasibility findings, technical decisions, risks, contracts</text>
 </g>
 <g id="phase-D" fill="#16385d">
 <rect x="42" y="890" width="520" height="218" rx="10" fill="#dbeafe" stroke="#4478b5" stroke-width="2.1"/>
@@ -74,25 +71,23 @@
 <text x="302" y="941" font-size="17.5">Jira Ticket Decomposition</text>
 <path d="M62 953 H542" stroke="#4478b5" opacity=".42"/>
 <text x="302" y="975" font-size="16.5" font-weight="700">Role: Engineering Lead / Team</text>
-<text x="302" y="996" font-size="15.5">Responsibility: Decompose work into tasks, acceptance</text>
+<text x="302" y="996" font-size="15.5"><tspan font-weight="700">Responsibility:</tspan> Decompose work into tasks, acceptance</text>
 <text x="302" y="1014" font-size="15.5">criteria, and dependencies</text>
 <path d="M62 1026 H542" stroke="#4478b5" opacity=".42"/>
-<text x="302" y="1046" font-size="13" font-weight="700">INPUTS / OUTPUTS</text>
-<text x="302" y="1069" font-size="16">Inputs: Refined requirements; technical findings (if applicable)</text>
-<text x="302" y="1092" font-size="16">Outputs: Ticket drafts, acceptance criteria, dependencies</text>
+<text x="302" y="1056" font-size="16"><tspan font-weight="700">Inputs:</tspan> Refined requirements; technical findings (if applicable)</text>
+<text x="302" y="1079" font-size="16"><tspan font-weight="700">Outputs:</tspan> Ticket drafts, acceptance criteria, dependencies</text>
 </g>
 <g id="phase-E" fill="#154b30">
 <path d="M302 1140 L562 1310 L302 1480 L42 1310 Z" fill="#dcfce7" stroke="#38865b" stroke-width="2.1"/>
 <text x="302" y="1227" font-size="18" font-weight="700">05 · Governance &amp; Review</text>
 <text x="302" y="1250" font-size="17">Human approval</text>
 <text x="302" y="1274" font-size="16.5" font-weight="700">Role: Approver / Decision Owner</text>
-<text x="302" y="1297" font-size="15">Responsibility: Review and authorize</text>
+<text x="302" y="1297" font-size="15"><tspan font-weight="700">Responsibility:</tspan> Review and authorize</text>
 <text x="302" y="1316" font-size="15">ticket publication</text>
 <path d="M115 1327 H489" stroke="#38865b" opacity=".42"/>
-<text x="302" y="1346" font-size="13" font-weight="700">INPUTS / OUTPUTS</text>
-<text x="302" y="1367" font-size="14.5">Inputs: Ticket drafts, supporting evidence</text>
-<text x="302" y="1388" font-size="14.5">Outputs: Authorized tickets or</text>
-<text x="302" y="1407" font-size="14.5">revision requests</text>
+<text x="302" y="1350" font-size="14.5"><tspan font-weight="700">Inputs:</tspan> Ticket drafts, supporting evidence</text>
+<text x="302" y="1371" font-size="14.5"><tspan font-weight="700">Outputs:</tspan> Authorized tickets or</text>
+<text x="302" y="1390" font-size="14.5">revision requests</text>
 </g>
 <g id="phase-F" fill="#16385d">
 <rect x="42" y="1570" width="520" height="218" rx="10" fill="#dbeafe" stroke="#4478b5" stroke-width="2.1"/>
@@ -100,24 +95,22 @@
 <text x="302" y="1621" font-size="17.5">Sprint Assessment</text>
 <path d="M62 1633 H542" stroke="#4478b5" opacity=".42"/>
 <text x="302" y="1655" font-size="16.5" font-weight="700">Role: Sprint Planning Team</text>
-<text x="302" y="1676" font-size="15.5">Responsibility: Assess estimates, dependencies,</text>
+<text x="302" y="1676" font-size="15.5"><tspan font-weight="700">Responsibility:</tspan> Assess estimates, dependencies,</text>
 <text x="302" y="1694" font-size="15.5">and readiness</text>
 <path d="M62 1706 H542" stroke="#4478b5" opacity=".42"/>
-<text x="302" y="1726" font-size="13" font-weight="700">INPUTS / OUTPUTS</text>
-<text x="302" y="1749" font-size="16">Inputs: Authorized tickets; team capacity (if available)</text>
-<text x="302" y="1772" font-size="16">Outputs: Estimates, dependencies, readiness assessment</text>
+<text x="302" y="1736" font-size="16"><tspan font-weight="700">Inputs:</tspan> Authorized tickets; team capacity (if available)</text>
+<text x="302" y="1759" font-size="16"><tspan font-weight="700">Outputs:</tspan> Estimates, dependencies, readiness assessment</text>
 </g>
 <g id="phase-G" fill="#154b30">
 <path d="M302 1880 L562 2050 L302 2220 L42 2050 Z" fill="#dcfce7" stroke="#38865b" stroke-width="2.1"/>
 <text x="302" y="1967" font-size="18" font-weight="700">Sprint Selection</text>
 <text x="302" y="1990" font-size="17">Human decision</text>
 <text x="302" y="2014" font-size="16.5" font-weight="700">Role: Team Leads / Manager</text>
-<text x="302" y="2037" font-size="15">Responsibility: Confirm priorities against</text>
+<text x="302" y="2037" font-size="15"><tspan font-weight="700">Responsibility:</tspan> Confirm priorities against</text>
 <text x="302" y="2056" font-size="15">team capacity</text>
 <path d="M115 2067 H489" stroke="#38865b" opacity=".42"/>
-<text x="302" y="2086" font-size="13" font-weight="700">INPUTS / OUTPUTS</text>
-<text x="302" y="2107" font-size="14.5">Inputs: Sprint assessment, priorities, capacity</text>
-<text x="302" y="2131" font-size="14.5">Outputs: Selected sprint backlog</text>
+<text x="302" y="2090" font-size="14.5"><tspan font-weight="700">Inputs:</tspan> Sprint assessment, priorities, capacity</text>
+<text x="302" y="2114" font-size="14.5"><tspan font-weight="700">Outputs:</tspan> Selected sprint backlog</text>
 </g>
 <g id="condition-R1" fill="#4c2879"><path d="M854 419 H1156 L1180 459 L1156 499 H854 L830 459 Z" fill="#ede9fe" stroke="#8052b1" stroke-width="2"/>
 <text x="1005" y="444" font-size="18" font-weight="700">02 → 01</text>
