@@ -1,5 +1,25 @@
 # Opsgenie — On-Call Quick Reference
 
+## Table of Contents
+
+1. [Personal notification configuration](#1-personal-notification-configuration)
+2. [Notification methods](#2-notification-methods)
+3. [System architecture and responsibilities](#3-system-architecture-and-responsibilities)
+4. [Roles and responsibilities](#4-roles-and-responsibilities)
+5. [Immediate actions when receiving a call](#5-immediate-actions-when-receiving-a-call)
+6. [On-call response reference workflow](#6-on-call-response-reference-workflow)
+7. [Information to gather and document](#7-information-to-gather-and-document)
+8. [Opsgenie alert actions](#8-opsgenie-alert-actions)
+9. [Triage and decision-making](#9-triage-and-decision-making)
+10. [When to involve other responders](#10-when-to-involve-other-responders)
+11. [Teams on-call communication template](#11-teams-on-call-communication-template)
+12. [Alert priority reference](#12-alert-priority-reference)
+13. [Per-alert response checklist](#13-per-alert-response-checklist)
+14. [Pre-shift readiness checklist](#14-pre-shift-readiness-checklist)
+15. [Official Opsgenie documentation](#15-official-opsgenie-documentation)
+
+---
+
 ## 1. Personal notification configuration
 
 We configured two notification rules under **Settings → Notification Rules → New Alert** to differentiate critical alerts from regular alerts and minimize alert fatigue.
