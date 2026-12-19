@@ -1,0 +1,136 @@
+name: DotSkills Observability
+run-name: Observability / ${{ inputs.skill }}
+
+# Explicit paid smoke test only; never run on push, PR, schedule or deployment.
+on:
+  workflow_dispatch:
+    inputs:
+      skill:
+        description: DotSkills skill directory name (synthetic smoke test)
+        required: true
+        default: refine-requirements
+        type: string
+      model:
+        description: Approved OpenAI Responses API model (live API usage applies)
+        required: true
+        default: gpt-4.1-mini
+        type: string
+      dashboard:
+        description: Export redacted spans to the OpenAI Traces dashboard
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  trace:
+    # Restrict live, secret-bearing execution to the default branch.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out DotSkills
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate workflow inputs
+        shell: bash
+        env:
+          SELECTED_SKILL: ${{ inputs.skill }}
+          SELECTED_MODEL: ${{ inputs.model }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$SELECTED_SKILL" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] ||
+             [[ ! -f "skills/$SELECTED_SKILL/SKILL.md" ]]; then
+            echo "::error::Select an existing DotSkills skill directory."
+            exit 1
+          fi
+          if [[ ! "$SELECTED_MODEL" =~ ^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$ ]]; then
+            echo "::error::Specify an approved OpenAI model identifier."
+            exit 1
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Install pinned observability dependencies
+        run: npm --prefix observability ci --ignore-scripts --no-audit --no-fund
+
+      - name: Validate observability harness (offline mocks only)
+        run: |
+          npm --prefix observability run typecheck
+          npm --prefix observability test
+
+      - name: Execute live smoke test
+        id: smoke
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          DOTSKILLS_MODEL: ${{ inputs.model }}
+          SELECTED_SKILL: ${{ inputs.skill }}
+          EXPORT_DASHBOARD: ${{ inputs.dashboard }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$OPENAI_API_KEY" ]]; then
+            echo "::error::Configure the OPENAI_API_KEY repository Actions secret before dispatching a live run."
+            exit 1
+          fi
+          args=(--live --skill "$SELECTED_SKILL")
+          if [[ "$EXPORT_DASHBOARD" == "true" ]]; then
+            args+=(--dashboard)
+          fi
+          npm --prefix observability run smoke -- "${args[@]}"
+
+      - name: Upload sanitized trace JSON
+        id: upload
+        if: ${{ !cancelled() && (steps.smoke.outcome == 'success' || steps.smoke.outcome == 'failure') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dotskills-trace-${{ github.run_id }}-${{ github.run_attempt }}
+          path: observability/traces/*/trace_*.json
+          retention-days: 7
+          if-no-files-found: warn
+          include-hidden-files: false
+
+      - name: Summarize trace and artifact links
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+          EXPORT_DASHBOARD: ${{ inputs.dashboard }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          files = sorted(Path("observability/traces").glob("*/trace_*.json"))
+          lines = ["## DotSkills observability", ""]
+          if not files:
+              lines.append("No normalized trace was produced. Check the workflow logs.")
+          for path in files:
+              trace = json.loads(path.read_text(encoding="utf-8"))
+              run_id = trace.get("run_id", "")
+              if not re.fullmatch(r"trace_[A-Za-z0-9_-]+", run_id):
+                  raise ValueError("Unexpected trace identifier")
+              status = trace.get("source", {}).get("status")
+              if status not in {"completed", "failed"}:
+                  status = "unknown"
+              lines.extend([f"- Trace ID: `{run_id}`", f"- Execution status: {status}"])
+          if os.environ.get("EXPORT_DASHBOARD") == "true":
+              lines.append("- [OpenAI Traces dashboard](https://platform.openai.com/traces) — search for the trace ID; confirm receipt in your API project.")
+          if os.environ.get("ARTIFACT_URL"):
+              lines.append(f"- [Download normalized trace JSON]({os.environ['ARTIFACT_URL']}) (7-day retention)")
+          else:
+              lines.append("- No artifact URL is available.")
+          lines.append("\nOnly sanitized POC metadata is saved; hosted trace receipt and full billing/dispatch coverage are not certified.")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("\n".join(lines) + "\n")
+          PY

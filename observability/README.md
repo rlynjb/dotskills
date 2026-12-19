@@ -67,6 +67,22 @@ npm --prefix observability run smoke -- --live --dashboard
 - Local-only mode replaces the default exporter; dashboard mode keeps it and adds the local processor. Both modes make the model API calls.
 - Sensitive payload capture is disabled by default. For this **synthetic** demo only, pass `--include-payloads` with `--dashboard` to inspect prompt/tool inputs and outputs. OpenAI may still retain response identifiers with redacted tracing; check project data policies. Never use unapproved company data.
 
+## Run remotely with GitHub Actions
+
+The [DotSkills Observability workflow](../.github/workflows/observability.yml) is a **manually dispatched** development smoke test, separate from repository CI. It never runs from a push, pull request, schedule or deployment. Each intentional dispatch uses live model API calls, so API usage charges apply even in local-trace-only mode.
+
+1. In an approved OpenAI API project, create an API key with the required permissions and spending controls.
+2. In DotSkills, open **Settings → Secrets and variables → Actions → New repository secret** ([repository Secrets settings](https://github.com/rlynjb/dotskills/settings/secrets/actions)). Name the secret `OPENAI_API_KEY` and save the key there. Do not paste it in chat or commit it.
+3. Open [Actions → DotSkills Observability](https://github.com/rlynjb/dotskills/actions/workflows/observability.yml), select **Run workflow**, choose the `main` branch, and enter:
+   - `skill` (default `refine-requirements`): an existing skill directory name.
+   - `model` (default `gpt-4.1-mini`): an available, approved Responses API model.
+   - `dashboard` (default on): export redacted spans to the OpenAI dashboard in addition to generating local JSON.
+4. Open the workflow run summary to find the trace ID, [OpenAI Traces dashboard](https://platform.openai.com/traces), and normalized JSON artifact download link. The artifact is also listed under **Artifacts** on the run page. Verify dashboard receipt separately.
+
+The job installs the lockfile, checks types and runs the offline mock tests before the live smoke. It supplies one synthetic ticket and only the skill entrypoint (not a complete Codex execution); the three-turn and output-token limits are not hard billing caps. It uses read-only repository permissions and exposes the API key only to the live step. It uploads only the adapter's sanitized JSON, not prompts, tool outputs, raw traces, or environment files, with **7-day retention**. If live execution fails after trace capture starts, any generated failure metadata is still uploaded; an early failure may leave no artifact.
+
+**Public repository warning:** GitHub Actions logs and artifacts may be accessible to other GitHub users. This workflow deliberately permits only the fixed synthetic smoke case, never enables `--include-payloads`, and does not accept custom input text, real tickets, or production repository evidence. Do not extend artifact capture to sensitive inputs on this public repository. Runtime trace files remain out of Git; the downloaded JSON can be fed into Profile Agent Workflow as described below. A clean offline test does not prove hosted dashboard delivery or live model availability.
+
 ## Analyze local trace with Profile Agent Workflow
 
 Each invocation writes a distinct, metadata-only file:
