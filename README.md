@@ -2,6 +2,10 @@
 
 **DotSkills** is a harness-agnostic library of reusable agent skills for any compatible agent harness.
 
+## Observability
+
+Optional [OpenAI Agents SDK observability proof of concept](observability/README.md): run a synthetic skill smoke test, inspect SDK traces, and feed normalized metadata to Profile Agent Workflow. Skills remain standalone and tracing is opt-in.
+
 ## Skill catalog
 
 Skills are grouped by use.
