@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "policy_id": "illustrative-observability-smoke-v1",
+  "workflow_revision": "observability-smoke-v1",
+  "rules": [],
+  "budgets": {}
+}
