@@ -26,3 +26,15 @@ info
 The SVG is displayed temporarily until native Mermaid Grid support and rendering are verified on GitHub.
 
 </details>
+
+## PM Discussion Questions — Initial Information Gathering
+
+**Objective:** Validate the reference workflow against the team's existing business process and gather PM input before discussing technical implementation or orchestration. Focus on one topic at a time to avoid overwhelming the discussion.
+
+1. Does the workflow diagram accurately represent our existing PRD-to-Sprint process?
+2. Are there any missing phases, activities, or responsibilities?
+3. Who is responsible for each phase and its decisions?
+4. Where do ticket sizing, estimation, and scope-versus-delivery-date assessments occur?
+5. What information and deliverables are expected at each phase?
+
+Use the PM's feedback to refine the workflow diagram before translating the findings into technical requirements and integration contracts.
