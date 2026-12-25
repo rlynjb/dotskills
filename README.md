@@ -12,6 +12,11 @@ Skills are grouped by use.
 
 ### Workflows
 
+- **Skill:** [product-framing](skills/product-framing/SKILL.md)  
+  **Purpose:** Turn product ideas, stakeholder input or existing specs into a proportionate product brief or PRD with outcome measures, scope, sourced FR/NFRs and open decisions.  
+  **Core capabilities:** Evidence classification, stable requirement IDs, optional collaborative refinement and readiness-for-refinement handoff. No technical architecture, ticket creation or approval.  
+  **What you'll learn:** Product framing, outcome-based success criteria and separating assumptions from approved scope.
+
 - **Skill:** [reazn](skills/reazn/SKILL.md)  
   **Purpose:** Understand an existing system, assess a requested change, or reason about a new design using the same evidence-backed four-step SDI assessment. Verify current behavior, examine design and contract boundaries, and explain trade-offs across software, agent skills, and workflows. Read-only and one-pass; optional `learn: on` adds selective book chapters.  
   **Core capabilities:** Explicit assessment intent; input-agnostic system/subsystem scoping; source-based classification of requirements, observations, proposals and unknowns; stable FR/NFR and decision traceability; optional learning references.  
@@ -21,6 +26,11 @@ Skills are grouped by use.
   **Purpose:** Turn feature requirements or a REAZN assessment into the smallest set of independently testable, vertically sliced delivery outcomes. Draft tracker-agnostic stories with keyed acceptance criteria, optional subtasks or a parent, and explicit dependencies and unresolved decisions—without publishing tickets.  
   **Core capabilities:** Vertical outcome slicing; Story/Task/Subtask classification with slicing rationale; INVEST Story-quality checks; `ST-xx` / `AC-xx` criteria linked to `FR/NFR/D` evidence; proportionate subtasks, dependencies and provisional readiness.  
   **What you'll learn:** Defining independently verifiable delivery boundaries, applying INVEST to Story quality, translating technical assessments into actionable work, and preserving acceptance traceability.
+
+- **Skill:** [sprint-assessment](skills/sprint-assessment/SKILL.md)  
+  **Purpose:** Evaluate one or many existing or proposed backlog items for sprint readiness; isolate item-level failures and optionally forecast scope against supplied team capacity.  
+  **Core capabilities:** Type-aware readiness, batch coverage, evidence-backed statuses, dependency checks, remediation recommendations and conditional sprint fit. No automatic skill dispatch, Jira writes or binding sprint commitments.  
+  **What you'll learn:** Definition of Ready, backlog quality, capacity feasibility and exception-based governance.
 
 - **Skill:** [review-implementation](skills/review-implementation/SKILL.md)  
   **Purpose:** Use **after [reazn](skills/reazn/SKILL.md) and after implementation**, before a merge request. Inspect → Understand → Challenge → Verify the actual changes against requirements, contracts, and risks. A prior REAZN report helps but is not required.  
