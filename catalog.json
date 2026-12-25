@@ -142,6 +142,24 @@
       "reference_count": 0
     },
     {
+      "name": "product-framing",
+      "category": "engineering",
+      "purpose": "Read-only product framing and proportionate PRD drafting: evidence-backed problem, users, outcomes, measures, scope, requirements and product decisions for optional refinement handoff.",
+      "source": "dotskills",
+      "path": "skills/product-framing",
+      "reference_count": 0,
+      "exposed": true
+    },
+    {
+      "name": "sprint-assessment",
+      "category": "engineering",
+      "purpose": "Read-only standalone ticket and batch readiness assessment, type-aware checks, exception feedback and optional evidence-backed capacity forecast without automatic dispatch, Jira writes or sprint commitments.",
+      "source": "dotskills",
+      "path": "skills/sprint-assessment",
+      "reference_count": 0,
+      "exposed": true
+    },
+    {
       "name": "refine-documentation",
       "category": "documentation",
       "purpose": "Minimal editorial cleanup for existing documents: remove repetition and filler, use plain English, and preserve unique information, structure, status, decisions, and links without generating new content.",
