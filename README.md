@@ -113,7 +113,7 @@ Define the problem, workflow, skill boundaries, and high-level flow. No dedicate
   **Purpose:** Focused read-only investigation of skill inputs, ownership, outputs, handoffs, boundaries, and feedback. Shows two or more skills side by side; identifies overlap and gaps **before** contract design.  
   **What you'll learn:** Comparing evidence across skills, separating shared context from duplicated decisions, identifying unowned responsibilities, distinguishing required behavior from permissible AI variability, and forming proposals for human review.
 
-**Review methodology — Multi-perspective review:** Inspired by methodological triangulation, the audit investigates the same skill or set of skills through complementary sets of diagnostic questions. The six core considerations establish the baseline investigation; behavioral expectations and optional quality, functional-layer, conference, resource-efficiency and industry review lenses cross-check findings, uncover overlooked issues and challenge earlier interpretations. Material findings are consolidated by source evidence rather than duplicated across reviews. Agreement across lenses strengthens analytical coverage, but does not constitute independent runtime validation.
+**Review methodology — Multi-perspective review:** Inspired by methodological triangulation, the audit investigates the same skill or set of skills through complementary sets of diagnostic questions. The six core considerations establish the baseline investigation; behavioral expectations and all five AAIA functional layers apply by default to cross-check findings, uncover overlooked issues and challenge earlier interpretations. Optional quality, conference, resource-efficiency and industry review lenses offer additional perspectives. Material findings are consolidated by source evidence rather than duplicated across reviews. Agreement across lenses strengthens analytical coverage, but does not constitute independent runtime validation.
 
 **Default review — Behavioral Expectations & Variability** (always included; no flag required)
 
@@ -125,14 +125,18 @@ A cross-cutting review of the existing six considerations, not an additional con
 
 The report classifies material expectations by type, variability (FIXED / FLEXIBLE / UNCLEAR), clarity, and evidence/enforcement. It distinguishes documented instructions from inspected controls and observed runtime evidence. Material gaps feed into Stage 3; no new contracts are approved and no tests are run here. See the [audit report template](skills/skill-responsibility-overlap-audit/references/report-template.md).
 
+**Default review — Five Functional Layers** (always included; no flag required)
+
+The [AAIA functional-layer review](skills/skill-responsibility-overlap-audit/references/functional-layer-review.md) applies Persona, Tools & Actions, Reasoning & Planning, Knowledge & Memory, and Evaluation & Feedback to each target. Assess applicability and responsible providers; keep findings consolidated under C1–C6. A skill need not implement every layer itself.
+
 **Optional reviews — one `reviews` list**
 
-Choose review groups or individual IDs in a single list. Omit `reviews` or use `reviews: []` for the core audit, including Behavioral Expectations & Variability. Optional reviews add questions to the same investigation; they do not invoke other skills or run evaluations.
+Choose review groups or individual IDs in a single list. Omit `reviews` or use `reviews: []` for the default audit, including Behavioral Expectations & Variability and all five functional layers. Optional reviews add questions to the same investigation; they do not invoke other skills or run evaluations.
 
 | Value in `reviews` | Scope |
 | --- | --- |
 | `quality` | All ten Q-01–Q-10 quality questions. |
-| `functional-layers` | All five AAIA functional-layer perspectives, with capability ownership and applicability. |
+| `functional-layers` (compatibility only) | Already included by default; no duplicate coverage. |
 | `conference` | All five existing conference-derived lenses. |
 | `resource-efficiency` | Eight [resource-efficiency screening questions](skills/skill-responsibility-overlap-audit/references/resource-efficiency-review.md), informed by AAIA and official engineering references. |
 | `industry` | All fifteen industry-framework and engineering-practice entries, considered proportionately. |
@@ -141,10 +145,10 @@ Choose review groups or individual IDs in a single list. Omit `reviews` or use `
 
 ```text
 Use skill-responsibility-overlap-audit on skills/first-skill and skills/second-skill.
-reviews: [functional-layers, context-engineering, industry:relevant]
+reviews: [context-engineering, industry:relevant]
 ```
 
-For resource-efficiency screening alone:
+For resource-efficiency screening in addition to the default audit:
 
 ```text
 Use skill-responsibility-overlap-audit on skills/first-skill.
@@ -155,7 +159,7 @@ The resource-efficiency lens examines potential unnecessary work in the document
 
 Selections combine and duplicates count once: `reviews: [quality, Q-06]` includes Q-06 once. Explicitly named entries remain selected when combined with `:relevant`. The report identifies the resolved review scope, preserves the six considerations and seven sections, and consolidates shared concerns into existing F-xx findings.
 
-See the [review catalog](skills/skill-responsibility-overlap-audit/references/review-catalog.md) for all selectors, focused examples and selection rules. Detailed questions and source readings load only for selected review families. Existing flags remain [compatibility aliases](skills/skill-responsibility-overlap-audit/references/review-catalog.md#compatibility-with-existing-prompts) when `reviews` is absent; use one syntax per request.
+See the [review catalog](skills/skill-responsibility-overlap-audit/references/review-catalog.md) for all selectors, focused examples and selection rules. The functional-layer reference always loads; other detailed questions and source readings load only for selected optional review families. Existing flags remain [compatibility aliases](skills/skill-responsibility-overlap-audit/references/review-catalog.md#compatibility-with-existing-prompts) when `reviews` is absent; use one syntax per request.
 
 #### Stage 3 — Contract design
 
