@@ -45,7 +45,7 @@
     {
       "name": "skill-responsibility-overlap-audit",
       "category": "methodology",
-      "purpose": "Read-only, evidence-based investigation of responsibilities and overlaps across one or more agent skills. Six considerations per skill, mandatory side-by-side comparisons for two or more, explicit gaps and human-reviewed recommendations, stopping before integration contracts or implementation.",
+      "purpose": "Read-only, evidence-based investigation of responsibilities and overlaps across one or more agent skills. Six considerations, behavioral expectations and five default AAIA functional-layer perspectives per skill, mandatory side-by-side comparisons for two or more, explicit gaps and human-reviewed recommendations, stopping before integration contracts or implementation.",
       "source": "dotskills",
       "path": "skills/skill-responsibility-overlap-audit",
       "reference_count": 0,
